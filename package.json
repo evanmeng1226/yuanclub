@@ -12,10 +12,13 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/alpinejs": "^1.0.0",
     "@netlify/functions": "^6.2.0",
     "@supabase/supabase-js": "^2.120.1",
     "@tailwindcss/vite": "^4.3.5",
+    "@types/alpinejs": "^3.17.0",
     "@types/node": "^22.20.8",
+    "alpinejs": "^3.17.6",
     "astro": "^7.5.2",
     "tailwindcss": "^4.3.5",
     "typescript": "^4.9.5"

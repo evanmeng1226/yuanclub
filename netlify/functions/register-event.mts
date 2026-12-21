@@ -39,8 +39,8 @@ export default async (request: Request, context: Context) => {
     const rawHtml = await fs.readFile(templatePath, "utf8");
 
     const member_name = req.name;
-    const member_number = req.phone;
-    const membership_fee = '$'+req.ticketPrice;
+    const member_number = req.contact;
+    const membership_fee = '$'+req.ticket_price;
 
     const finalHtml = renderTemplate(rawHtml, {
       member_name,
