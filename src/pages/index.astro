@@ -1,5 +1,7 @@
 ---
 import Layout from "../components/Layout.astro";
+import WeChatModal_1 from "../components/WeChatModal_1.astro";
+import WeChatModal_2 from "../components/WeChatModal_2.astro";
 ---
 
 <Layout>
@@ -204,6 +206,19 @@ import Layout from "../components/Layout.astro";
 						<p class="text-stone-600 text-sm sm:text-base mt-2 leading-relaxed">
 							“节假日留在奥克兰，怎么能一个人过？跟着本小姐，保证你吃好喝好、笑出腹肌，顺便把朋友和缘分一起带回家！”
 						</p>
+						<div class="mt-3">
+							<button
+							id="wechat-modal-1"
+							type="button"
+							data-qr-src="/wechat_1.png"
+							class="inline-flex items-center gap-1 text-sm font-semibold text-amber-700 hover:text-amber-900 underline underline-offset-4 transition-colors cursor-pointer"
+							>
+							<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H4a1 1 0 01-1-1V4zm12 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V4zM3 16a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H4a1 1 0 01-1-1v-4zm12 0h2m2 0h1m-5 4h2m2 0h1m-5-2h1m2 0h2" />
+							</svg>
+							扫码联系大小姐 / 加微信
+							</button>
+						</div>
 					</div>
 				</div>
 
@@ -224,12 +239,24 @@ import Layout from "../components/Layout.astro";
 								干娘
 							</h3>
 							<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">
-								暖心管家 / 破冰能手
+								搞笑担当 / 破冰能手
 							</span>
 						</div>
 						<p class="text-stone-600 text-sm sm:text-base mt-2 leading-relaxed">
 							“社恐宝宝别怕！干娘亲自帮你科学分桌、暖心破冰。坐下来吃顿热乎饭，聊着天儿就把好朋友交了！”
 						</p>
+						<div class="mt-3">
+							<button
+							id="wechat-modal-2"
+							type="button"
+							class="inline-flex items-center gap-1 text-sm font-semibold text-amber-700 hover:text-amber-900 underline underline-offset-4 transition-colors cursor-pointer"
+							>
+							<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H4a1 1 0 01-1-1V4zm12 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V4zM3 16a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H4a1 1 0 01-1-1v-4zm12 0h2m2 0h1m-5 4h2m2 0h1m-5-2h1m2 0h2" />
+							</svg>
+							扫码联系干娘 / 加微信
+							</button>
+						</div>
 					</div>
 				</div>
 			</div>
@@ -848,6 +875,9 @@ import Layout from "../components/Layout.astro";
 		</section>
 	</main>
 
+	<WeChatModal_1 />
+	<WeChatModal_2 />
+
 	<style>
 		.hero-gradient {
 			background: linear-gradient(
@@ -900,6 +930,16 @@ import Layout from "../components/Layout.astro";
 	</style>
 
 	<script>
+		document.getElementById("wechat-modal-1")?.addEventListener("click", (e) => {
+			document.getElementById('qr-modal-1').classList.remove('hidden');
+			document.getElementById('qr-modal-1').classList.add('flex');
+		});
+
+		document.getElementById("wechat-modal-2")?.addEventListener("click", (e) => {
+			document.getElementById('qr-modal-2').classList.remove('hidden');
+			document.getElementById('qr-modal-2').classList.add('flex');
+		});
+
 		document
 			.getElementById("collab-form")
 			?.addEventListener("submit", async (e) => {
