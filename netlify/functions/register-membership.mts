@@ -1,6 +1,5 @@
 import { Context } from '@netlify/functions'
 import { createClient } from "@supabase/supabase-js";
-import { join } from 'path';
 
 const fs = require("node:fs/promises");
 const path = require("node:path");

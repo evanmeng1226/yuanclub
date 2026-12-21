@@ -144,8 +144,8 @@ import Layout from "../components/Layout.astro";
                   id="reg-gender"
                   class="w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm"
                 >
-                  <option>女</option>
                   <option>男</option>
+                  <option>女</option>
                   <option>保密</option>
                 </select>
               </div>
@@ -274,9 +274,7 @@ import Layout from "../components/Layout.astro";
   </style>
 
   <script>
-    document
-      .getElementById("register-form")
-      ?.addEventListener("submit", async (e) => {
+    document.getElementById("register-form")?.addEventListener("submit", async (e) => {
         e.preventDefault();
         const name =document.getElementById("reg-name")?.value || "YuanClub 新成员";
 
@@ -295,7 +293,6 @@ import Layout from "../components/Layout.astro";
             self_intro: (document.getElementById("reg-intro")?.value || "").trim(),
           }),
         });
-        const result = await res.json();
         if (!res.ok) {
           document.getElementById("register-error-msg")?.classList.remove("hidden");
           return;

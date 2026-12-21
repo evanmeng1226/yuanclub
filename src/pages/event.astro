@@ -1,0 +1,789 @@
+---
+import Layout from "../components/Layout.astro";
+---
+
+<Layout>
+    <style>
+        /* 所有样式均限定在 #mingyue-ticket-page 内，不影响全局样式 */
+        #mingyue-ticket-page {
+            --my-wine: #461116; /* 铭悦会 Logo 主酒红色 */
+            --my-wine-deep: #2e0a0e; /* 深酒红 */
+            --my-cream: #fdf8e6; /* 暖米色背景 */
+            --my-gold: #c9a25e; /* 烫金点缀 */
+            --my-gold-soft: #e6d2aa; /* 浅金边框 */
+            --my-border: #e5d8c5;
+            font-family:
+                -apple-system, BlinkMacSystemFont, "PingFang SC",
+                "Microsoft YaHei", sans-serif;
+        }
+
+        #mingyue-ticket-page .my-card-shell {
+            display: flex;
+            flex-direction: column;
+            max-width: 1080px;
+            margin: 2rem auto;
+            background: #ffffff;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(70, 17, 22, 0.12);
+            border: 1px solid var(--my-gold-soft);
+        }
+
+        @media (min-width: 900px) {
+            #mingyue-ticket-page .my-card-shell {
+                flex-direction: row;
+                min-height: 680px;
+            }
+        }
+
+        /* 左侧铭悦会品牌视觉区 */
+        #mingyue-ticket-page .my-brand-panel {
+            background: linear-gradient(160deg, #fdf8e6 0%, #f7edd4 100%);
+            color: var(--my-wine);
+            padding: 2.5rem 2rem;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--my-gold-soft);
+        }
+
+        @media (min-width: 900px) {
+            #mingyue-ticket-page .my-brand-panel {
+                width: 40%;
+                border-bottom: none;
+                border-right: 1px solid var(--my-gold-soft);
+                padding: 3rem 2.25rem;
+            }
+        }
+
+        /* 复古中式角花装饰 */
+        #mingyue-ticket-page .my-plaque {
+            background: var(--my-wine);
+            color: var(--my-cream);
+            border-radius: 16px;
+            padding: 1.5rem 1.25rem;
+            text-align: center;
+            position: relative;
+            border: 2px solid var(--my-cream);
+            outline: 2px solid var(--my-wine);
+            box-shadow: 0 10px 24px rgba(70, 17, 22, 0.25);
+            overflow: hidden;
+        }
+
+        #mingyue-ticket-page .my-plaque::before,
+        #mingyue-ticket-page .my-plaque::after {
+            content: "❖";
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.25rem;
+            color: var(--my-gold-soft);
+            opacity: 0.7;
+        }
+
+        #mingyue-ticket-page .my-plaque::before {
+            left: 14px;
+        }
+        #mingyue-ticket-page .my-plaque::after {
+            right: 14px;
+        }
+
+        #mingyue-ticket-page .my-plaque-img {
+            max-width: 220px;
+            width: 100%;
+            height: auto;
+            margin: 0 auto 0.5rem;
+            display: block;
+            border-radius: 8px;
+        }
+
+        #mingyue-ticket-page .my-plaque-title {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: 0.25em;
+            margin: 0;
+            padding-left: 0.25em;
+        }
+
+        #mingyue-ticket-page .my-divider {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin: 1.75rem 0;
+            color: var(--my-wine);
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            font-weight: 700;
+        }
+
+        #mingyue-ticket-page .my-divider::before,
+        #mingyue-ticket-page .my-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                var(--my-gold),
+                transparent
+            );
+        }
+
+        #mingyue-ticket-page .my-info-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        #mingyue-ticket-page .my-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: #4a2a2d;
+        }
+
+        #mingyue-ticket-page .my-info-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: rgba(70, 17, 22, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.95rem;
+        }
+
+        #mingyue-ticket-page .my-brand-footer {
+            margin-top: 2rem;
+            padding-top: 1.25rem;
+            border-top: 1px dashed rgba(70, 17, 22, 0.2);
+            font-size: 0.8rem;
+            color: #6b4144;
+            line-height: 1.6;
+        }
+
+        /* 右侧表单区 */
+        #mingyue-ticket-page .my-form-panel {
+            flex: 1;
+            padding: 2rem 1.5rem;
+            background: #ffffff;
+        }
+
+        @media (min-width: 900px) {
+            #mingyue-ticket-page .my-form-panel {
+                padding: 2.75rem 2.75rem;
+            }
+        }
+
+        #mingyue-ticket-page .my-form-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #f0e8dc;
+        }
+
+        #mingyue-ticket-page .my-form-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--my-wine);
+            margin: 0;
+        }
+
+        #mingyue-ticket-page .my-back-link {
+            font-size: 0.85rem;
+            color: #7a5c5e;
+            text-decoration: none;
+            padding: 0.35rem 0.85rem;
+            border-radius: 999px;
+            border: 1px solid var(--my-border);
+            transition: all 0.2s ease;
+        }
+
+        #mingyue-ticket-page .my-back-link:hover {
+            background: var(--my-cream);
+            color: var(--my-wine);
+            border-color: var(--my-wine);
+        }
+
+        #mingyue-ticket-page .my-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        @media (min-width: 600px) {
+            #mingyue-ticket-page .my-grid-2 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        #mingyue-ticket-page .my-field {
+            margin-bottom: 1rem;
+        }
+
+        #mingyue-ticket-page .my-label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #4a3536;
+            margin-bottom: 0.4rem;
+        }
+
+        #mingyue-ticket-page .my-input,
+        #mingyue-ticket-page .my-select,
+        #mingyue-ticket-page .my-textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 0.65rem 0.9rem;
+            border-radius: 12px;
+            border: 1px solid var(--my-border);
+            background: #fcfaf7;
+            font-size: 0.9rem;
+            color: #2b1a1b;
+            transition:
+                border-color 0.2s,
+                box-shadow 0.2s,
+                background-color 0.2s;
+        }
+
+        #mingyue-ticket-page .my-input:focus,
+        #mingyue-ticket-page .my-select:focus,
+        #mingyue-ticket-page .my-textarea:focus {
+            outline: none;
+            border-color: var(--my-wine);
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(70, 17, 22, 0.12);
+        }
+
+        /* 5个独立长方形票种按钮 */
+        #mingyue-ticket-page .my-ticket-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        #mingyue-ticket-page .my-ticket-option {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
+            border: 1.5px solid var(--my-border);
+            background: #ffffff;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        #mingyue-ticket-page .my-ticket-option:hover {
+            border-color: var(--my-gold);
+            background: #fdfbf6;
+        }
+
+        #mingyue-ticket-page .my-ticket-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        #mingyue-ticket-page .my-ticket-option.is-selected {
+            border-color: var(--my-wine);
+            background: var(--my-cream);
+            box-shadow: 0 4px 12px rgba(70, 17, 22, 0.1);
+        }
+
+        #mingyue-ticket-page .my-ticket-left {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        #mingyue-ticket-page .my-radio-dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 2px solid #cbbba7;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+
+        #mingyue-ticket-page .my-ticket-option.is-selected .my-radio-dot {
+            border-color: var(--my-wine);
+            background: var(--my-wine);
+        }
+
+        #mingyue-ticket-page
+            .my-ticket-option.is-selected
+            .my-radio-dot::after {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #ffffff;
+        }
+
+        #mingyue-ticket-page .my-ticket-name {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #2e1518;
+        }
+
+        #mingyue-ticket-page .my-ticket-sub {
+            font-size: 0.78rem;
+            color: #7c6264;
+            margin-left: 0.35rem;
+        }
+
+        #mingyue-ticket-page .my-badge-rec {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.12rem 0.45rem;
+            border-radius: 6px;
+            background: #b91c1c;
+            color: #ffffff;
+            margin-left: 0.4rem;
+            vertical-align: middle;
+        }
+
+        #mingyue-ticket-page .my-ticket-price {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--my-wine);
+        }
+
+        /* 合计金额栏 */
+        #mingyue-ticket-page .my-total-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.25rem;
+            border-radius: 14px;
+            background: var(--my-cream);
+            border: 1px solid var(--my-gold-soft);
+            margin: 1.25rem 0;
+        }
+
+        #mingyue-ticket-page .my-total-label {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #4a2a2d;
+        }
+
+        #mingyue-ticket-page .my-total-amount {
+            font-size: 1.65rem;
+            font-weight: 900;
+            color: #b91c1c;
+        }
+
+        /* 提交按钮 */
+        #mingyue-ticket-page .my-submit-btn {
+            width: 100%;
+            padding: 0.95rem;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(
+                135deg,
+                var(--my-wine) 0%,
+                #8f1d24 100%
+            );
+            color: var(--my-cream);
+            font-size: 1rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(70, 17, 22, 0.22);
+            transition:
+                transform 0.15s ease,
+                box-shadow 0.2s ease;
+        }
+
+        #mingyue-ticket-page .my-submit-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 12px 24px rgba(70, 17, 22, 0.3);
+        }
+
+        /* 成功状态 */
+        #mingyue-ticket-page .my-success-box {
+            display: none;
+            text-align: center;
+            padding: 3rem 1.5rem;
+        }
+
+        #mingyue-ticket-page .my-success-box.is-visible {
+            display: block;
+        }
+
+        #mingyue-ticket-page .my-error-box {
+            display: none;
+            text-align: center;
+            padding: 3rem 1.5rem;
+        }
+
+        #mingyue-ticket-page .my-error-box.is-visible {
+            display: block;
+        }
+    </style>
+
+    <section id="mingyue-ticket-page">
+        <div class="my-card-shell">
+            <!-- 左侧：铭悦会 Logo 风格视觉区 -->
+            <aside class="my-brand-panel">
+                <div>
+                    <div class="my-plaque">
+                        <!-- 如需直接显示您提供的原图，把下方 img 的 src 换成您的 logo 路径即可 -->
+                        <!-- <img src="/images/mingyue-logo.png" alt="铭悦会 经典中餐厅" class="my-plaque-img"> -->
+                        <h2 class="my-plaque-title">铭悦会</h2>
+                        <div style="font-size: 0.85rem; letter-spacing: 0.35em; margin-top: 0.35rem; opacity: 0.9;">
+                            经典中餐厅
+                        </div>
+                    </div>
+
+                    <div class="my-divider">圣诞新年派对</div>
+
+                    <ul class="my-info-list">
+                        <li class="my-info-item">
+                            <span class="my-info-icon">📅</span>
+                            <div>
+                                <strong style="display:block; color:#2e1518;">
+                                    2026年12月27日（周日）
+                                </strong>
+                                中午 12:00 入场
+                            </div>
+                        </li>
+                        <li class="my-info-item">
+                            <span class="my-info-icon">📍</span>
+                            <div>
+                                <strong style="display:block; color:#2e1518;">
+                                    铭悦会 · 经典中餐厅
+                                </strong>
+                                奥克兰品质中餐欢聚空间
+                            </div>
+                        </li>
+                        <li class="my-info-item">
+                            <span class="my-info-icon">✨</span>
+                            <div>
+                                <strong style="display:block; color:#2e1518;">
+                                    分桌破冰 · 美食社交
+                                </strong>
+                                按年龄段与感情状态贴心分桌
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="my-brand-footer">
+                    主办：<strong>不期而遇 YuanClub</strong>
+                    <br />
+                    大小姐 & 干娘团队全程陪伴，期待与您在铭悦会相见。
+                </div>
+            </aside>
+
+            <!-- 右侧：独立报名表单 -->
+            <div class="my-form-panel">
+                <div class="my-form-header">
+                    <h1 class="my-form-title">🎄 派对报名登记</h1>
+                    <a href="javascript:history.back()" class="my-back-link">
+                        ← 返回上一页
+                    </a>
+                </div>
+
+                <form id="my-ticket-form">
+                    <div class="my-grid-2">
+                        <div class="my-field">
+                            <label class="my-label">昵称 *</label>
+                            <input
+                                name="name"
+                                type="text"
+                                required
+                                placeholder="怎么称呼您"
+                                maxlength="20"
+                                class="my-input"
+                            />
+                        </div>
+                        <div class="my-field">
+                            <label class="my-label">联系电话 *</label>
+                            <input
+                                name="phone"
+                                type="text"
+                                required
+                                placeholder="用于活动签到核验"
+                                maxlength="20"
+                                class="my-input"
+                            />
+                        </div>
+                    </div>
+
+                    <div class="my-field">
+                        <label class="my-label">电子邮箱 *</label>
+                        <input
+                            name="email"
+                            type="email"
+                            required
+                            placeholder="接收电子入场券"
+                            maxlength="50"
+                            class="my-input"
+                        />
+                    </div>
+
+                    <div class="my-grid-2">
+                        <div class="my-field">
+                            <label class="my-label">感情状态（用于分桌）</label>
+                            <select name="status" class="my-select">
+                                <option>单身</option>
+                                <option>非单身</option>
+                            </select>
+                        </div>
+                        <div class="my-field">
+                            <label class="my-label">年龄段（用于分桌）</label>
+                            <select name="age" class="my-select">
+                                <option>18-25岁</option>
+                                <option>26-32岁</option>
+                                <option>33-40岁</option>
+                                <option>41-50岁</option>
+                                <option>50岁+</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 5个单独的长方形票种按钮 -->
+                    <div class="my-field">
+                        <label class="my-label">选择票种 *</label>
+                        <div class="my-ticket-options" id="my-ticket-group">
+                            <label class="my-ticket-option is-selected">
+                                <input
+                                    type="radio"
+                                    name="ticket_price"
+                                    value="79"
+                                    checked
+                                />
+                                <span class="my-ticket-left">
+                                    <span class="my-radio-dot"></span>
+                                    <span>
+                                        <span class="my-ticket-name">
+                                            非会员单人票
+                                        </span>
+                                    </span>
+                                </span>
+                                <span class="my-ticket-price">$79</span>
+                            </label>
+
+                            <label class="my-ticket-option">
+                                <input
+                                    type="radio"
+                                    name="ticket_price"
+                                    value="59"
+                                />
+                                <span class="my-ticket-left">
+                                    <span class="my-radio-dot"></span>
+                                    <span>
+                                        <span class="my-ticket-name">
+                                            会员单人票
+                                        </span>
+                                        <span class="my-badge-rec">推荐</span>
+                                    </span>
+                                </span>
+                                <span class="my-ticket-price">$59</span>
+                            </label>
+
+                            <label class="my-ticket-option">
+                                <input
+                                    type="radio"
+                                    name="ticket_price"
+                                    value="118"
+                                />
+                                <span class="my-ticket-left">
+                                    <span class="my-radio-dot"></span>
+                                    <span>
+                                        <span class="my-ticket-name">
+                                            双人好友票
+                                        </span>
+                                        <span class="my-ticket-sub">
+                                            （$59/人）
+                                        </span>
+                                    </span>
+                                </span>
+                                <span class="my-ticket-price">$118</span>
+                            </label>
+
+                            <label class="my-ticket-option">
+                                <input
+                                    type="radio"
+                                    name="ticket_price"
+                                    value="249"
+                                />
+                                <span class="my-ticket-left">
+                                    <span class="my-radio-dot"></span>
+                                    <span>
+                                        <span class="my-ticket-name">
+                                            五人欢乐团
+                                        </span>
+                                        <span class="my-ticket-sub">
+                                            （$49.80/人）
+                                        </span>
+                                    </span>
+                                </span>
+                                <span class="my-ticket-price">$249</span>
+                            </label>
+
+                            <label class="my-ticket-option">
+                                <input
+                                    type="radio"
+                                    name="ticket_price"
+                                    value="449"
+                                />
+                                <span class="my-ticket-left">
+                                    <span class="my-radio-dot"></span>
+                                    <span>
+                                        <span class="my-ticket-name">
+                                            十人整桌团
+                                        </span>
+                                        <span class="my-ticket-sub">
+                                            （$44.90/人）
+                                        </span>
+                                    </span>
+                                </span>
+                                <span class="my-ticket-price">$449</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="my-field">
+                        <label class="my-label">备注</label>
+                        <textarea
+                            name="summary"
+                            rows="2"
+                            placeholder="如有过敏忌口或想和谁坐一桌请告诉我们~"
+                            maxlength="200"
+                            class="my-textarea"
+                        ></textarea>
+                    </div>
+
+                    <!-- 合计金额 -->
+                    <div class="my-total-bar">
+                        <span class="my-total-label">应付总金额</span>
+                        <span id="my-total-price" class="my-total-amount">
+                            $79
+                        </span>
+                    </div>
+
+                    <button type="submit" class="my-submit-btn">
+                        确认提交报名
+                    </button>
+                </form>
+
+                <!-- 报名成功提示 -->
+                <div id="my-ticket-success" class="my-success-box">
+                    <div style="font-size: 3.5rem; margin-bottom: 0.75rem;">
+                        🎉
+                    </div>
+                    <h4 style="font-size: 1.5rem; font-weight: 900; color: #461116; margin: 0 0 0.75rem;">
+                        报名提交成功！
+                    </h4>
+                    <p style="color: #5c4345; font-size: 0.92rem; line-height: 1.7; margin-bottom: 1.5rem;">
+                        感谢报名「不期而遇 YuanClub」圣诞新年派对！
+                        <br />
+                        大小姐 & 干娘
+                        会尽快通过电话/邮箱与您确认付款与入群事宜，我们铭悦会见！
+                    </p>
+                    <a
+                        href="/"
+                        class="my-submit-btn"
+                        style="display: inline-block; width: auto; padding: 0.75rem 2rem; text-decoration: none;"
+                    >
+                        好的，返回主页
+                    </a>
+                </div>
+
+                <div id="my-ticket-error" class="my-error-box">
+                    <div style="font-size: 3.5rem; margin-bottom: 0.75rem;">
+                        🎉
+                    </div>
+                    <h4 style="font-size: 1.5rem; font-weight: 900; color: #461116; margin: 0 0 0.75rem;">
+                        报名提交成功！
+                    </h4>
+                    <p style="color: #5c4345; font-size: 0.92rem; line-height: 1.7; margin-bottom: 1.5rem;">
+                        感谢报名「不期而遇 YuanClub」圣诞新年派对！
+                        <br />
+                        大小姐 & 干娘
+                        会尽快通过电话/邮箱与您确认付款与入群事宜，我们铭悦会见！
+                    </p>
+                    <a
+                        href="/"
+                        class="my-submit-btn"
+                        style="display: inline-block; width: auto; padding: 0.75rem 2rem; text-decoration: none;"
+                    >
+                        好的，返回主页
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const form = document.getElementById("my-ticket-form");
+        const group = document.getElementById("my-ticket-group");
+        const totalEl = document.getElementById("my-total-price");
+        const successEl = document.getElementById("my-ticket-success");
+        const errorEl = document.getElementById("my-ticket-error");
+
+        function syncTicketUI(radioEl) {
+            if (!group || !radioEl) return;
+            group.querySelectorAll(".my-ticket-option").forEach((opt) => {
+                opt.classList.remove("is-selected");
+            });
+            const label = radioEl.closest(".my-ticket-option");
+            if (label) label.classList.add("is-selected");
+            if (totalEl) totalEl.textContent = "$" + radioEl.value;
+        }
+
+        group?.addEventListener("change", (e) => {
+            const target = e.target;
+            if (
+                target instanceof HTMLInputElement &&
+                target.name === "ticket_price"
+            ) {
+                syncTicketUI(target);
+            }
+        });
+
+        form?.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const formData = new FormData(form);
+            const payload = {
+                name: String(formData.get("name") ?? "").trim(),
+                phone: String(formData.get("phone") ?? "").trim(),
+                email: String(formData.get("email") ?? "").trim(),
+                status:String(formData.get("status") ?? "").trim(),
+                age: String(formData.get("age") ?? "").trim(),
+                ticketPrice: String(formData.get("ticket_price") ?? "").trim(),
+                summary: String(formData.get("summary") ?? "").trim(),
+            };
+
+            const res = await fetch("/.netlify/functions/register-event", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload),
+            });
+            if (!res.ok) {
+                errorEl?.classList.add("is-visible");
+                return;
+            }
+
+            form.style.display = "none";
+            successEl?.classList.add("is-visible");
+        });
+    </script>
+</Layout>

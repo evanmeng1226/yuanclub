@@ -1,6 +1,5 @@
 ---
 import Layout from "../components/Layout.astro";
-import TicketModal from "../components/TicketModal.astro";
 ---
 
 <Layout>
@@ -66,7 +65,7 @@ import TicketModal from "../components/TicketModal.astro";
 
 						<div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-3">
 							<a
-								href="/register"
+								href="/event"
 								class="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-b from-gold-300 to-amber-500 text-brand-950 font-black text-lg shadow-xl animate-pulse-glow hover:scale-105 transition-transform cursor-pointer flex items-center justify-center gap-2"
 							>
 								<span>马上报名派对</span>
@@ -414,14 +413,12 @@ import TicketModal from "../components/TicketModal.astro";
 									</li>
 								</ul>
 							</div>
-							<button
-								type="button"
-								data-open-ticket="非会员单人票"
-								data-price="79"
-								class="mt-8 w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-300 to-gold-500 text-brand-950 font-black text-base hover:scale-[1.02] transition-transform cursor-pointer shadow-lg"
+							<a
+								href="/event"
+								class="block text-center mt-8 w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-300 to-gold-500 text-brand-950 font-black text-base hover:scale-[1.02] transition-transform cursor-pointer shadow-lg"
 							>
 								立即锁定席位 →
-							</button>
+							</a>
 						</div>
 					</div>
 				</div>
@@ -443,9 +440,7 @@ import TicketModal from "../components/TicketModal.astro";
 					</div>
 
 					<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-						<div
-							class="ticket-card-gold rounded-[2rem] p-6 sm:p-7 hover:-translate-y-1.5 hover:shadow-xl transition-all flex flex-col justify-between"
-						>
+						<div class="ticket-card-gold rounded-[2rem] p-6 sm:p-7 hover:-translate-y-1.5 hover:shadow-xl transition-all flex flex-col justify-between">
 							<div>
 								<div class="text-center pb-4 border-b border-amber-300/80">
 									<h4 class="text-xl font-black text-brand-900">
@@ -513,9 +508,7 @@ import TicketModal from "../components/TicketModal.astro";
 							</div>
 						</div>
 
-						<div
-							class="ticket-card-vip text-white rounded-[2rem] p-6 sm:p-7 hover:-translate-y-1.5 hover:shadow-2xl transition-all flex flex-col justify-between relative shadow-xl ring-4 ring-amber-300/70"
-						>
+						<div class="ticket-card-vip text-white rounded-[2rem] p-6 sm:p-7 hover:-translate-y-1.5 hover:shadow-2xl transition-all flex flex-col justify-between relative shadow-xl ring-4 ring-amber-300/70">
 							<span class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gold-300 text-brand-950 font-black text-xs shadow whitespace-nowrap">
 								🎯 最受欢迎 · 精准匹配
 							</span>
@@ -586,9 +579,7 @@ import TicketModal from "../components/TicketModal.astro";
 							</div>
 						</div>
 
-						<div
-							class="ticket-card-gold rounded-[2rem] p-6 sm:p-7 hover:-translate-y-1.5 hover:shadow-xl transition-all flex flex-col justify-between"
-						>
+						<div class="ticket-card-gold rounded-[2rem] p-6 sm:p-7 hover:-translate-y-1.5 hover:shadow-xl transition-all flex flex-col justify-between">
 							<div>
 								<div class="text-center pb-4 border-b border-amber-300/80">
 									<h4 class="text-xl font-black text-brand-900">
@@ -768,20 +759,24 @@ import TicketModal from "../components/TicketModal.astro";
 									品牌 / 公司名称 *
 								</label>
 								<input
+									id="collab-company-name"
 									type="text"
 									required
-									placeholder="例如：铭悦会"
+									placeholder="您的品牌名称"
+									maxlength="50"
 									class="w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm"
 								/>
 							</div>
 							<div>
 								<label class="block text-xs font-bold text-stone-700 mb-1">
-									联系人姓名 *
+									联系人Email *
 								</label>
 								<input
+									id="collab-contact-email"
 									type="text"
 									required
 									placeholder="您的称呼"
+									maxlength="50"
 									class="w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm"
 								/>
 							</div>
@@ -789,12 +784,14 @@ import TicketModal from "../components/TicketModal.astro";
 						<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 							<div>
 								<label class="block text-xs font-bold text-stone-700 mb-1">
-									微信号 / 电话 *
+									电话 *
 								</label>
 								<input
+									id="collab-phone"
 									type="text"
 									required
 									placeholder="方便主理人联系您"
+									maxlength="20"
 									class="w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm"
 								/>
 							</div>
@@ -802,7 +799,10 @@ import TicketModal from "../components/TicketModal.astro";
 								<label class="block text-xs font-bold text-stone-700 mb-1">
 									合作类型
 								</label>
-								<select class="w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm">
+								<select
+									id="collab-type"
+									class="w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm"
+								>
 									<option>场地共建</option>
 									<option>伴手礼 / 奖品赞助</option>
 									<option>联合策划主题局</option>
@@ -815,8 +815,10 @@ import TicketModal from "../components/TicketModal.astro";
 								合作简述
 							</label>
 							<textarea
+								id="collab-summary"
 								rows="3"
 								placeholder="简单说说您的品牌和合作想法吧~"
+								maxlength="300"
 								class="w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm"
 							></textarea>
 						</div>
@@ -831,15 +833,20 @@ import TicketModal from "../components/TicketModal.astro";
 						id="collab-success"
 						class="hidden mt-4 p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 font-bold text-sm text-center"
 					>
-						🎉 收到啦！我们的商务负责人会在 24
-						小时内通过微信/电话联系您。
+						🎉 收到啦！我们的商务负责人会在24小时内通过 电话/邮箱
+						联系您。
+					</div>
+					<div
+						id="collab-error"
+						class="hidden mt-4 p-4 rounded-2xl bg-red-50 border border-red-300 text-red-900 font-bold text-sm text-center"
+					>
+						⚠️
+						发送信息出错，请检查Email是否正确或直接通过微信/电话联系我们。
 					</div>
 				</div>
 			</div>
 		</section>
 	</main>
-
-	<TicketModal />
 
 	<style>
 		.hero-gradient {
@@ -893,83 +900,52 @@ import TicketModal from "../components/TicketModal.astro";
 	</style>
 
 	<script>
-		function updateModalPrice() {
-			const select = document.getElementById("modal-ticket-select");
-			const totalEl = document.getElementById("modal-total-price");
-			if (select && totalEl) totalEl.textContent = "$" + select.value;
-		}
-
-		function openTicketModal(price) {
-			const modal = document.getElementById("ticket-modal");
-			const form = document.getElementById("ticket-form");
-			const successBox = document.getElementById("ticket-success");
-			const select = document.getElementById("modal-ticket-select");
-
-			form?.classList.remove("hidden");
-			successBox?.classList.add("hidden");
-			if (select) select.value = String(price);
-			updateModalPrice();
-			modal?.classList.remove("hidden");
-			document.body.style.overflow = "hidden";
-		}
-
-		function closeTicketModal() {
-			document.getElementById("ticket-modal")?.classList.add("hidden");
-			document.body.style.overflow = "";
-		}
-
-		document.querySelectorAll("[data-switch-view]").forEach((el) => {
-			el.addEventListener("click", () =>
-				switchView(el.dataset.switchView || "home"),
-			);
-		});
-
-		document.querySelectorAll("[data-nav-section]").forEach((el) => {
-			el.addEventListener("click", () =>
-				navigateToSection(el.dataset.navSection || ""),
-			);
-		});
-
-		document.querySelectorAll("[data-open-ticket]").forEach((el) => {
-			el.addEventListener("click", () =>
-				openTicketModal(el.dataset.price || "79"),
-			);
-		});
-
-		document.querySelectorAll("[data-close-ticket]").forEach((el) => {
-			el.addEventListener("click", closeTicketModal);
-		});
-
-		document
-			.getElementById("modal-ticket-select")
-			?.addEventListener("change", updateModalPrice);
-
-		document
-			.getElementById("ticket-modal")
-			?.addEventListener("click", (e) => {
-				if (e.target === e.currentTarget) closeTicketModal();
-			});
-
-		document
-			.getElementById("ticket-form")
-			?.addEventListener("submit", (e) => {
-				e.preventDefault();
-				document.getElementById("ticket-form")?.classList.add("hidden");
-				document
-					.getElementById("ticket-success")
-					?.classList.remove("hidden");
-			});
-
 		document
 			.getElementById("collab-form")
-			?.addEventListener("submit", (e) => {
+			?.addEventListener("submit", async (e) => {
 				e.preventDefault();
-				e.currentTarget.reset();
+
+				const res = await fetch("/.netlify/functions/partnership", {
+					method: "POST",
+					headers: { "Content-Type": "application/json" },
+					body: JSON.stringify({
+						company_name: (
+							document.getElementById("collab-company-name")
+								?.value || ""
+						).trim(),
+						contact_email: (
+							document.getElementById("collab-contact-email")
+								?.value || ""
+						).trim(),
+						contact_phone: (
+							document.getElementById("collab-phone")?.value || ""
+						).trim(),
+						partnership_type: (
+							document.getElementById("collab-type")?.value || ""
+						).trim(),
+						partnership_summary: (
+							document.getElementById("collab-summary")?.value ||
+							""
+						).trim(),
+					}),
+				});
+				if (!res.ok) {
+					document
+						.getElementById("collab-error")
+						?.classList.remove("hidden");
+					document
+						.getElementById("collab-success")
+						?.classList.add("hidden");
+					return;
+				}
+
+				document.getElementById("collab-form").reset();
+				document
+					.getElementById("collab-error")
+					?.classList.add("hidden");
 				document
 					.getElementById("collab-success")
 					?.classList.remove("hidden");
 			});
-
-
 	</script>
 </Layout>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>报名活动成功 - YuanClub</title>
+</head>
+<body style="margin: 0; padding: 0; background-color: #f4f3f8; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; color: #1f2937; -webkit-font-smoothing: antialiased;">
+
+  <!-- 外层背景容器 -->
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #f4f3f8; padding: 32px 12px;">
+    <tr>
+      <td align="center">
+
+        <!-- 邮件主体卡片 (最大宽度 600px) -->
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width: 600px; background-color: #ffffff; border-radius: 20px; overflow: hidden; box-shadow: 0 12px 32px rgba(11, 28, 72, 0.08);">
+          
+          <!-- 顶部渐变装饰条 (呼应 Logo 紫粉渐变) -->
+          <tr>
+            <td style="height: 6px; background: linear-gradient(90deg, #4c1d95 0%, #9333ea 45%, #ec4899 100%); font-size: 0; line-height: 0;">&nbsp;</td>
+          </tr>
+
+          <!-- Logo 区域 -->
+          <tr>
+            <td align="center" style="padding: 36px 24px 20px 24px;">
+              <!-- 请将 src 替换为您图床上的 Logo 图片地址 -->
+              <img src="https://lausgumyilmsebgppmjd.supabase.co/storage/v1/object/public/assets/logo.jpg" alt="YuanClub 不期而遇" width="180" style="display: block; max-width: 180px; height: auto; border: 0;" />
+            </td>
+          </tr>
+
+          <!-- 报名成功文案 -->
+          <tr>
+            <td style="padding: 0 32px 24px 32px; text-align: center;">
+              <h1 style="margin: 0 0 12px 0; font-size: 24px; font-weight: 800; color: #0b1c48; letter-spacing: 0.5px;">
+                报名活动成功！
+              </h1>
+              <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #4b5563;">
+                亲爱的 <strong style="color: #0b1c48;">{{member_name}}</strong>，恭喜您报名活动成功！<br />
+                我们很高兴与您在「不期而遇」的活动相见，请按照以下指引完成费用支付以确认您的席位：
+              </p>
+            </td>
+          </tr>
+
+          <!-- 银行转账指引区域 -->
+          <tr>
+            <td style="padding: 0 28px 30px 28px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #faf5ff; border: 1px solid #e9d5ff; border-radius: 16px;">
+                <tr>
+                  <td style="padding: 22px 24px;">
+                    <h2 style="margin: 0 0 12px 0; font-size: 16px; font-weight: 800; color: #0b1c48;">
+                      💳 活动费用银行转账指引（NZ Bank Transfer）
+                    </h2>
+                    <p style="margin: 0 0 14px 0; font-size: 13px; line-height: 1.6; color: #4b5563;">
+                      为确认您的活动席位，请通过新西兰本地银行转账完成活动费用支付：
+                    </p>
+
+                    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="font-size: 14px; line-height: 1.8; color: #1f2937;">
+                      <tr>
+                        <td width="110" style="color: #6b7280; padding: 3px 0;">收款户名</td>
+                        <td style="font-weight: 700; color: #0b1c48; padding: 3px 0;">NZ MATCHMAKER SISTERS LIMITED</td>
+                      </tr>
+                      <tr>
+                        <td style="color: #6b7280; padding: 3px 0;">银行账号</td>
+                        <td style="font-family: 'Courier New', Courier, monospace; font-weight: 700; color: #0b1c48; padding: 3px 0;">12-3232-0541926-00</td>
+                      </tr>
+                      <tr>
+                        <td style="color: #6b7280; padding: 3px 0;">转账金额</td>
+                        <td style="font-weight: 700; color: #db2777; padding: 3px 0;">NZD {{membership_fee}}</td>
+                      </tr>
+                      <tr>
+                        <td style="color: #6b7280; padding: 3px 0;">Reference</td>
+                        <td style="font-family: 'Courier New', Courier, monospace; font-weight: 700; color: #5b21b6; padding: 3px 0;">{{member_number}}</td>
+                      </tr>
+                      <tr>
+                        <td style="color: #6b7280; padding: 3px 0;">Particulars</td>
+                        <td style="font-weight: 600; color: #1f2937; padding: 3px 0;">{{member_name}}</td>
+                      </tr>
+                    </table>
+
+                    <p style="margin: 14px 0 0 0; padding-top: 12px; border-top: 1px dashed #d8b4fe; font-size: 12px; line-height: 1.6; color: #6b7280;">
+                      * <strong>重要提示：</strong>转账时请务必在 <strong>Reference</strong> 栏填写您的手机号（<strong style="color: #5b21b6;">{{member_number}}</strong>），以便我们为您快速核对并确认报名。转账完成后，您也可以直接回复本邮件附上转账截图。
+                    </p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- 行动按钮 / 联系我们 -->
+          <tr>
+            <td align="center" style="padding: 0 32px 32px 32px;">
+              <a href="https://www.yuanclub.co.nz" target="_blank" style="display: inline-block; padding: 12px 30px; border-radius: 999px; background-color: #5b21b6; background: linear-gradient(90deg, #5b21b6 0%, #db2777 100%); color: #ffffff; text-decoration: none; font-size: 14px; font-weight: 700; letter-spacing: 0.5px;">
+                访问 YuanClub 官网
+              </a>
+              <p style="margin: 18px 0 0 0; font-size: 13px; color: #6b7280; line-height: 1.6;">
+                如有任何疑问，欢迎直接回复此邮件，或联系客服微信：<strong>lilizheng2949</strong>
+              </p>
+            </td>
+          </tr>
+
+          <!-- 页脚 -->
+          <tr>
+            <td align="center" style="background-color: #f8f7fc; padding: 20px 24px; border-top: 1px solid #ede9fe;">
+              <p style="margin: 0 0 4px 0; font-size: 13px; font-weight: 700; color: #0b1c48;">
+                YuanClub · 不期而遇
+              </p>
+              <p style="margin: 0; font-size: 12px; color: #9ca3af;">
+                © 2026 YuanClub Auckland. All rights reserved.
+              </p>
+            </td>
+          </tr>
+
+        </table>
+        <!-- /邮件主体卡片 -->
+
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
