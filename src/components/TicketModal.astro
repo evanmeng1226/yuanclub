@@ -1,0 +1,89 @@
+<div id="ticket-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-brand-950/60 backdrop-blur-sm">
+  <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border-2 border-amber-300 relative">
+    <div class="bg-gradient-to-r from-red-700 via-rose-600 to-orange-600 px-6 py-4 text-white flex items-center justify-between sticky top-0 z-10">
+      <div>
+        <h3 class="font-black text-lg">🎄 圣诞新年派对 · 报名登记</h3>
+        <p class="text-xs text-rose-100">2026年12月27日 周日 中午12点 · 铭悦会</p>
+      </div>
+      <button
+        type="button"
+        data-close-ticket
+        class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white font-bold cursor-pointer"
+      >
+        ✕
+      </button>
+    </div>
+
+    <form id="ticket-form" class="p-6 space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">姓名 / 昵称 *</label>
+          <input type="text" required placeholder="怎么称呼您" class="w-full px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">微信 / 联系电话 *</label>
+          <input type="text" required placeholder="方便发送确认信息" class="w-full px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm" />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold text-stone-700 mb-1">电子邮箱 *</label>
+        <input type="email" required placeholder="接收电子入场券" class="w-full px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm" />
+      </div>
+
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">感情状态（用于分桌）</label>
+          <select class="w-full px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm">
+            <option>单身</option><option>非单身</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">年龄段（用于分桌）</label>
+          <select class="w-full px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm">
+            <option>18-25岁</option><option>26-32岁</option><option>33-40岁</option><option>41-50岁</option><option>50岁+</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold text-stone-700 mb-1">选择票种</label>
+        <select
+          id="modal-ticket-select"
+          class="w-full px-3.5 py-2.5 rounded-xl border-2 border-amber-300 bg-amber-50 font-bold text-brand-900 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm"
+        >
+          <option value="79">非会员单人票 — $79</option>
+          <option value="59">会员单人票 — $59（推荐）</option>
+          <option value="118">双人好友票 — $118（$59/人）</option>
+          <option value="249">五人欢乐团 — $249（$49.80/人）</option>
+          <option value="449">十人整桌团 — $449（$44.90/人）</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold text-stone-700 mb-1">备注（忌口/同行朋友等）</label>
+        <textarea rows="2" placeholder="如有过敏忌口或想和谁坐一桌请告诉我们~" class="w-full px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm"></textarea>
+      </div>
+
+      <div class="flex items-center justify-between p-4 rounded-2xl bg-rose-50 border border-rose-200">
+        <span class="font-bold text-stone-700 text-sm">应付总金额</span>
+        <span id="modal-total-price" class="text-2xl font-black text-red-600">$79</span>
+      </div>
+
+      <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-red-600 to-orange-500 text-white font-black text-base shadow-lg hover:scale-[1.01] transition-transform cursor-pointer">
+        确认提交报名
+      </button>
+    </form>
+
+    <div id="ticket-success" class="hidden p-8 text-center space-y-4">
+      <div class="text-6xl">🎉</div>
+      <h4 class="text-2xl font-black text-brand-900">报名提交成功！</h4>
+      <p class="text-stone-600 text-sm leading-relaxed">
+        感谢报名「不期而遇 YuanClub」圣诞新年派对！<br />大小姐 & 干娘团队会尽快通过微信/邮箱与您确认付款与入群事宜，我们铭悦会见！
+      </p>
+      <button type="button" data-close-ticket class="px-8 py-2.5 rounded-full bg-red-600 text-white font-bold text-sm cursor-pointer hover:bg-red-700">
+        好的，期待见面！
+      </button>
+    </div>
+  </div>
+</div>
