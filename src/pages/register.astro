@@ -297,6 +297,7 @@ import Layout from "../components/Layout.astro";
           document.getElementById("register-error-msg")?.classList.remove("hidden");
           return;
         }
+        const result=res.json();
         document.getElementById("card-name").textContent = name;
         document.getElementById("card-register-date").textContent = result.regDate;
         document.getElementById("card-number").textContent = result.cardNumber;
