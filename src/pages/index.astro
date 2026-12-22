@@ -1,29 +1,18 @@
 ---
 import Layout from "../components/Layout.astro";
-import WeChatModal_1 from "../components/WeChatModal_1.astro";
-import WeChatModal_2 from "../components/WeChatModal_2.astro";
 import { featuredEvent } from "../data/events";
 ---
 
 <Layout>
-	<main id="view-home" class="block">
+	<main class="block">
+		<!-- Hero -->
 		<section class="relative hero-gradient text-white pt-10 pb-20 md:pt-16 md:pb-28 overflow-hidden">
 			<div class="absolute inset-0 pointer-events-none overflow-hidden opacity-80">
-				<div class="absolute top-10 left-[5%] text-gold-300 animate-float text-3xl select-none">
-					✦
-				</div>
-				<div class="absolute top-28 left-[45%] text-rose-200 animate-float-delayed text-2xl select-none">
-					♡
-				</div>
-				<div class="absolute bottom-20 left-[12%] text-gold-200 animate-bounce-slow text-2xl select-none">
-					🎁
-				</div>
-				<div class="absolute top-14 right-[8%] text-gold-300 animate-float text-3xl select-none">
-					✨
-				</div>
-				<div class="absolute bottom-32 right-[42%] text-amber-200 animate-float-delayed text-xl select-none">
-					🎉
-				</div>
+				<div class="absolute top-10 left-[5%] text-gold-300 animate-float text-3xl select-none">✦</div>
+				<div class="absolute top-28 left-[45%] text-rose-200 animate-float-delayed text-2xl select-none">♡</div>
+				<div class="absolute bottom-20 left-[12%] text-gold-200 animate-bounce-slow text-2xl select-none">🎁</div>
+				<div class="absolute top-14 right-[8%] text-gold-300 animate-float text-3xl select-none">✨</div>
+				<div class="absolute bottom-32 right-[42%] text-amber-200 animate-float-delayed text-xl select-none">🎉</div>
 				<div class="absolute -top-24 -left-24 w-96 h-96 bg-orange-400/30 rounded-full blur-3xl"></div>
 				<div class="absolute -bottom-24 -right-24 w-96 h-96 bg-rose-900/40 rounded-full blur-3xl"></div>
 			</div>
@@ -36,110 +25,58 @@ import { featuredEvent } from "../data/events";
 						</div>
 
 						<h1 class="font-fun text-4xl sm:text-5xl md:text-6xl leading-[1.15] tracking-wide drop-shadow-md">
-							<span class="block text-white">
-								陪留在奥克兰的你
-							</span>
-							<span class="block mt-2 text-gold-gradient">
-								一起过节 ♡
-							</span>
+							<span class="block text-white">陪留在奥克兰的你</span>
+							<span class="block mt-2 text-gold-gradient">一起过节 ♡</span>
 						</h1>
 
 						<p class="text-lg sm:text-xl font-bold text-rose-100 max-w-xl mx-auto lg:mx-0">
 							拒绝尴尬相亲 · 主打
-							<span class="text-gold-300 underline decoration-wavy underline-offset-4">
-								线下整活 & 快乐交友
-							</span>
+							<span class="text-gold-300 underline decoration-wavy underline-offset-4">线下整活 & 快乐交友</span>
 						</p>
 
 						<div class="flex flex-wrap justify-center lg:justify-start gap-2.5 pt-1">
-							<span class="px-3.5 py-1.5 rounded-full bg-brand-900/40 border border-rose-300/40 text-xs sm:text-sm font-bold text-white backdrop-blur-sm">
-								✨ 18岁+不设上限
-							</span>
-							<span class="px-3.5 py-1.5 rounded-full bg-brand-900/40 border border-rose-300/40 text-xs sm:text-sm font-bold text-white backdrop-blur-sm">
-								❤️ 单身/非单身都欢迎
-							</span>
-							<span class="px-3.5 py-1.5 rounded-full bg-brand-900/40 border border-rose-300/40 text-xs sm:text-sm font-bold text-white backdrop-blur-sm">
-								🪑 按年龄段科学分桌
-							</span>
-							<span class="px-3.5 py-1.5 rounded-full bg-brand-900/40 border border-rose-300/40 text-xs sm:text-sm font-bold text-white backdrop-blur-sm">
-								🔥 绝不冷场
-							</span>
+							<span class="px-3.5 py-1.5 rounded-full bg-brand-900/40 border border-rose-300/40 text-xs sm:text-sm font-bold text-white backdrop-blur-sm">✨ 18岁+不设上限</span>
+							<span class="px-3.5 py-1.5 rounded-full bg-brand-900/40 border border-rose-300/40 text-xs sm:text-sm font-bold text-white backdrop-blur-sm">❤️ 单身/非单身都欢迎</span>
+							<span class="px-3.5 py-1.5 rounded-full bg-brand-900/40 border border-rose-300/40 text-xs sm:text-sm font-bold text-white backdrop-blur-sm">🪑 按年龄段科学分桌</span>
+							<span class="px-3.5 py-1.5 rounded-full bg-brand-900/40 border border-rose-300/40 text-xs sm:text-sm font-bold text-white backdrop-blur-sm">🔥 绝不冷场</span>
 						</div>
 
 						<div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-3">
-							<a
-								href="/events"
-								class="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-b from-gold-300 to-amber-500 text-brand-950 font-black text-lg shadow-xl animate-pulse-glow hover:scale-105 transition-transform cursor-pointer flex items-center justify-center gap-2"
-							>
+							<a href="/events" class="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-b from-gold-300 to-amber-500 text-brand-950 font-black text-lg shadow-xl animate-pulse-glow hover:scale-105 transition-transform cursor-pointer flex items-center justify-center gap-2">
 								<span>马上报名派对</span>
-								<svg
-									class="w-5 h-5"
-									fill="none"
-									stroke="currentColor"
-									stroke-width="3"
-									viewBox="0 0 24 24"
-								>
-									<path
-										stroke-linecap="round"
-										stroke-linejoin="round"
-										d="M13 7l5 5m0 0l-5 5m5-5H6"
-									/>
+								<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
 								</svg>
 							</a>
-							<a
-								href="/register"
-								class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold text-lg border-2 border-white/60 backdrop-blur-sm transition-all cursor-pointer flex items-center justify-center gap-2"
-							>
+							<a href="/register" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold text-lg border-2 border-white/60 backdrop-blur-sm transition-all cursor-pointer flex items-center justify-center gap-2">
 								<span>加入 YuanClub 会员</span>
 							</a>
 						</div>
 					</div>
 
 					<div class="lg:col-span-6 flex justify-center relative mt-4 lg:mt-0">
-						<div class="absolute -top-5 -right-2 sm:right-6 z-20 px-4 py-2 rounded-2xl bg-gradient-to-r from-amber-400 to-gold-300 text-brand-950 font-black text-xs sm:text-sm sticker-shadow rotate-6 animate-float">
-							👑 主理人亲自控场，包你好玩！
-						</div>
+						<div class="absolute -top-5 -right-2 sm:right-6 z-20 px-4 py-2 rounded-2xl bg-gradient-to-r from-amber-400 to-gold-300 text-brand-950 font-black text-xs sm:text-sm sticker-shadow rotate-6 animate-float">👑 主理人亲自控场，包你好玩！</div>
 
 						<div class="relative w-full max-w-md bg-white p-3.5 sm:p-4 rounded-[2rem] polaroid-shadow -rotate-2 hover:rotate-0 transition-transform duration-500">
 							<div class="relative aspect-[4/4.2] w-full rounded-[1.5rem] overflow-hidden bg-gradient-to-br from-rose-200 via-orange-100 to-amber-100 border-2 border-rose-100">
-								<img
-									src="/banner.jpeg"
-									alt="不期而遇 YuanClub 主理人：大小姐与干娘"
-									class="w-full h-full object-cover object-[center_28%] hover:scale-105 transition-transform duration-700"
-								/>
-
+								<img src="/banner.jpeg" alt="不期而遇 YuanClub 主理人：大小姐与干娘" class="w-full h-full object-cover object-[center_28%] hover:scale-105 transition-transform duration-700" />
 								<div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-brand-950/70 via-brand-900/20 to-transparent"></div>
-
 								<div class="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 z-10 -rotate-3 hover:rotate-0 transition-transform">
 									<div class="px-3.5 py-2 rounded-2xl bg-rose-500/95 text-white border-2 border-white sticker-shadow backdrop-blur-sm">
-										<p class="font-black text-sm sm:text-base leading-none">
-											大小姐 ♡
-										</p>
-										<p class="text-[11px] font-medium text-rose-100 mt-1">
-											带你一起过节
-										</p>
+										<p class="font-black text-sm sm:text-base leading-none">大小姐 ♡</p>
+										<p class="text-[11px] font-medium text-rose-100 mt-1">带你一起过节</p>
 									</div>
 								</div>
-
 								<div class="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-10 rotate-3 hover:rotate-0 transition-transform">
 									<div class="px-3.5 py-2 rounded-2xl bg-amber-500/95 text-white border-2 border-white sticker-shadow backdrop-blur-sm">
-										<p class="font-black text-sm sm:text-base leading-none">
-											干娘 ♡
-										</p>
-										<p class="text-[11px] font-medium text-amber-100 mt-1">
-											陪你吃饭交朋友
-										</p>
+										<p class="font-black text-sm sm:text-base leading-none">干娘 ♡</p>
+										<p class="text-[11px] font-medium text-amber-100 mt-1">陪你吃饭交朋友</p>
 									</div>
 								</div>
 							</div>
-
 							<div class="pt-4 pb-1 px-2 flex items-center justify-between text-brand-900">
-								<span class="font-fun text-lg sm:text-xl text-brand-700">
-									YuanClub · 圣诞新年派对
-								</span>
-								<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-600">
-									2026.12.27
-								</span>
+								<span class="font-fun text-lg sm:text-xl text-brand-700">YuanClub · 圣诞新年派对</span>
+								<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-600">2026.12.27</span>
 							</div>
 						</div>
 					</div>
@@ -147,80 +84,44 @@ import { featuredEvent } from "../data/events";
 			</div>
 
 			<div class="absolute bottom-0 left-0 right-0 wave-divider">
-				<svg
-					viewBox="0 0 1440 80"
-					fill="none"
-					xmlns="http://www.w3.org/2000/svg"
-					class="w-full h-10 sm:h-16 md:h-20"
-				>
-					<path
-						d="M0 40C240 90 480 0 720 40C960 80 1200 10 1440 40V80H0V40Z"
-						fill="#fff8f5"
-					/>
+				<svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-10 sm:h-16 md:h-20">
+					<path d="M0 40C240 90 480 0 720 40C960 80 1200 10 1440 40V80H0V40Z" fill="#fff8f5" />
 				</svg>
 			</div>
 		</section>
 
 		<!-- 关于我们 -->
-		<section
-			id="about"
-			class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
-		>
+		<section id="about" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
 			<div class="text-center max-w-3xl mx-auto mb-14">
-				<span class="inline-block px-3 py-1 rounded-full bg-rose-100 text-brand-700 font-bold text-xs tracking-wider uppercase mb-3">
-					ABOUT US · 关于我们
-				</span>
+				<span class="inline-block px-3 py-1 rounded-full bg-rose-100 text-brand-700 font-bold text-xs tracking-wider uppercase mb-3">ABOUT US · 关于我们</span>
 				<h2 class="text-3xl sm:text-4xl font-black text-brand-900">
-					在千帆之都，开启一场无限可能的{" "}
-					<span class="text-rose-600">不期而遇</span>
+					在千帆之都，开启一场无限可能的<span class="text-rose-600">不期而遇</span>
 				</h2>
 				<p class="mt-4 text-stone-600 text-base sm:text-lg leading-relaxed">
 					<strong>不期而遇 YuanClub</strong>
 					专为新西兰本地华人、洋人及多元族裔单身人群倾情打造。我们以高质感线下活动为核心，精选创意整活与深度社交交友，并结合线上精准推荐、情感支持、关系梳理及卡点解析等多维助力，带你在真实互动中遇见不期而遇的缘分。
 				</p>
-				<p class="mt-4 text-stone-600 text-base sm:text-lg leading-relaxed">
-					这里可能有您的事业贵人，可能有您的客户，可能有您的好朋友。如果缘分到了，也可能有您的心动。
-				</p>
+				<p class="mt-4 text-stone-600 text-base sm:text-lg leading-relaxed">这里可能有您的事业贵人，可能有您的客户，可能有您的好朋友。如果缘分到了，也可能有您的心动。</p>
 			</div>
-
-			<div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mb-16">
-				<div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-rose-100 shadow-lg shadow-rose-100/60 flex flex-col sm:flex-row items-center gap-6 hover:-translate-y-1 transition-transform">
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mb-16 overflow-visible">
+				<div class="relative overflow-visible bg-white rounded-3xl p-6 sm:p-8 border-2 border-rose-100 shadow-lg shadow-rose-100/60 flex flex-col sm:flex-row items-center gap-6 hover:-translate-y-1 hover:z-30 focus-within:z-30 transition-transform">
 					<div class="w-28 h-28 sm:w-32 sm:h-32 shrink-0 rounded-full p-1 bg-gradient-to-tr from-red-500 to-amber-400 shadow-md">
-						<div class="w-full h-full rounded-full overflow-hidden bg-rose-50 flex items-center justify-center">
-							<img
-								src="/founder_1.png"
-								alt="大小姐"
-								class="w-full h-full object-cover object-[20%_35%] scale-125"
-								onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'text-4xl\'>💃</span>';"
-							/>
-						</div>
-					</div>
-					<div class="text-center sm:text-left">
-						<div class="inline-flex items-center gap-2 mb-1">
-							<h3 class="text-2xl font-black text-brand-900">
-								大小姐
-							</h3>
-							<span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">
-								气氛担当 / 活动策划
+						<div x-data="{ imgError: false }" class="w-full h-full rounded-full overflow-hidden bg-rose-50 flex items-center justify-center">
+							<img x-show="!imgError" @error="imgError = true" src="/founder_1.png" alt="大小姐" class="w-full h-full object-cover object-[20%_35%] scale-125" />
+							<span x-show="imgError" x-cloak class="text-4xl">
+								💃
 							</span>
 						</div>
-						<p class="text-stone-600 text-sm sm:text-base mt-2 leading-relaxed">
-							“节假日留在奥克兰，怎么能一个人过？跟着本小姐，保证你吃好喝好、笑出腹肌，顺便把朋友和缘分一起带回家！”
-						</p>
-						<div class="mt-3">
-							<button
-								id="wechat-modal-1"
-								type="button"
-								data-qr-src="/wechat_1.png"
-								class="inline-flex items-center gap-1 text-sm font-semibold text-amber-700 hover:text-amber-900 underline underline-offset-4 transition-colors cursor-pointer"
-							>
-								<svg
-									class="w-4 h-4"
-									fill="none"
-									stroke="currentColor"
-									stroke-width="2"
-									viewBox="0 0 24 24"
-								>
+					</div>
+					<div class="text-center sm:text-left overflow-visible">
+						<div class="inline-flex items-center gap-2 mb-1">
+							<h3 class="text-2xl font-black text-brand-900">大小姐</h3>
+							<span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">气氛担当 / 活动策划</span>
+						</div>
+						<p class="text-stone-600 text-sm sm:text-base mt-2 leading-relaxed">“节假日留在奥克兰，怎么能一个人过？跟着本小姐，保证你吃好喝好、笑出腹肌，顺便把朋友和缘分一起带回家！”</p>
+						<div class="mt-3 inline-flex items-center gap-6 sm:gap-8 overflow-visible">
+							<span class="inline-flex items-center gap-1 text-sm font-semibold text-amber-700">
+								<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
 									<path
 										stroke-linecap="round"
 										stroke-linejoin="round"
@@ -228,47 +129,43 @@ import { featuredEvent } from "../data/events";
 									/>
 								</svg>
 								扫码联系大小姐 / 加微信
-							</button>
+							</span>
+							<div x-data="{ qrError: false }" class="relative shrink-0 overflow-visible">
+								<img
+									x-show="!qrError"
+									@error="qrError = true"
+									src="/wechat_1.png"
+									alt="大小姐微信二维码"
+									tabindex="0"
+									class="relative z-20 hover:z-50 focus-visible:z-50 w-14 h-14 shrink-0 rounded-lg border border-rose-200 bg-white p-0.5 object-contain shadow-sm origin-bottom-left transition-transform duration-200 ease-out hover:translate-x-1 hover:-translate-y-1 hover:scale-[2.2] hover:shadow-xl focus-visible:translate-x-1 focus-visible:-translate-y-1 focus-visible:scale-[2.2] focus-visible:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400"
+								/>
+								<div x-show="qrError" x-cloak class="flex min-h-14 min-w-14 flex-col items-center justify-center rounded-lg border border-rose-200 bg-rose-50 px-2 py-1 text-center text-[10px] leading-tight text-rose-700">
+									<span>码图加载失败</span>
+									<span class="mt-0.5 font-semibold text-rose-900 select-all">微信：微信号1</span>
+								</div>
+							</div>
 						</div>
 					</div>
 				</div>
 
-				<div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-amber-100 shadow-lg shadow-amber-100/60 flex flex-col sm:flex-row items-center gap-6 hover:-translate-y-1 transition-transform">
+				<div class="relative overflow-visible bg-white rounded-3xl p-6 sm:p-8 border-2 border-amber-100 shadow-lg shadow-amber-100/60 flex flex-col sm:flex-row items-center gap-6 hover:-translate-y-1 hover:z-30 focus-within:z-30 transition-transform">
 					<div class="w-28 h-28 sm:w-32 sm:h-32 shrink-0 rounded-full p-1 bg-gradient-to-tr from-orange-500 to-yellow-400 shadow-md">
-						<div class="w-full h-full rounded-full overflow-hidden bg-amber-50 flex items-center justify-center">
-							<img
-								src="/founder_2.png"
-								alt="干娘"
-								class="w-full h-full object-cover object-[75%_38%] scale-125"
-								onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'text-4xl\'>🥰</span>';"
-							/>
-						</div>
-					</div>
-					<div class="text-center sm:text-left">
-						<div class="inline-flex items-center gap-2 mb-1">
-							<h3 class="text-2xl font-black text-brand-900">
-								干娘
-							</h3>
-							<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">
-								搞笑担当 / 破冰能手
+						<div x-data="{ imgError: false }" class="w-full h-full rounded-full overflow-hidden bg-amber-50 flex items-center justify-center">
+							<img x-show="!imgError" @error="imgError = true" src="/founder_2.png" alt="干娘" class="w-full h-full object-cover object-[75%_38%] scale-125" />
+							<span x-show="imgError" x-cloak class="text-4xl">
+								🥰
 							</span>
 						</div>
-						<p class="text-stone-600 text-sm sm:text-base mt-2 leading-relaxed">
-							“社恐宝宝别怕！干娘亲自帮你科学分桌、暖心破冰。坐下来吃顿热乎饭，聊着天儿就把好朋友交了！”
-						</p>
-						<div class="mt-3">
-							<button
-								id="wechat-modal-2"
-								type="button"
-								class="inline-flex items-center gap-1 text-sm font-semibold text-amber-700 hover:text-amber-900 underline underline-offset-4 transition-colors cursor-pointer"
-							>
-								<svg
-									class="w-4 h-4"
-									fill="none"
-									stroke="currentColor"
-									stroke-width="2"
-									viewBox="0 0 24 24"
-								>
+					</div>
+					<div class="text-center sm:text-left overflow-visible">
+						<div class="inline-flex items-center gap-2 mb-1">
+							<h3 class="text-2xl font-black text-brand-900">干娘</h3>
+							<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">搞笑担当 / 破冰能手</span>
+						</div>
+						<p class="text-stone-600 text-sm sm:text-base mt-2 leading-relaxed">“社恐宝宝别怕！干娘亲自帮你科学分桌、暖心破冰。坐下来吃顿热乎饭，聊着天儿就把好朋友交了！”</p>
+						<div class="mt-3 inline-flex items-center gap-6 sm:gap-8 overflow-visible">
+							<span class="inline-flex items-center gap-1 text-sm font-semibold text-amber-700">
+								<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
 									<path
 										stroke-linecap="round"
 										stroke-linejoin="round"
@@ -276,195 +173,114 @@ import { featuredEvent } from "../data/events";
 									/>
 								</svg>
 								扫码联系干娘 / 加微信
-							</button>
+							</span>
+							<div x-data="{ qrError: false }" class="relative shrink-0 overflow-visible">
+								<img
+									x-show="!qrError"
+									@error="qrError = true"
+									src="/wechat_2.png"
+									alt="干娘微信二维码"
+									tabindex="0"
+									class="relative z-20 hover:z-50 focus-visible:z-50 w-14 h-14 shrink-0 rounded-lg border border-amber-200 bg-white p-0.5 object-contain shadow-sm origin-bottom-left transition-transform duration-200 ease-out hover:translate-x-1 hover:-translate-y-1 hover:scale-[2.2] hover:shadow-xl focus-visible:translate-x-1 focus-visible:-translate-y-1 focus-visible:scale-[2.2] focus-visible:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+								/>
+								<div x-show="qrError" x-cloak class="flex min-h-14 min-w-14 flex-col items-center justify-center rounded-lg border border-amber-200 bg-amber-50 px-2 py-1 text-center text-[10px] leading-tight text-amber-800">
+									<span>码图加载失败</span>
+									<span class="mt-0.5 font-semibold text-amber-950 select-all">微信：微信号2</span>
+								</div>
+							</div>
 						</div>
 					</div>
 				</div>
 			</div>
-
 			<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
 				<div class="bg-gradient-to-br from-rose-50 to-white p-7 rounded-3xl border border-rose-200 hover:shadow-md transition-shadow">
-					<div class="w-12 h-12 rounded-2xl bg-red-600 text-white flex items-center justify-center text-2xl mb-4 shadow-sm">
-						🎮
-					</div>
-					<h3 class="text-xl font-black text-brand-900 mb-2">
-						精彩游戏（社恐友好）
-					</h3>
-					<p class="text-stone-600 text-sm leading-relaxed">
-						精心设计的团队破冰小游戏，不需要尬舞也不用强行表现，只要动动脑筋就能迅速和同桌打成一片！
-					</p>
+					<div class="w-12 h-12 rounded-2xl bg-red-600 text-white flex items-center justify-center text-2xl mb-4 shadow-sm">🎮</div>
+					<h3 class="text-xl font-black text-brand-900 mb-2">精彩游戏（社恐友好）</h3>
+					<p class="text-stone-600 text-sm leading-relaxed">精心设计的团队破冰小游戏，不需要尬舞也不用强行表现，只要动动脑筋就能迅速和同桌打成一片！</p>
 				</div>
-
 				<div class="bg-gradient-to-br from-orange-50 to-white p-7 rounded-3xl border border-orange-200 hover:shadow-md transition-shadow">
-					<div class="w-12 h-12 rounded-2xl bg-orange-500 text-white flex items-center justify-center text-2xl mb-4 shadow-sm">
-						❓
-					</div>
-					<h3 class="text-xl font-black text-brand-900 mb-2">
-						灵魂拷问（笑到肚子疼）
-					</h3>
-					<p class="text-stone-600 text-sm leading-relaxed">
-						犀利又爆笑的情感/生活大考验，瞬间拉近彼此距离，听听大家的奇葩经历，现场笑声根本停不下来。
-					</p>
+					<div class="w-12 h-12 rounded-2xl bg-orange-500 text-white flex items-center justify-center text-2xl mb-4 shadow-sm">❓</div>
+					<h3 class="text-xl font-black text-brand-900 mb-2">灵魂拷问（笑到肚子疼）</h3>
+					<p class="text-stone-600 text-sm leading-relaxed">犀利又爆笑的情感/生活大考验，瞬间拉近彼此距离，听听大家的奇葩经历，现场笑声根本停不下来。</p>
 				</div>
-
 				<div class="bg-gradient-to-br from-amber-50 to-white p-7 rounded-3xl border border-amber-200 hover:shadow-md transition-shadow">
-					<div class="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-2xl mb-4 shadow-sm">
-						👑
-					</div>
-					<h3 class="text-xl font-black text-brand-900 mb-2">
-						主持人独家默契大考验
-					</h3>
-					<p class="text-stone-600 text-sm leading-relaxed">
-						大小姐与干娘亲自控场的独家互动环节，测测你和新朋友的心有灵犀指数，还有机会赢取丰厚奖品！
-					</p>
+					<div class="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-2xl mb-4 shadow-sm">👑</div>
+					<h3 class="text-xl font-black text-brand-900 mb-2">主持人独家默契大考验</h3>
+					<p class="text-stone-600 text-sm leading-relaxed">大小姐与干娘亲自控场的独家互动环节，测测你和新朋友的心有灵犀指数，还有机会赢取丰厚奖品！</p>
 				</div>
 			</div>
 		</section>
 
 		<!-- 线下活动 & 会员 -->
-		<section
-			id="events"
-			class="py-16 md:py-24 bg-gradient-to-b from-rose-50 via-red-50/70 to-orange-50/60 border-y border-rose-200/70"
-		>
+		<section id="events" class="py-16 md:py-24 bg-gradient-to-b from-rose-50 via-red-50/70 to-orange-50/60 border-y border-rose-200/70">
 			<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-				<div
-					x-data="featuredEventCard()"
-					data-event={JSON.stringify(featuredEvent)}
-				>
+				<div x-data="featuredEventCard" data-event={JSON.stringify(featuredEvent)}>
 					<div class="text-center max-w-2xl mx-auto mb-12">
-						<span class="inline-block px-3 py-1 rounded-full bg-red-600 text-white font-bold text-xs tracking-wider uppercase mb-3">
-							UPCOMING EVENT · 当期主打
-						</span>
-						<h2
-							class="text-3xl sm:text-4xl font-black text-brand-900"
-							x-text="event?.title"
-						></h2>
-						<p class="mt-2 text-lg font-bold text-rose-600">
-							陪留在奥克兰的你一起过节
-						</p>
+						<span class="inline-block px-3 py-1 rounded-full bg-red-600 text-white font-bold text-xs tracking-wider uppercase mb-3">UPCOMING EVENT · 当期主打</span>
+						<h2 class="text-3xl sm:text-4xl font-black text-brand-900" x-text="event?.title"></h2>
+						<p class="mt-2 text-lg font-bold text-rose-600">陪留在奥克兰的你一起过节</p>
 					</div>
 
-					<div
-						class="bg-white rounded-[2.5rem] shadow-xl shadow-rose-200/60 border-2 border-amber-300 overflow-hidden mb-14"
-						x-show="event"
-						x-cloak
-					>
+					<div class="bg-white rounded-[2.5rem] shadow-xl shadow-rose-200/60 border-2 border-amber-300 overflow-hidden mb-14" x-show="event" x-cloak>
 						<div class="bg-gradient-to-r from-red-700 via-rose-600 to-orange-600 px-6 py-5 sm:px-10 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
 							<div>
-								<h3
-									class="text-xl sm:text-2xl font-black"
-									x-text="event?.title"
-								></h3>
-								<p
-									class="text-rose-100 text-sm mt-0.5"
-									x-text="event?.subtitle"
-								></p>
+								<h3 class="text-xl sm:text-2xl font-black" x-text="event?.title"></h3>
+								<p class="text-rose-100 text-sm mt-0.5" x-text="event?.subtitle"></p>
 							</div>
-							<span
-								class="inline-flex self-start sm:self-center items-center gap-1.5 px-4 py-1.5 rounded-full bg-amber-300 text-brand-950 font-black text-xs sm:text-sm"
-								x-text="`🔥 ${event?.badge || ''}`"
-							></span>
+							<span class="inline-flex self-start sm:self-center items-center gap-1.5 px-4 py-1.5 rounded-full bg-amber-300 text-brand-950 font-black text-xs sm:text-sm" x-text="`🔥 ${event?.badge || ''}`"></span>
 						</div>
 
 						<div class="p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
 							<div class="lg:col-span-7 space-y-6">
 								<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 									<div class="flex items-start gap-3.5 p-4 rounded-2xl bg-rose-50 border border-rose-100">
-										<div class="w-10 h-10 rounded-xl bg-red-600 text-white flex items-center justify-center shrink-0 text-xl">
-											📅
-										</div>
+										<div class="w-10 h-10 rounded-xl bg-red-600 text-white flex items-center justify-center shrink-0 text-xl">📅</div>
 										<div>
-											<p class="text-xs font-bold text-rose-600 uppercase">
-												活动时间
-											</p>
-											<p
-												class="font-black text-brand-900 mt-0.5"
-												x-text="event?.displayDate"
-											></p>
-											<p
-												class="text-sm font-bold text-stone-600"
-												x-text="event?.time"
-											></p>
+											<p class="text-xs font-bold text-rose-600 uppercase">活动时间</p>
+											<p class="font-black text-brand-900 mt-0.5" x-text="event?.displayDate"></p>
+											<p class="text-sm font-bold text-stone-600" x-text="event?.time"></p>
 										</div>
 									</div>
-
 									<div class="flex items-start gap-3.5 p-4 rounded-2xl bg-amber-50 border border-amber-100">
-										<div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 text-xl">
-											📍
-										</div>
+										<div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 text-xl">📍</div>
 										<div>
-											<p class="text-xs font-bold text-amber-700 uppercase">
-												活动地点
-											</p>
-											<p
-												class="font-black text-brand-900 mt-0.5"
-												x-text="event?.location"
-											></p>
-											<p
-												class="text-xs font-medium text-stone-600"
-												x-text="event?.address"
-											></p>
+											<p class="text-xs font-bold text-amber-700 uppercase">活动地点</p>
+											<p class="font-black text-brand-900 mt-0.5" x-text="event?.location"></p>
+											<p class="text-xs font-medium text-stone-600" x-text="event?.address"></p>
 										</div>
 									</div>
 								</div>
 
 								<div class="p-5 rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200">
-									<h4 class="font-black text-brand-900 mb-3 flex items-center gap-2">
-										✨ 活动亮点
-									</h4>
+									<h4 class="font-black text-brand-900 mb-3 flex items-center gap-2">✨ 活动亮点</h4>
 									<div class="flex flex-wrap gap-2">
-										<template
-											x-for="item in event?.highlights || []"
-											:key="item"
-										>
-											<span
-												class="px-3 py-1.5 rounded-xl bg-white text-brand-800 font-bold text-sm border border-amber-200 shadow-sm"
-												x-text="item"
-											></span>
+										<template x-for="item in event?.highlights || []" :key="item">
+											<span class="px-3 py-1.5 rounded-xl bg-white text-brand-800 font-bold text-sm border border-amber-200 shadow-sm" x-text="item"></span>
 										</template>
 									</div>
 								</div>
 
 								<div>
-									<h4 class="font-black text-brand-900 mb-2">
-										🎪 互动环节
-									</h4>
-									<p
-										class="text-stone-700 font-bold text-sm sm:text-base bg-rose-50/80 px-4 py-3 rounded-xl border border-rose-100"
-										x-text="event?.segments"
-									></p>
+									<h4 class="font-black text-brand-900 mb-2">🎪 互动环节</h4>
+									<p class="text-stone-700 font-bold text-sm sm:text-base bg-rose-50/80 px-4 py-3 rounded-xl border border-rose-100" x-text="event?.segments"></p>
 								</div>
 							</div>
 
 							<div class="lg:col-span-5 flex flex-col justify-between bg-brand-900 text-white rounded-3xl p-6 sm:p-8 relative overflow-hidden">
-								<div class="absolute -right-8 -bottom-8 text-8xl opacity-10 select-none">
-									🎉
-								</div>
+								<div class="absolute -right-8 -bottom-8 text-8xl opacity-10 select-none">🎉</div>
 								<div>
-									<h4 class="text-gold-300 font-black text-lg mb-4 flex items-center gap-2">
-										📜 参与规则
-									</h4>
+									<h4 class="text-gold-300 font-black text-lg mb-4 flex items-center gap-2">📜 参与规则</h4>
 									<ul class="space-y-4 text-sm sm:text-base font-medium">
-										<template
-											x-for="(rule, idx) in event?.rules || []"
-											:key="rule"
-										>
+										<template x-for="(rule, idx) in event?.rules || []" :key="rule">
 											<li class="flex items-start gap-3">
-												<span
-													class="w-6 h-6 rounded-full text-xs shrink-0 mt-0.5 flex items-center justify-center"
-													:class="ruleBadgeClass(idx)"
-													x-text="idx + 1"
-												></span>
+												<span class="w-6 h-6 rounded-full text-xs shrink-0 mt-0.5 flex items-center justify-center" :class="ruleBadgeClass(idx)" x-text="idx + 1"></span>
 												<span x-text="rule"></span>
 											</li>
 										</template>
 									</ul>
 								</div>
 
-								<a
-									:href="events?.date ? `/events?date=${event.date}` : '/events'"
-									class="block text-center mt-8 w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-300 to-gold-500 text-brand-950 font-black text-base hover:scale-[1.02] transition-transform cursor-pointer shadow-lg"
-								>
+								<a :href="event?.date ? `/events?date=${event.date}` : '/events'" class="block text-center mt-8 w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-300 to-gold-500 text-brand-950 font-black text-base hover:scale-[1.02] transition-transform cursor-pointer shadow-lg">
 									立即锁定席位 →
 								</a>
 							</div>
@@ -474,227 +290,191 @@ import { featuredEvent } from "../data/events";
 
 				<div class="h-10 md:h-16" aria-hidden="true"></div>
 
+				<!-- 会员卡片 -->
 				<div class="mt-4">
 					<div class="text-center max-w-3xl mx-auto mb-10">
-						<span class="inline-block px-3.5 py-1 rounded-full bg-rose-100 text-brand-700 font-black text-xs tracking-wider uppercase mb-2">
-							👑 会员制度 · 6个月周期
-						</span>
-						<h3 class="text-2xl sm:text-3xl font-black text-brand-900">
-							加入会员，开启你的高质量社交与恋爱之旅
-						</h3>
-						<p class="text-stone-600 text-sm sm:text-base mt-1.5">
-							首批会员限时特惠 ·
-							点击任意会员卡片即可直接报名锁定席位
-						</p>
+						<span class="inline-block px-3.5 py-1 rounded-full bg-rose-100 text-brand-700 font-black text-xs tracking-wider uppercase mb-2">👑 会员制度 · 6个月周期</span>
+						<h3 class="text-2xl sm:text-3xl font-black text-brand-900">加入会员，开启你的高质量社交与恋爱之旅</h3>
+						<p class="text-stone-600 text-sm sm:text-base mt-1.5">点击任意会员卡片即可直接报名锁定席位</p>
 					</div>
 
-					<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+					<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
+						<!-- VIP1 -->
 						<div class="ticket-card-gold rounded-[2rem] p-6 sm:p-7 hover:-translate-y-1.5 hover:shadow-xl transition-all flex flex-col justify-between">
 							<div>
 								<div class="text-center pb-4 border-b border-amber-300/80">
-									<h4 class="text-xl font-black text-brand-900">
-										VIP1 社交体验会员
-									</h4>
-									<p class="text-xs sm:text-sm text-stone-600 font-medium mt-1">
-										扩大社交圈，遇见更多可能
-									</p>
-									<div class="mt-4 inline-block px-3 py-1 rounded-full bg-amber-200/70 text-brand-900 text-xs font-bold line-through">
-										原价 $299 / 6个月
-									</div>
+									<h4 class="text-xl font-black text-brand-900">VIP1 社交拓展会员</h4>
+									<p class="text-xs sm:text-sm text-brand-700 font-bold mt-1">非单身也可以参加</p>
+									<p class="text-xs text-stone-600 font-medium mt-0.5">扩大社交圈，结识更多朋友</p>
 									<div class="mt-3 rounded-2xl bg-gradient-to-r from-red-600 to-rose-600 text-white py-3 px-4 shadow-sm">
-										<span class="block text-[11px] font-bold text-rose-100">
-											首批会员特价 · 限时优惠
-										</span>
+										<span class="block text-[11px] font-bold text-rose-100">赠送 2场 免费线下活动</span>
 										<div class="mt-0.5 flex items-baseline justify-center gap-1">
-											<span class="text-3xl sm:text-4xl font-black text-gold-300">
-												$279
-											</span>
-											<span class="text-xs font-bold text-rose-100">
-												/ 6个月
-											</span>
+											<span class="text-3xl sm:text-4xl font-black text-gold-300">$290</span>
+											<span class="text-xs font-bold text-rose-100">/ 半年期</span>
 										</div>
 									</div>
 								</div>
 								<ul class="mt-5 space-y-3 text-sm text-stone-700 font-medium">
 									<li class="flex items-start gap-2.5">
-										<span class="w-5 h-5 rounded-full bg-red-600 text-white text-xs flex items-center justify-center shrink-0 mt-0.5">
-											✓
-										</span>
-										<span>赠送1场免费线下活动</span>
+										<span class="w-5 h-5 rounded-full bg-red-600 text-white text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+										<span>加入会员社群</span>
 									</li>
 									<li class="flex items-start gap-2.5">
-										<span class="w-5 h-5 rounded-full bg-red-600 text-white text-xs flex items-center justify-center shrink-0 mt-0.5">
-											✓
-										</span>
-										<span>
-											每月不少于2-3场活动，优先报名
-										</span>
+										<span class="w-5 h-5 rounded-full bg-red-600 text-white text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+										<span>参与线下活动</span>
 									</li>
 									<li class="flex items-start gap-2.5">
-										<span class="w-5 h-5 rounded-full bg-red-600 text-white text-xs flex items-center justify-center shrink-0 mt-0.5">
-											✓
-										</span>
-										<span>所有活动享会员价</span>
+										<span class="w-5 h-5 rounded-full bg-red-600 text-white text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+										<span>拓展优质社交圈</span>
 									</li>
 									<li class="flex items-start gap-2.5">
-										<span class="w-5 h-5 rounded-full bg-red-600 text-white text-xs flex items-center justify-center shrink-0 mt-0.5">
-											✓
-										</span>
-										<span>加入会员线上社群</span>
+										<span class="w-5 h-5 rounded-full bg-red-600 text-white text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+										<span>结交新朋友</span>
 									</li>
 									<li class="flex items-start gap-2.5">
-										<span class="w-5 h-5 rounded-full bg-red-600 text-white text-xs flex items-center justify-center shrink-0 mt-0.5">
-											✓
-										</span>
-										<span>参与互动游戏与主题分享</span>
+										<span class="w-5 h-5 rounded-full bg-red-600 text-white text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+										<span>活动享受VIP特价</span>
 									</li>
 								</ul>
 							</div>
-							<div class="mt-6 pt-2 cursor-pointer">
-								<span class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-black text-sm text-center block shadow-sm transition-colors">
-									<a href="/register">加入会员</a>
-								</span>
+							<div class="mt-6 pt-2">
+								<a href="/register" class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-black text-sm text-center block shadow-sm transition-colors">
+									加入会员
+								</a>
 							</div>
 						</div>
 
+						<!-- VIP2 -->
 						<div class="ticket-card-vip text-white rounded-[2rem] p-6 sm:p-7 hover:-translate-y-1.5 hover:shadow-2xl transition-all flex flex-col justify-between relative shadow-xl ring-4 ring-amber-300/70">
-							<span class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gold-300 text-brand-950 font-black text-xs shadow whitespace-nowrap">
-								🎯 最受欢迎 · 精准匹配
-							</span>
+							<span class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gold-300 text-brand-950 font-black text-xs shadow whitespace-nowrap">🎯 最受欢迎 · 精准匹配</span>
 							<div>
 								<div class="text-center pb-4 border-b border-white/25 pt-1">
-									<h4 class="text-xl font-black text-white">
-										VIP2 精准匹配会员
-									</h4>
-									<p class="text-xs sm:text-sm text-rose-100 font-medium mt-1">
-										专业指导，精准匹配
-									</p>
-									<div class="mt-4 inline-block px-3 py-1 rounded-full bg-black/20 text-rose-100 text-xs font-bold line-through">
-										原价 $449 / 6个月
-									</div>
+									<h4 class="text-xl font-black text-white">VIP2 精准匹配会员</h4>
+									<p class="text-xs sm:text-sm text-rose-100 font-medium mt-1">专业指导，精准匹配</p>
 									<div class="mt-3 rounded-2xl bg-brand-950/45 border border-gold-300/60 text-white py-3 px-4">
-										<span class="block text-[11px] font-bold text-gold-200">
-											首批会员特价 · 限时优惠
-										</span>
+										<span class="block text-[11px] font-bold text-gold-200">赠送 3场 免费线下活动</span>
 										<div class="mt-0.5 flex items-baseline justify-center gap-1">
-											<span class="text-3xl sm:text-4xl font-black text-gold-300">
-												$369
-											</span>
-											<span class="text-xs font-bold text-rose-100">
-												/ 6个月
-											</span>
+											<span class="text-3xl sm:text-4xl font-black text-gold-300">$480</span>
+											<span class="text-xs font-bold text-rose-100">/ 半年期</span>
 										</div>
 									</div>
 								</div>
 								<ul class="mt-5 space-y-3 text-sm text-rose-50 font-medium">
 									<li class="flex items-start gap-2.5">
-										<span class="w-5 h-5 rounded-full bg-gold-300 text-brand-950 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">
-											✓
-										</span>
+										<span class="w-5 h-5 rounded-full bg-gold-300 text-brand-950 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
 										<span>包含VIP1全部权益</span>
 									</li>
 									<li class="flex items-start gap-2.5">
-										<span class="w-5 h-5 rounded-full bg-gold-300 text-brand-950 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">
-											✓
-										</span>
-										<span>赠送3场免费线下活动</span>
+										<span class="w-5 h-5 rounded-full bg-gold-300 text-brand-950 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+										<span>专业择偶指导</span>
 									</li>
 									<li class="flex items-start gap-2.5">
-										<span class="w-5 h-5 rounded-full bg-gold-300 text-brand-950 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">
-											✓
-										</span>
-										<span>
-											30分钟线上1V1专属咨询（电话或视频）
-										</span>
-									</li>
-									<li class="flex items-start gap-2.5">
-										<span class="w-5 h-5 rounded-full bg-gold-300 text-brand-950 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">
-											✓
-										</span>
+										<span class="w-5 h-5 rounded-full bg-gold-300 text-brand-950 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
 										<span>定制化匹配推荐</span>
 									</li>
 									<li class="flex items-start gap-2.5">
-										<span class="w-5 h-5 rounded-full bg-gold-300 text-brand-950 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">
-											✓
-										</span>
+										<span class="w-5 h-5 rounded-full bg-gold-300 text-brand-950 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+										<span>30分钟线上咨询（电话或视频）</span>
+									</li>
+									<li class="flex items-start gap-2.5">
+										<span class="w-5 h-5 rounded-full bg-gold-300 text-brand-950 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
 										<span>累计1小时恋爱答疑</span>
 									</li>
 								</ul>
 							</div>
-							<div class="mt-6 pt-2 cursor-pointer">
-								<span class="w-full py-3 rounded-xl bg-white hover:bg-amber-50 text-brand-800 font-black text-sm text-center block shadow-md transition-colors">
-									<a href="/register">加入会员</a>
-								</span>
+							<div class="mt-6 pt-2">
+								<a href="/register" class="w-full py-3 rounded-xl bg-white hover:bg-amber-50 text-brand-800 font-black text-sm text-center block shadow-md transition-colors">
+									加入会员
+								</a>
 							</div>
 						</div>
 
+						<!-- VIP3 -->
 						<div class="ticket-card-gold rounded-[2rem] p-6 sm:p-7 hover:-translate-y-1.5 hover:shadow-xl transition-all flex flex-col justify-between">
 							<div>
 								<div class="text-center pb-4 border-b border-amber-300/80">
-									<h4 class="text-xl font-black text-brand-900">
-										VIP3 尊享恋爱陪伴会员
-									</h4>
-									<p class="text-xs sm:text-sm text-stone-600 font-medium mt-1">
-										专属顾问，深度陪伴
-									</p>
-									<div class="mt-4 inline-block px-3 py-1 rounded-full bg-amber-200/70 text-brand-900 text-xs font-bold line-through">
-										原价 $899 / 6个月
-									</div>
+									<h4 class="text-xl font-black text-brand-900">VIP3 高端恋爱陪伴会员</h4>
+									<p class="text-xs sm:text-sm text-stone-600 font-medium mt-1">线上匹配高级嘉宾</p>
 									<div class="mt-3 rounded-2xl bg-gradient-to-r from-red-600 to-rose-600 text-white py-3 px-4 shadow-sm">
-										<span class="block text-[11px] font-bold text-rose-100">
-											首批会员特价 · 限时优惠
-										</span>
+										<span class="block text-[11px] font-bold text-rose-100">赠送 6场 免费线下活动</span>
 										<div class="mt-0.5 flex items-baseline justify-center gap-1">
-											<span class="text-3xl sm:text-4xl font-black text-gold-300">
-												$799
-											</span>
-											<span class="text-xs font-bold text-rose-100">
-												/ 6个月
-											</span>
+											<span class="text-3xl sm:text-4xl font-black text-gold-300">$880</span>
+											<span class="text-xs font-bold text-rose-100">/ 半年期</span>
 										</div>
 									</div>
 								</div>
 								<ul class="mt-5 space-y-3 text-sm text-stone-700 font-medium">
 									<li class="flex items-start gap-2.5">
-										<span class="w-5 h-5 rounded-full bg-red-600 text-white text-xs flex items-center justify-center shrink-0 mt-0.5">
-											✓
-										</span>
+										<span class="w-5 h-5 rounded-full bg-red-600 text-white text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
 										<span>包含VIP1&amp;VIP2全部权益</span>
 									</li>
 									<li class="flex items-start gap-2.5">
-										<span class="w-5 h-5 rounded-full bg-red-600 text-white text-xs flex items-center justify-center shrink-0 mt-0.5">
-											✓
-										</span>
-										<span>赠送8场免费线下活动</span>
+										<span class="w-5 h-5 rounded-full bg-red-600 text-white text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+										<span>线上匹配高级嘉宾</span>
 									</li>
 									<li class="flex items-start gap-2.5">
-										<span class="w-5 h-5 rounded-full bg-red-600 text-white text-xs flex items-center justify-center shrink-0 mt-0.5">
-											✓
-										</span>
-										<span>
-											1次线下1V1深度咨询（60分钟）
-										</span>
+										<span class="w-5 h-5 rounded-full bg-red-600 text-white text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+										<span>60分钟专属咨询（视频或电话）</span>
 									</li>
 									<li class="flex items-start gap-2.5">
-										<span class="w-5 h-5 rounded-full bg-red-600 text-white text-xs flex items-center justify-center shrink-0 mt-0.5">
-											✓
-										</span>
+										<span class="w-5 h-5 rounded-full bg-red-600 text-white text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
 										<span>专属顾问，精准匹配优先权</span>
 									</li>
 									<li class="flex items-start gap-2.5">
-										<span class="w-5 h-5 rounded-full bg-red-600 text-white text-xs flex items-center justify-center shrink-0 mt-0.5">
-											✓
-										</span>
-										<span>
-											每月1次跟进 + 累计3小时1V1恋爱指导
-										</span>
+										<span class="w-5 h-5 rounded-full bg-red-600 text-white text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+										<span>每月1次跟进 + 累计3小时1V1恋爱指导</span>
 									</li>
 								</ul>
 							</div>
-							<div class="mt-6 pt-2 cursor-pointer">
-								<span class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-black text-sm text-center block shadow-sm transition-colors">
-									<a href="/register">加入会员</a>
-								</span>
+							<div class="mt-6 pt-2">
+								<a href="/register" class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-black text-sm text-center block shadow-sm transition-colors">
+									加入会员
+								</a>
+							</div>
+						</div>
+
+						<!-- VIP4 -->
+						<div class="ticket-card-gold rounded-[2rem] p-6 sm:p-7 hover:-translate-y-1.5 hover:shadow-xl transition-all flex flex-col justify-between">
+							<div>
+								<div class="text-center pb-4 border-b border-amber-300/80">
+									<h4 class="text-xl font-black text-brand-900">VIP4 国际高端线上会员</h4>
+									<p class="text-xs sm:text-sm text-brand-700 font-bold mt-1">非新西兰地区会员专用</p>
+									<p class="text-xs text-stone-600 font-medium mt-0.5">全球优质资源</p>
+									<div class="mt-3 rounded-2xl bg-gradient-to-r from-red-600 to-rose-600 text-white py-3 px-4 shadow-sm">
+										<span class="block text-[11px] font-bold text-rose-100">线上匹配，不含线下</span>
+										<div class="mt-0.5 flex items-baseline justify-center gap-1">
+											<span class="text-3xl sm:text-4xl font-black text-gold-300">$1,480</span>
+											<span class="text-xs font-bold text-rose-100">/ 半年期</span>
+										</div>
+									</div>
+								</div>
+								<ul class="mt-5 space-y-3 text-sm text-stone-700 font-medium">
+									<li class="flex items-start gap-2.5">
+										<span class="w-5 h-5 rounded-full bg-red-600 text-white text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+										<span>全球优质会员资源</span>
+									</li>
+									<li class="flex items-start gap-2.5">
+										<span class="w-5 h-5 rounded-full bg-red-600 text-white text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+										<span>高级嘉宾筛选</span>
+									</li>
+									<li class="flex items-start gap-2.5">
+										<span class="w-5 h-5 rounded-full bg-red-600 text-white text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+										<span>专属线上匹配顾问</span>
+									</li>
+									<li class="flex items-start gap-2.5">
+										<span class="w-5 h-5 rounded-full bg-red-600 text-white text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+										<span>一对一视频咨询</span>
+									</li>
+									<li class="flex items-start gap-2.5">
+										<span class="w-5 h-5 rounded-full bg-red-600 text-white text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+										<span>定制化匹配方案 · 跨地区会员对接</span>
+									</li>
+								</ul>
+							</div>
+							<div class="mt-6 pt-2">
+								<a href="/register" class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-black text-sm text-center block shadow-sm transition-colors">
+									加入会员
+								</a>
 							</div>
 						</div>
 					</div>
@@ -702,41 +482,28 @@ import { featuredEvent } from "../data/events";
 					<div class="mt-8 bg-white rounded-3xl border border-amber-300 p-5 sm:p-6 shadow-sm space-y-4">
 						<div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-center text-xs sm:text-sm">
 							<div class="p-3 rounded-2xl bg-amber-50 border border-amber-200">
-								<p class="font-black text-brand-900">
-									每月主题
-								</p>
+								<p class="font-black text-brand-900">每月主题</p>
 								<p class="text-stone-600 mt-0.5">线下活动</p>
 							</div>
 							<div class="p-3 rounded-2xl bg-amber-50 border border-amber-200">
-								<p class="font-black text-brand-900">
-									精准匹配
-								</p>
+								<p class="font-black text-brand-900">精准匹配</p>
 								<p class="text-stone-600 mt-0.5">高质量社交</p>
 							</div>
 							<div class="p-3 rounded-2xl bg-amber-50 border border-amber-200">
-								<p class="font-black text-brand-900">
-									恋爱咨询
-								</p>
+								<p class="font-black text-brand-900">恋爱咨询</p>
 								<p class="text-stone-600 mt-0.5">关系指导</p>
 							</div>
 							<div class="p-3 rounded-2xl bg-amber-50 border border-amber-200">
-								<p class="font-black text-brand-900">
-									会员社群
-								</p>
+								<p class="font-black text-brand-900">会员社群</p>
 								<p class="text-stone-600 mt-0.5">互动陪伴</p>
 							</div>
 							<div class="col-span-2 sm:col-span-1 p-3 rounded-2xl bg-amber-50 border border-amber-200">
-								<p class="font-black text-brand-900">
-									从相识到恋爱
-								</p>
+								<p class="font-black text-brand-900">从相识到恋爱</p>
 								<p class="text-stone-600 mt-0.5">全程支持</p>
 							</div>
 						</div>
-
 						<p class="text-xs sm:text-sm text-stone-600 bg-rose-50/80 border border-rose-200 rounded-2xl px-4 py-3 text-center">
-							<strong class="text-brand-800">
-								活动范围说明：
-							</strong>
+							<strong class="text-brand-800">活动范围说明：</strong>
 							会员权益中包含的免费线下活动，仅限奥克兰市内的常规社交活动，不包括过夜活动或奥克兰以外的活动。
 						</p>
 					</div>
@@ -745,113 +512,60 @@ import { featuredEvent } from "../data/events";
 		</section>
 
 		<!-- 品牌合作 -->
-		<section
-			id="collab"
-			class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
-		>
+		<section id="collab" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
 			<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
 				<div class="lg:col-span-6 space-y-6">
-					<span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-bold text-xs tracking-wider uppercase">
-						BRAND COLLABORATION · 品牌合作
-					</span>
+					<span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-bold text-xs tracking-wider uppercase">BRAND COLLABORATION · 品牌合作</span>
 					<h2 class="text-3xl sm:text-4xl font-black text-brand-900">
-						携手 <span class="text-red-600">YuanClub</span>
+						携手<span class="text-red-600">YuanClub</span>
 						<br />
 						玩转奥克兰本地流量
 					</h2>
-					<p class="text-stone-600 text-base leading-relaxed">
-						我们真诚邀请奥克兰本地商家、餐饮品牌、场地主理人与我们一起搞事情！通过高粘性的线下聚会与社交媒体传播，让您的品牌被更多年轻、高消费力的奥克兰华人看到。
-					</p>
+					<p class="text-stone-600 text-base leading-relaxed">我们真诚邀请奥克兰本地商家、餐饮品牌、场地主理人与我们一起搞事情！通过高粘性的线下聚会与社交媒体传播，让您的品牌被更多年轻、高消费力的奥克兰华人看到。</p>
 
 					<div class="grid grid-cols-2 gap-4 pt-2">
 						<div class="p-4 rounded-2xl bg-rose-50 border border-rose-200">
 							<p class="font-black text-brand-900">🏠 场地共建</p>
-							<p class="text-xs text-stone-600 mt-1">
-								餐厅、酒吧、活动空间联合引流
-							</p>
+							<p class="text-xs text-stone-600 mt-1">餐厅、酒吧、活动空间联合引流</p>
 						</div>
 						<div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
-							<p class="font-black text-brand-900">
-								🎁 伴手礼赞助
-							</p>
-							<p class="text-xs text-stone-600 mt-1">
-								产品精准触达高消费社交人群
-							</p>
+							<p class="font-black text-brand-900">🎁 伴手礼赞助</p>
+							<p class="text-xs text-stone-600 mt-1">产品精准触达高消费社交人群</p>
 						</div>
 						<div class="p-4 rounded-2xl bg-orange-50 border border-orange-200">
-							<p class="font-black text-brand-900">
-								🏆 抽奖奖品植入
-							</p>
-							<p class="text-xs text-stone-600 mt-1">
-								现场高光口播与品牌露出
-							</p>
+							<p class="font-black text-brand-900">🏆 抽奖奖品植入</p>
+							<p class="text-xs text-stone-600 mt-1">现场高光口播与品牌露出</p>
 						</div>
 						<div class="p-4 rounded-2xl bg-red-50 border border-red-200">
-							<p class="font-black text-brand-900">
-								🎭 联合策划主题局
-							</p>
-							<p class="text-xs text-stone-600 mt-1">
-								定制专属品牌派对与宣发
-							</p>
+							<p class="font-black text-brand-900">🎭 联合策划主题局</p>
+							<p class="text-xs text-stone-600 mt-1">定制专属品牌派对与宣发</p>
 						</div>
 					</div>
 				</div>
 
-				<div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border-2 border-amber-300 shadow-xl shadow-rose-100">
+				<div x-data="collabForm" class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border-2 border-amber-300 shadow-xl shadow-rose-100">
 					<h3 class="text-xl font-black text-brand-900 mb-5 flex items-center gap-2">
-						<span>🤝</span> 提交合作意向
+						<span>🤝</span>提交合作意向
 					</h3>
-					<form id="collab-form" class="space-y-4">
+					<form @submit.prevent="submitCollab" class="space-y-4">
 						<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 							<div>
-								<label class="block text-xs font-bold text-stone-700 mb-1">
-									品牌 / 公司名称 *
-								</label>
-								<input
-									id="collab-company-name"
-									type="text"
-									required
-									placeholder="您的品牌名称"
-									maxlength="50"
-									class="w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm"
-								/>
+								<label class="block text-xs font-bold text-stone-700 mb-1">品牌 / 公司名称 *</label>
+								<input type="text" required x-model.trim="form.companyName" placeholder="您的品牌名称" maxlength="50" class="w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm" />
 							</div>
 							<div>
-								<label class="block text-xs font-bold text-stone-700 mb-1">
-									联系人Email *
-								</label>
-								<input
-									id="collab-contact-email"
-									type="text"
-									required
-									placeholder="您的称呼"
-									maxlength="50"
-									class="w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm"
-								/>
+								<label class="block text-xs font-bold text-stone-700 mb-1">联系人Email *</label>
+								<input type="email" required x-model.trim="form.contactEmail" placeholder="您的邮箱" maxlength="50" class="w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm" />
 							</div>
 						</div>
 						<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 							<div>
-								<label class="block text-xs font-bold text-stone-700 mb-1">
-									电话 *
-								</label>
-								<input
-									id="collab-phone"
-									type="text"
-									required
-									placeholder="方便主理人联系您"
-									maxlength="20"
-									class="w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm"
-								/>
+								<label class="block text-xs font-bold text-stone-700 mb-1">电话 *</label>
+								<input type="text" required x-model.trim="form.phone" placeholder="方便主理人联系您" maxlength="20" class="w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm" />
 							</div>
 							<div>
-								<label class="block text-xs font-bold text-stone-700 mb-1">
-									合作类型
-								</label>
-								<select
-									id="collab-type"
-									class="w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm"
-								>
+								<label class="block text-xs font-bold text-stone-700 mb-1">合作类型</label>
+								<select x-model="form.partnershipType" class="w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm">
 									<option>场地共建</option>
 									<option>伴手礼 / 奖品赞助</option>
 									<option>联合策划主题局</option>
@@ -860,188 +574,25 @@ import { featuredEvent } from "../data/events";
 							</div>
 						</div>
 						<div>
-							<label class="block text-xs font-bold text-stone-700 mb-1">
-								合作简述
-							</label>
-							<textarea
-								id="collab-summary"
-								rows="3"
-								placeholder="简单说说您的品牌和合作想法吧~"
-								maxlength="300"
-								class="w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm"
-							></textarea>
+							<label class="block text-xs font-bold text-stone-700 mb-1">合作简述</label>
+							<textarea rows="3" x-model.trim="form.summary" placeholder="简单说说您的品牌和合作想法吧~" maxlength="300" class="w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm"></textarea>
 						</div>
 						<button
 							type="submit"
-							class="w-full py-3 rounded-xl bg-gradient-to-r from-red-600 to-orange-500 text-white font-black text-base shadow-md hover:shadow-lg transition-all cursor-pointer"
-						>
-							发送合作邀请
-						</button>
+							:disabled="submitting"
+							class="w-full py-3 rounded-xl bg-gradient-to-r from-red-600 to-orange-500 text-white font-black text-base shadow-md hover:shadow-lg transition-all cursor-pointer disabled:opacity-60"
+							x-text="submitting ? '发送中...' : '发送合作邀请'"
+						></button>
 					</form>
-					<div
-						id="collab-success"
-						class="hidden mt-4 p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 font-bold text-sm text-center"
-					>
-						🎉 收到啦！我们的商务负责人会在24小时内通过 电话/邮箱
-						联系您。
+
+					<div x-show="status === 'success'" x-cloak class="mt-4 p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 font-bold text-sm text-center">
+						🎉 收到啦！我们的商务负责人会在24小时内通过 电话/邮箱 联系您。
 					</div>
-					<div
-						id="collab-error"
-						class="hidden mt-4 p-4 rounded-2xl bg-red-50 border border-red-300 text-red-900 font-bold text-sm text-center"
-					>
-						⚠️
-						发送信息出错，请检查Email是否正确或直接通过微信/电话联系我们。
+					<div x-show="status === 'error'" x-cloak class="mt-4 p-4 rounded-2xl bg-red-50 border border-red-300 text-red-900 font-bold text-sm text-center">
+						⚠️ 发送信息出错，请检查Email是否正确或直接通过微信/电话联系我们。
 					</div>
 				</div>
 			</div>
 		</section>
 	</main>
-
-	<WeChatModal_1 />
-	<WeChatModal_2 />
-
-	<style>
-		.hero-gradient {
-			background: linear-gradient(
-				135deg,
-				#b91c1c 0%,
-				#e11d48 45%,
-				#ea580c 100%
-			);
-		}
-
-		.text-gold-gradient {
-			background: linear-gradient(
-				to bottom,
-				#fef08a 0%,
-				#fbbf24 55%,
-				#d97706 100%
-			);
-			-webkit-background-clip: text;
-			-webkit-text-fill-color: transparent;
-		}
-
-		.ticket-card-gold {
-			background: linear-gradient(160deg, #fffbeb 0%, #fef3c7 100%);
-			border: 2px solid #f59e0b;
-		}
-
-		.ticket-card-vip {
-			background: linear-gradient(
-				160deg,
-				#be123c 0%,
-				#e11d48 50%,
-				#f59e0b 100%
-			);
-			border: 2px solid #fde047;
-		}
-
-		.wave-divider {
-			line-height: 0;
-		}
-
-		.polaroid-shadow {
-			box-shadow:
-				0 20px 45px -10px rgba(136, 19, 55, 0.45),
-				0 0 0 6px rgba(255, 255, 255, 0.92);
-		}
-
-		.sticker-shadow {
-			box-shadow: 0 8px 20px -4px rgba(159, 18, 57, 0.35);
-		}
-	</style>
-
-	<script>
-		function registerFeaturedEventCard(Alpine) {
-			Alpine.data("featuredEventCard", () => ({
-				event: null,
-
-				init() {
-					const raw = this.$el.dataset.event;
-					if (!raw) return;
-					this.event = JSON.parse(raw);
-				},
-
-				ruleBadgeClass(idx) {
-					if (idx === 0) return "bg-rose-500 text-white";
-					if (idx === 1) return "bg-orange-500 text-white";
-					return "bg-amber-500 text-brand-950 font-black";
-				},
-			}));
-		}
-
-		if (window.Alpine) {
-			registerFeaturedEventCard(window.Alpine);
-		} else {
-			document.addEventListener("alpine:init", (e) => {
-				registerFeaturedEventCard(e.detail?.alpine || window.Alpine);
-			});
-		}
-
-		document
-			.getElementById("wechat-modal-1")
-			?.addEventListener("click", (e) => {
-				document
-					.getElementById("qr-modal-1")
-					.classList.remove("hidden");
-				document.getElementById("qr-modal-1").classList.add("flex");
-			});
-
-		document
-			.getElementById("wechat-modal-2")
-			?.addEventListener("click", (e) => {
-				document
-					.getElementById("qr-modal-2")
-					.classList.remove("hidden");
-				document.getElementById("qr-modal-2").classList.add("flex");
-			});
-
-		document
-			.getElementById("collab-form")
-			?.addEventListener("submit", async (e) => {
-				e.preventDefault();
-
-				const res = await fetch("/.netlify/functions/partnership", {
-					method: "POST",
-					headers: { "Content-Type": "application/json" },
-					body: JSON.stringify({
-						company_name: (
-							document.getElementById("collab-company-name")
-								?.value || ""
-						).trim(),
-						contact_email: (
-							document.getElementById("collab-contact-email")
-								?.value || ""
-						).trim(),
-						contact_phone: (
-							document.getElementById("collab-phone")?.value || ""
-						).trim(),
-						partnership_type: (
-							document.getElementById("collab-type")?.value || ""
-						).trim(),
-						partnership_summary: (
-							document.getElementById("collab-summary")?.value ||
-							""
-						).trim(),
-					}),
-				});
-				if (!res.ok) {
-					document
-						.getElementById("collab-error")
-						?.classList.remove("hidden");
-					document
-						.getElementById("collab-success")
-						?.classList.add("hidden");
-					return;
-				}
-
-				document.getElementById("collab-form").reset();
-				document
-					.getElementById("collab-error")
-					?.classList.add("hidden");
-				document
-					.getElementById("collab-success")
-					?.classList.remove("hidden");
-			});
-	</script>
 </Layout>

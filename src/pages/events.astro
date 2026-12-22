@@ -4,18 +4,13 @@ import { eventsData } from "../data/events";
 ---
 
 <Layout>
-  <div x-data="eventCalendarPage()" data-events={JSON.stringify(eventsData)}>
-    <!-- 页面 Hero 头部 -->
+  <div x-data="eventCalendarPage" data-events={JSON.stringify(eventsData)}>
     <section class="hero-gradient text-white py-10 md:py-14 relative overflow-hidden">
       <div class="absolute -top-20 -right-20 w-72 h-72 bg-amber-300/20 rounded-full blur-3xl pointer-events-none"></div>
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
-        <span
-          class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/15 border border-gold-300/60 text-gold-200 font-bold text-xs tracking-wider uppercase mb-3"
-        >
-          EVENT CALENDAR · 近3个月活动排期
-        </span>
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/15 border border-gold-300/60 text-gold-200 font-bold text-xs tracking-wider uppercase mb-3">EVENT CALENDAR · 近3个月活动排期</span>
         <h1 class="font-fun text-3xl sm:text-4xl md:text-5xl tracking-wide drop-shadow">
-          线下活动 <span class="text-gold-gradient">日历与报名</span>
+          线下活动<span class="text-gold-gradient">日历与报名</span>
         </h1>
         <p class="mt-3 text-rose-100 text-sm sm:text-base max-w-2xl mx-auto">
           点击日历中<span class="text-gold-300 font-black">高亮标注</span>的日期，即可查看当日活动详情并在线填写报名表
@@ -23,9 +18,7 @@ import { eventsData } from "../data/events";
       </div>
     </section>
 
-    <!-- 主体内容：近3个月日历 + 活动详情与报名表 -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14 space-y-10">
-      <!-- 图例说明 -->
       <div class="flex flex-wrap items-center justify-between gap-4 bg-white px-5 py-3.5 rounded-2xl border border-rose-200 shadow-sm">
         <div class="flex flex-wrap items-center gap-5 text-xs sm:text-sm font-bold text-stone-700">
           <span class="inline-flex items-center gap-2">
@@ -42,7 +35,7 @@ import { eventsData } from "../data/events";
           </span>
         </div>
         <span class="text-xs font-bold text-rose-600 bg-rose-50 px-3 py-1 rounded-full">
-          共 <span x-text="events.length"></span> 场近期活动
+          共<span x-text="events.length"></span>场近期活动
         </span>
       </div>
 
@@ -83,13 +76,7 @@ import { eventsData } from "../data/events";
                     ></span>
                   </button>
 
-                  <button
-                    x-show="cell.day && !cell.hasEvent"
-                    type="button"
-                    disabled
-                    class="w-full h-10 rounded-xl bg-stone-50 text-stone-300 font-medium text-sm cursor-not-allowed select-none"
-                    x-text="cell.day"
-                  ></button>
+                  <button x-show="cell.day && !cell.hasEvent" type="button" disabled class="w-full h-10 rounded-xl bg-stone-50 text-stone-300 font-medium text-sm cursor-not-allowed select-none" x-text="cell.day"></button>
                 </div>
               </template>
             </div>
@@ -97,29 +84,22 @@ import { eventsData } from "../data/events";
         </template>
       </div>
 
-      <!-- 选中日期的活动详情与报名表 -->
-      <section id="event-detail-section" class="scroll-mt-24" x-show="selectedEvent" x-cloak>
+      <!-- 活动详情与报名表 -->
+      <section x-ref="detailSection" class="scroll-mt-24" x-show="selectedEvent" x-cloak>
         <div class="bg-white rounded-[2.5rem] shadow-xl shadow-rose-200/60 border-2 border-amber-300 overflow-hidden">
-          <!-- 详情头部 -->
           <div class="bg-gradient-to-r from-red-700 via-rose-600 to-orange-600 px-6 py-5 sm:px-10 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h2 class="text-xl sm:text-2xl font-black" x-text="selectedEvent?.title"></h2>
               <p class="text-rose-100 text-sm mt-0.5" x-text="selectedEvent?.subtitle"></p>
             </div>
-            <span
-              class="inline-flex self-start sm:self-center items-center gap-1.5 px-4 py-1.5 rounded-full bg-amber-300 text-brand-950 font-black text-xs sm:text-sm"
-              x-text="`🔥 ${selectedEvent?.badge || ''}`"
-            ></span>
+            <span class="inline-flex self-start sm:self-center items-center gap-1.5 px-4 py-1.5 rounded-full bg-amber-300 text-brand-950 font-black text-xs sm:text-sm" x-text="`🔥 ${selectedEvent?.badge || ''}`"></span>
           </div>
 
           <div class="p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
-            <!-- 左侧：活动详情 -->
             <div class="lg:col-span-7 space-y-6">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-rose-50 border border-rose-100">
-                  <div class="w-10 h-10 rounded-xl bg-red-600 text-white flex items-center justify-center shrink-0 text-xl">
-                    📅
-                  </div>
+                  <div class="w-10 h-10 rounded-xl bg-red-600 text-white flex items-center justify-center shrink-0 text-xl">📅</div>
                   <div>
                     <p class="text-xs font-bold text-rose-600 uppercase">活动时间</p>
                     <p class="font-black text-brand-900 mt-0.5" x-text="selectedEvent?.displayDate"></p>
@@ -127,9 +107,7 @@ import { eventsData } from "../data/events";
                   </div>
                 </div>
                 <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-amber-50 border border-amber-100">
-                  <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 text-xl">
-                    📍
-                  </div>
+                  <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 text-xl">📍</div>
                   <div>
                     <p class="text-xs font-bold text-amber-700 uppercase">活动地点</p>
                     <p class="font-black text-brand-900 mt-0.5" x-text="selectedEvent?.location"></p>
@@ -142,20 +120,14 @@ import { eventsData } from "../data/events";
                 <h3 class="font-black text-brand-900 mb-3 flex items-center gap-2">✨ 活动亮点</h3>
                 <div class="flex flex-wrap gap-2">
                   <template x-for="h in selectedEvent?.highlights || []" :key="h">
-                    <span
-                      class="px-3 py-1.5 rounded-xl bg-white text-brand-800 font-bold text-sm border border-amber-200 shadow-sm"
-                      x-text="h"
-                    ></span>
+                    <span class="px-3 py-1.5 rounded-xl bg-white text-brand-800 font-bold text-sm border border-amber-200 shadow-sm" x-text="h"></span>
                   </template>
                 </div>
               </div>
 
               <div>
                 <h3 class="font-black text-brand-900 mb-2">🎪 互动环节</h3>
-                <p
-                  class="text-stone-700 font-bold text-sm sm:text-base bg-rose-50/80 px-4 py-3 rounded-xl border border-rose-100"
-                  x-text="selectedEvent?.segments"
-                ></p>
+                <p class="text-stone-700 font-bold text-sm sm:text-base bg-rose-50/80 px-4 py-3 rounded-xl border border-rose-100" x-text="selectedEvent?.segments"></p>
               </div>
 
               <div class="bg-brand-900 text-white rounded-3xl p-6 relative overflow-hidden">
@@ -164,10 +136,7 @@ import { eventsData } from "../data/events";
                 <ul class="space-y-2.5 text-sm font-medium">
                   <template x-for="(rule, i) in selectedEvent?.rules || []" :key="rule">
                     <li class="flex items-start gap-3">
-                      <span
-                        class="w-5 h-5 rounded-full bg-amber-400 text-brand-950 font-black flex items-center justify-center text-xs shrink-0 mt-0.5"
-                        x-text="i + 1"
-                      ></span>
+                      <span class="w-5 h-5 rounded-full bg-amber-400 text-brand-950 font-black flex items-center justify-center text-xs shrink-0 mt-0.5" x-text="i + 1"></span>
                       <span x-text="rule"></span>
                     </li>
                   </template>
@@ -175,11 +144,10 @@ import { eventsData } from "../data/events";
               </div>
             </div>
 
-            <!-- 右侧：在线报名表 -->
             <div class="lg:col-span-5">
               <div class="bg-rose-50/60 rounded-3xl p-6 border-2 border-rose-200 sticky top-24">
                 <h3 class="text-xl font-black text-brand-900 mb-1 flex items-center gap-2">
-                  <span>📝</span> 活动报名登记
+                  <span>📝</span>活动报名登记
                 </h3>
                 <p class="text-xs text-stone-600 mb-5">填写以下信息即可锁定席位，提交后我们会尽快联系您确认。</p>
 
@@ -187,54 +155,30 @@ import { eventsData } from "../data/events";
                   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
                     <div>
                       <label class="block text-xs font-bold text-stone-700 mb-1">姓名 / 昵称 *</label>
-                      <input
-                        type="text"
-                        required
-                        x-model.trim="form.name"
-                        placeholder="怎么称呼您"
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-rose-200 bg-white focus:outline-none focus:ring-2 focus:ring-red-500 text-sm"
-                      />
+                      <input type="text" required x-model.trim="form.name" placeholder="怎么称呼您" class="w-full px-3.5 py-2.5 rounded-xl border border-rose-200 bg-white focus:outline-none focus:ring-2 focus:ring-red-500 text-sm" />
                     </div>
                     <div>
                       <label class="block text-xs font-bold text-stone-700 mb-1">联系电话 *</label>
-                      <input
-                        type="text"
-                        required
-                        x-model.trim="form.contact"
-                        placeholder="用于活动签到核验"
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-rose-200 bg-white focus:outline-none focus:ring-2 focus:ring-red-500 text-sm"
-                      />
+                      <input type="text" required x-model.trim="form.contact" placeholder="用于活动签到核验" class="w-full px-3.5 py-2.5 rounded-xl border border-rose-200 bg-white focus:outline-none focus:ring-2 focus:ring-red-500 text-sm" />
                     </div>
                   </div>
 
                   <div>
                     <label class="block text-xs font-bold text-stone-700 mb-1">电子邮箱 *</label>
-                    <input
-                      type="email"
-                      required
-                      x-model.trim="form.email"
-                      placeholder="接收电子入场券"
-                      class="w-full px-3.5 py-2.5 rounded-xl border border-rose-200 bg-white focus:outline-none focus:ring-2 focus:ring-red-500 text-sm"
-                    />
+                    <input type="email" required x-model.trim="form.email" placeholder="接收电子入场券" class="w-full px-3.5 py-2.5 rounded-xl border border-rose-200 bg-white focus:outline-none focus:ring-2 focus:ring-red-500 text-sm" />
                   </div>
 
                   <div class="grid grid-cols-2 gap-3">
                     <div>
                       <label class="block text-xs font-bold text-stone-700 mb-1">感情状态（分桌用）</label>
-                      <select
-                        x-model="form.relationshipStatus"
-                        class="w-full px-3 py-2.5 rounded-xl border border-rose-200 bg-white focus:outline-none focus:ring-2 focus:ring-red-500 text-sm"
-                      >
+                      <select x-model="form.relationshipStatus" class="w-full px-3 py-2.5 rounded-xl border border-rose-200 bg-white focus:outline-none focus:ring-2 focus:ring-red-500 text-sm">
                         <option>单身</option>
                         <option>非单身</option>
                       </select>
                     </div>
                     <div>
                       <label class="block text-xs font-bold text-stone-700 mb-1">年龄段（分桌用）</label>
-                      <select
-                        x-model="form.ageGroup"
-                        class="w-full px-3 py-2.5 rounded-xl border border-rose-200 bg-white focus:outline-none focus:ring-2 focus:ring-red-500 text-sm"
-                      >
+                      <select x-model="form.ageGroup" class="w-full px-3 py-2.5 rounded-xl border border-rose-200 bg-white focus:outline-none focus:ring-2 focus:ring-red-500 text-sm">
                         <option>18-25岁</option>
                         <option>26-32岁</option>
                         <option>33-40岁</option>
@@ -246,10 +190,7 @@ import { eventsData } from "../data/events";
 
                   <div>
                     <label class="block text-xs font-bold text-stone-700 mb-1">选择票种</label>
-                    <select
-                      x-model.number="ticketPrice"
-                      class="w-full px-3.5 py-2.5 rounded-xl border-2 border-amber-300 bg-amber-50 font-bold text-brand-900 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm"
-                    >
+                    <select x-model.number="ticketPrice" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-amber-300 bg-amber-50 font-bold text-brand-900 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm">
                       <template x-for="t in selectedEvent?.tickets || []" :key="t.label">
                         <option :value="t.price" x-text="t.label"></option>
                       </template>
@@ -258,12 +199,7 @@ import { eventsData } from "../data/events";
 
                   <div>
                     <label class="block text-xs font-bold text-stone-700 mb-1">备注</label>
-                    <textarea
-                      rows="2"
-                      x-model.trim="form.notes"
-                      placeholder="如有过敏忌口或想和谁坐一桌请告诉我们~"
-                      class="w-full px-3.5 py-2 rounded-xl border border-rose-200 bg-white focus:outline-none focus:ring-2 focus:ring-red-500 text-sm"
-                    ></textarea>
+                    <textarea rows="2" x-model.trim="form.notes" placeholder="如有过敏忌口或想和谁坐一桌请告诉我们~" class="w-full px-3.5 py-2 rounded-xl border border-rose-200 bg-white focus:outline-none focus:ring-2 focus:ring-red-500 text-sm"></textarea>
                   </div>
 
                   <div class="flex items-center justify-between px-4 py-3 rounded-2xl bg-white border border-rose-200">
@@ -271,26 +207,21 @@ import { eventsData } from "../data/events";
                     <span class="text-2xl font-black text-red-600" x-text="`$${ticketPrice}`"></span>
                   </div>
 
+                  <div x-show="submitError" x-cloak class="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold" x-text="submitError"></div>
+
                   <button
                     type="submit"
-                    class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-red-600 to-orange-500 text-white font-black text-base shadow-lg hover:scale-[1.01] transition-transform cursor-pointer"
-                  >
-                    确认提交报名
-                  </button>
+                    :disabled="submitting"
+                    class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-red-600 to-orange-500 text-white font-black text-base shadow-lg hover:scale-[1.01] transition-transform cursor-pointer disabled:opacity-60"
+                    x-text="submitting ? '提交中...' : '确认提交报名'"
+                  ></button>
                 </form>
 
-                <!-- 报名成功状态 -->
                 <div x-show="submitted" x-cloak class="text-center py-8 space-y-4">
                   <div class="text-5xl">🎉</div>
                   <h4 class="text-xl font-black text-brand-900">报名提交成功！</h4>
-                  <p class="text-stone-600 text-sm leading-relaxed">
-                    我们已收到您的报名信息！大小姐 & 干娘 会尽快通过电话/邮箱与您确认付款与入群事宜。
-                  </p>
-                  <button
-                    type="button"
-                    @click="resetForm()"
-                    class="px-6 py-2 rounded-full bg-red-600 text-white font-bold text-xs cursor-pointer hover:bg-red-700"
-                  >
+                  <p class="text-stone-600 text-sm leading-relaxed">我们已收到您的报名信息！大小姐 & 干娘 会尽快通过电话/邮箱与您确认付款与入群事宜。</p>
+                  <button type="button" @click="resetForm()" class="px-6 py-2 rounded-full bg-red-600 text-white font-bold text-xs cursor-pointer hover:bg-red-700">
                     继续报名 / 帮朋友填一份
                   </button>
                 </div>
@@ -301,147 +232,4 @@ import { eventsData } from "../data/events";
       </section>
     </main>
   </div>
-
-  <style>
-    [x-cloak] {
-      display: none !important;
-    }
-    .hero-gradient {
-      background: linear-gradient(135deg, #b91c1c 0%, #e11d48 45%, #ea580c 100%);
-    }
-    .text-gold-gradient {
-      background: linear-gradient(to bottom, #fef08a 0%, #fbbf24 55%, #d97706 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-  </style>
-
-  <script>
-    const pad = (n) => String(n).padStart(2, "0");
-
-    function buildThreeMonthCalendar(eventsMap) {
-      const now = new Date();
-      return Array.from({ length: 3 }, (_, i) => {
-        const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
-        const year = d.getFullYear();
-        const month = d.getMonth();
-        const firstDay = new Date(year, month, 1).getDay();
-        const daysInMonth = new Date(year, month + 1, 0).getDate();
-
-        const cells = [];
-        for (let b = 0; b < firstDay; b++) cells.push({ day: null });
-        for (let day = 1; day <= daysInMonth; day++) {
-          const dateStr = `${year}-${pad(month + 1)}-${pad(day)}`;
-          const ev = eventsMap[dateStr];
-          cells.push({
-            day,
-            dateStr,
-            hasEvent: Boolean(ev),
-            eventTitle: ev?.title || "",
-          });
-        }
-
-        return {
-          key: `${year}-${month + 1}`,
-          label: `${year}年 ${month + 1}月`,
-          tag: i === 0 ? "本月" : i === 1 ? "下月" : "第3个月",
-          cells,
-        };
-      });
-    }
-
-    function registerEventCalendar(Alpine) {
-      Alpine.data("eventCalendarPage", () => {
-        let events = [];
-        let eventsMap = {};
-        let firstEvent = null;
-
-        return {
-          events: [],
-          months: [],
-          weekLabels: ["日", "一", "二", "三", "四", "五", "六"],
-          selectedDate: null,
-          ticketPrice: 0,
-          submitted: false,
-          form: {
-            name: "",
-            contact: "",
-            email: "",
-            relationshipStatus: "单身",
-            ageGroup: "18-25岁",
-            notes: "",
-          },
-
-          init() {
-            const raw = this.$el.dataset.events || "[]";
-            events = JSON.parse(raw);
-            eventsMap = Object.fromEntries(events.map((e) => [e.date, e]));
-            firstEvent = events[0] || null;
-
-            this.events = events;
-            this.months = buildThreeMonthCalendar(eventsMap);
-            this.selectedDate = firstEvent?.date || null;
-            this.ticketPrice = firstEvent?.tickets?.[0]?.price || 0;
-          },
-
-          get selectedEvent() {
-            return this.selectedDate ? eventsMap[this.selectedDate] || null : null;
-          },
-
-          selectDate(dateStr) {
-            this.selectedDate = dateStr;
-            const ev = eventsMap[dateStr];
-            this.ticketPrice = ev?.tickets?.[0]?.price || 0;
-            this.submitted = false;
-            document.getElementById("event-detail-section")?.scrollIntoView({
-              behavior: "smooth",
-              block: "start",
-            });
-          },
-
-          async submitSignup() {
-            const payload = {
-                name: this.form.name,
-                contact: this.form.contact,
-                email: this.form.email,
-                relationship_status: this.form.relationshipStatus,
-                age_group: this.form.ageGroup,
-                ticket_price: Number(this.ticketPrice),
-                notes: this.form.notes,
-            };
-            const res = await fetch("/.netlify/functions/register-event", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(payload),
-            });
-            if (!res.ok) {
-                return;
-            }
-            this.submitted = true;
-          },
-
-          resetForm() {
-            this.form = {
-              name: "",
-              contact: "",
-              email: "",
-              relationshipStatus: "单身",
-              ageGroup: "18-25岁",
-              notes: "",
-            };
-            this.ticketPrice = this.selectedEvent?.tickets?.[0]?.price || 0;
-            this.submitted = false;
-          },
-        };
-      });
-    }
-
-    if (window.Alpine) {
-      registerEventCalendar(window.Alpine);
-    } else {
-      document.addEventListener("alpine:init", (e) => {
-        registerEventCalendar(e.detail?.alpine || window.Alpine);
-      });
-    }
-  </script>
 </Layout>

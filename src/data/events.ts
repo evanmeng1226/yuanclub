@@ -93,4 +93,4 @@ export const eventsData: ClubEvent[] = [
   },
 ];
 
-export const featuredEvent = eventsData[0];
+export const featuredEvent: ClubEvent = eventsData[0];
