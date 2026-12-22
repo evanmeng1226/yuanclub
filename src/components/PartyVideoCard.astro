@@ -1,0 +1,48 @@
+---
+interface Props {
+    src: string;
+    poster?: string;
+    title?: string;
+    dateText?: string;
+    ariaLabel?: string;
+}
+
+const { src, poster = "/banner.jpeg", title = "YuanClub · 圣诞新年派对", dateText = "2026.12.27", ariaLabel = "不期而遇 YuanClub 主理人：大小姐与干娘" } = Astro.props;
+---
+
+<div x-data="partyVideoCard()" class="relative w-full max-w-md bg-white p-3.5 sm:p-4 rounded-[2rem] polaroid-shadow -rotate-2 hover:rotate-0 transition-transform duration-500">
+    <div class="relative aspect-[4/4.2] w-full rounded-[1.5rem] overflow-hidden bg-gradient-to-br from-rose-200 via-orange-100 to-amber-100 border-2 border-rose-100">
+        <video x-ref="video" src={src} poster={poster} autoplay loop muted playsinline aria-label={ariaLabel} class="w-full h-full object-cover object-[center_28%] hover:scale-105 transition-transform duration-700"></video>
+
+        <button
+            type="button"
+            @click.stop="toggleSound()"
+            :aria-pressed="(!muted).toString()"
+            aria-label="切换声音"
+            class="absolute top-3 right-3 z-20 px-3 py-1.5 rounded-full bg-black/65 hover:bg-black/80 text-white text-xs font-bold backdrop-blur-sm border border-white/40 transition cursor-pointer"
+        >
+            <span x-show="muted">🔇 开启声音</span>
+            <span x-show="!muted" x-cloak>
+                🔊 已开启
+            </span>
+        </button>
+
+        <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-brand-950/70 via-brand-900/20 to-transparent pointer-events-none"></div>
+        <div class="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 z-10 -rotate-3 hover:rotate-0 transition-transform">
+            <div class="px-3.5 py-2 rounded-2xl bg-rose-500/95 text-white border-2 border-white sticker-shadow backdrop-blur-sm">
+                <p class="font-black text-sm sm:text-base leading-none">大小姐 ♡</p>
+                <p class="text-[11px] font-medium text-rose-100 mt-1">带你一起过节</p>
+            </div>
+        </div>
+        <div class="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-10 rotate-3 hover:rotate-0 transition-transform">
+            <div class="px-3.5 py-2 rounded-2xl bg-amber-500/95 text-white border-2 border-white sticker-shadow backdrop-blur-sm">
+                <p class="font-black text-sm sm:text-base leading-none">干娘 ♡</p>
+                <p class="text-[11px] font-medium text-amber-100 mt-1">陪你吃饭交朋友</p>
+            </div>
+        </div>
+    </div>
+    <div class="pt-4 pb-1 px-2 flex items-center justify-between text-brand-900">
+        <span class="font-fun text-lg sm:text-xl text-brand-700">{title}</span>
+        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-600">{dateText}</span>
+    </div>
+</div>

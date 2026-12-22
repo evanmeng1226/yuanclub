@@ -96,6 +96,15 @@ interface RegisterFormPageState {
     submitRegister(): Promise<void>;
 }
 
+interface PartyVideoCardState {
+    muted: boolean;
+    isPlaying: boolean;
+    init(): void;
+    toggleSound(): Promise<void>;
+    setMuted(nextMuted: boolean): Promise<void>;
+}
+
+
 // ============================================================================
 // Calendar Helpers
 // ============================================================================
@@ -378,6 +387,84 @@ export function registerFormPage(): AlpineComponent<RegisterFormPageState> {
     };
 }
 
+export function partyVideoCard(): AlpineComponent<PartyVideoCardState> {
+    let unlockHandler: (() => void) | null = null;
+    let beforePrepHandler: (() => void) | null = null;
+
+    return {
+        muted: true,
+        isPlaying: false,
+
+        init() {
+            const video = this.$refs.video as HTMLVideoElement | undefined;
+            if (!video) return;
+
+            video.muted = this.muted;
+            this.isPlaying = !video.paused;
+
+            const onPlay = () => {
+                this.isPlaying = true;
+            };
+            const onPause = () => {
+                this.isPlaying = false;
+            };
+            video.addEventListener("play", onPlay);
+            video.addEventListener("pause", onPause);
+
+            unlockHandler = () => {
+                if (!this.muted) return;
+                void this.setMuted(false);
+            };
+
+            beforePrepHandler = () => {
+                this.muted = true;
+                video.muted = true;
+                video.pause();
+            };
+            document.addEventListener("astro:before-preparation", beforePrepHandler, { once: true });
+
+            // 防止 View Transitions 重复进出时留下悬挂监听
+            const cleanup = () => {
+                video.removeEventListener("play", onPlay);
+                video.removeEventListener("pause", onPause);
+                if (unlockHandler) {
+                    window.removeEventListener("pointerdown", unlockHandler);
+                    window.removeEventListener("keydown", unlockHandler);
+                    unlockHandler = null;
+                }
+                if (beforePrepHandler) {
+                    document.removeEventListener("astro:before-preparation", beforePrepHandler);
+                    beforePrepHandler = null;
+                }
+            };
+            document.addEventListener("astro:after-swap", cleanup, { once: true });
+        },
+
+        async toggleSound() {
+            await this.setMuted(!this.muted);
+        },
+
+        async setMuted(nextMuted: boolean) {
+            const video = this.$refs.video as HTMLVideoElement | undefined;
+            if (!video) return;
+
+            this.muted = nextMuted;
+            video.muted = nextMuted;
+
+            if (!nextMuted) {
+                video.volume = 1;
+                try {
+                    await video.play();
+                } catch {
+                    // 浏览器拦截有声自动播放时回退到静音
+                    this.muted = true;
+                    video.muted = true;
+                }
+            }
+        },
+    };
+}
+
 // ============================================================================
 // Alpine Entrypoint
 // ============================================================================
@@ -387,4 +474,5 @@ export default (Alpine: Alpine): void => {
     Alpine.data("eventCalendarPage", eventCalendarPage);
     Alpine.data("collabForm", collabForm);
     Alpine.data("registerFormPage", registerFormPage);
+    Alpine.data("partyVideoCard", partyVideoCard);
 };
