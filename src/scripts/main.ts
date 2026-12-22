@@ -10,6 +10,7 @@ export interface CalendarCell {
     dateStr?: string;
     hasEvent?: boolean;
     eventTitle?: string;
+    eventBadge?: string;
 }
 
 export interface CalendarMonth {
@@ -124,6 +125,7 @@ export function buildThreeMonthCalendar(
                 dateStr,
                 hasEvent: Boolean(ev),
                 eventTitle: ev?.title || "",
+                eventBadge: ev?.badge || "",
             });
         }
 
@@ -189,8 +191,11 @@ export function eventCalendarPage(): AlpineComponent<EventCalendarPageState> {
 
             const urlParams = new URLSearchParams(window.location.search);
             const queryDate = urlParams.get("date");
+            const queryEvent = queryDate ? this.eventsMap[queryDate] : undefined;
             const initialEvent =
-                (queryDate && this.eventsMap[queryDate]) || parsed[0] || null;
+                (queryEvent && queryEvent.badge === "火热报名中" ? queryEvent : null) ||
+                parsed.find((e) => e.badge === "火热报名中") ||
+                null;
 
             this.selectedDate = initialEvent?.date || null;
             this.ticketPrice = initialEvent?.tickets?.[0]?.price || 0;
@@ -202,8 +207,8 @@ export function eventCalendarPage(): AlpineComponent<EventCalendarPageState> {
 
         selectDate(dateStr?: string) {
             if (!dateStr || !this.eventsMap[dateStr]) return;
-            this.selectedDate = dateStr;
             const ev = this.eventsMap[dateStr];
+            this.selectedDate = dateStr;
             this.ticketPrice = ev.tickets?.[0]?.price || 0;
             this.submitted = false;
             this.submitError = "";

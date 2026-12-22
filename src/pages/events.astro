@@ -22,15 +22,19 @@ import { eventsData } from "../data/events";
       <div class="flex flex-wrap items-center justify-between gap-4 bg-white px-5 py-3.5 rounded-2xl border border-rose-200 shadow-sm">
         <div class="flex flex-wrap items-center gap-5 text-xs sm:text-sm font-bold text-stone-700">
           <span class="inline-flex items-center gap-2">
-            <span class="w-4 h-4 rounded-md bg-gradient-to-br from-red-600 to-orange-500 shadow-sm"></span>
+            <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-br from-red-600 to-orange-500 shadow-sm"></span>
             有活动（可点击）
           </span>
           <span class="inline-flex items-center gap-2">
-            <span class="w-4 h-4 rounded-md bg-brand-900 ring-2 ring-amber-400"></span>
+            <span class="w-3.5 h-3.5 rounded-full bg-brand-900 ring-2 ring-amber-400"></span>
             当前选中
           </span>
           <span class="inline-flex items-center gap-2">
-            <span class="w-4 h-4 rounded-md bg-stone-100 border border-stone-200"></span>
+            <span class="w-3.5 h-3.5 rounded-full bg-amber-400 shadow-sm"></span>
+            早鸟预热（时间未定）
+          </span>
+          <span class="inline-flex items-center gap-2">
+            <span class="w-3.5 h-3.5 rounded-full bg-stone-300"></span>
             无活动（不可点击）
           </span>
         </div>
@@ -59,8 +63,9 @@ import { eventsData } from "../data/events";
                 <div>
                   <div x-show="!cell.day" class="h-10"></div>
 
+                  <!-- 火热报名中：可点击 -->
                   <button
-                    x-show="cell.day && cell.hasEvent"
+                    x-show="cell.day && cell.hasEvent && cell.eventBadge === '火热报名中'"
                     type="button"
                     @click="selectDate(cell.dateStr)"
                     :title="cell.eventTitle"
@@ -76,7 +81,26 @@ import { eventsData } from "../data/events";
                     ></span>
                   </button>
 
-                  <button x-show="cell.day && !cell.hasEvent" type="button" disabled class="w-full h-10 rounded-xl bg-stone-50 text-stone-300 font-medium text-sm cursor-not-allowed select-none" x-text="cell.day"></button>
+                  <!-- 早鸟预热：时间未定，不可点击 -->
+                  <button
+                    x-show="cell.day && cell.hasEvent && cell.eventBadge === '早鸟预热'"
+                    type="button"
+                    @click="selectDate(cell.dateStr)"
+                    :title="`${cell.eventTitle}（早鸟预热 · 时间未定）`"
+                    :class="cell.dateStr === selectedDate
+    ? 'relative w-full h-10 rounded-xl bg-brand-900 text-gold-300 font-black text-sm ring-2 ring-amber-400 shadow-md scale-105 transition-all cursor-pointer'
+    : 'relative w-full h-10 rounded-xl bg-amber-100 border border-amber-300 text-amber-900 font-bold text-sm shadow-sm hover:scale-105 hover:shadow-md transition-all cursor-pointer'"
+                  >
+                    <span x-text="cell.day"></span>
+                    <span
+                      :class="cell.dateStr === selectedDate
+      ? 'absolute bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-amber-300'
+      : 'absolute bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-amber-500'"
+                    ></span>
+                  </button>
+
+                  <!-- 无活动：不可点击 -->
+                  <button x-show="cell.day && (!cell.hasEvent || (cell.eventBadge !== '火热报名中' && cell.eventBadge !== '早鸟预热'))" type="button" disabled class="w-full h-10 rounded-xl bg-stone-50 text-stone-300 font-medium text-sm cursor-not-allowed select-none" x-text="cell.day"></button>
                 </div>
               </template>
             </div>
@@ -92,7 +116,16 @@ import { eventsData } from "../data/events";
               <h2 class="text-xl sm:text-2xl font-black" x-text="selectedEvent?.title"></h2>
               <p class="text-rose-100 text-sm mt-0.5" x-text="selectedEvent?.subtitle"></p>
             </div>
-            <span class="inline-flex self-start sm:self-center items-center gap-1.5 px-4 py-1.5 rounded-full bg-amber-300 text-brand-950 font-black text-xs sm:text-sm" x-text="`🔥 ${selectedEvent?.badge || ''}`"></span>
+            <span
+              class="inline-flex self-start sm:self-center items-center gap-1.5 px-4 py-1.5 rounded-full bg-amber-300 text-brand-950 font-black text-xs sm:text-sm"
+              x-text="
+    selectedEvent?.badge === '火热报名中'
+      ? `🔥 ${selectedEvent.badge}`
+      : selectedEvent?.badge === '早鸟预热'
+        ? `⏰ ${selectedEvent.badge}`
+        : (selectedEvent?.badge || '')
+  "
+            ></span>
           </div>
 
           <div class="p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
