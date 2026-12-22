@@ -7,7 +7,7 @@ interface Props {
     ariaLabel?: string;
 }
 
-const { src, poster = "/banner.jpeg", title = "YuanClub · 圣诞新年派对", dateText = "2026.12.27", ariaLabel = "不期而遇 YuanClub 主理人：大小姐与干娘" } = Astro.props;
+const { src, poster, title = "YuanClub · 圣诞新年派对", dateText = "2026.12.27", ariaLabel = "不期而遇 YuanClub 主理人：大小姐与干娘" } = Astro.props;
 ---
 
 <div x-data="partyVideoCard()" class="relative w-full max-w-md bg-white p-3.5 sm:p-4 rounded-[2rem] polaroid-shadow -rotate-2 hover:rotate-0 transition-transform duration-500">
