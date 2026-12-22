@@ -53,7 +53,7 @@ export default async (request: Request, context: Context) => {
             Email: 'info@yuanclub.co.nz',
             Name: 'YuanClub'
           },
-          HTMLPart:finalHtml,
+          HTMLPart: finalHtml,
           Subject: "商务合作",
           To: [
             {

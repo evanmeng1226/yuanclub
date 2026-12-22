@@ -40,7 +40,7 @@ export default async (request: Request, context: Context) => {
 
     const member_name = req.name;
     const member_number = req.contact;
-    const membership_fee = '$'+req.ticket_price;
+    const membership_fee = '$' + req.ticket_price;
 
     const finalHtml = renderTemplate(rawHtml, {
       member_name,

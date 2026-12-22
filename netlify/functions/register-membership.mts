@@ -47,7 +47,7 @@ export default async (request: Request, context: Context) => {
     const member_name = req.name;
     const member_number = 'YC' + req.mobile;
     const member_register_date = regDate;
-    const membership_fee = '$279 / $369 / $799';
+    const membership_fee = '$290 / $480 / $880 / $1480';
 
     const finalHtml = renderTemplate(rawHtml, {
       member_name,
@@ -88,7 +88,7 @@ export default async (request: Request, context: Context) => {
 
     const data = await send_email_req.json();
     if (send_email_req.ok && Array.isArray(data?.Messages) && data.Messages.length > 0 && data.Messages.every((m) => m.Status === "success")) {
-      return Response.json({ cardNumber: 'YC' + req.mobile,regDate:regDate }, {
+      return Response.json({ cardNumber: 'YC' + req.mobile, regDate: regDate }, {
         status: 200
       });
     }

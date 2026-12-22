@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>欢迎加入 YuanClub - 您的电子会员卡</title>
 </head>
+
 <body style="margin: 0; padding: 0; background-color: #f4f3f8; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; color: #1f2937; -webkit-font-smoothing: antialiased;">
 
   <!-- 外层背景容器 -->
@@ -14,7 +16,7 @@
 
         <!-- 邮件主体卡片 (最大宽度 600px) -->
         <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width: 600px; background-color: #ffffff; border-radius: 20px; overflow: hidden; box-shadow: 0 12px 32px rgba(11, 28, 72, 0.08);">
-          
+
           <!-- 顶部渐变装饰条 (呼应 Logo 紫粉渐变) -->
           <tr>
             <td style="height: 6px; background: linear-gradient(90deg, #4c1d95 0%, #9333ea 45%, #ec4899 100%); font-size: 0; line-height: 0;">&nbsp;</td>
@@ -23,7 +25,6 @@
           <!-- Logo 区域 -->
           <tr>
             <td align="center" style="padding: 36px 24px 20px 24px;">
-              <!-- 请将 src 替换为您图床上的 Logo 图片地址 -->
               <img src="https://lausgumyilmsebgppmjd.supabase.co/storage/v1/object/public/assets/logo.jpg" alt="YuanClub 不期而遇" width="180" style="display: block; max-width: 180px; height: auto; border: 0;" />
             </td>
           </tr>
@@ -41,13 +42,13 @@
             </td>
           </tr>
 
-          <!-- 电子会员卡预览区域 (Table 布局 + Inline CSS，匹配 Logo 紫粉渐变) -->
+          <!-- 电子会员卡预览区域 -->
           <tr>
             <td style="padding: 0 28px 30px 28px;">
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #4c1d95; background: linear-gradient(135deg, #0b1c48 0%, #5b21b6 48%, #db2777 100%); border-radius: 20px; border: 2px solid #f5d0fe; box-shadow: 0 14px 28px rgba(91, 33, 182, 0.25);">
                 <tr>
                   <td style="padding: 26px 28px; color: #ffffff;">
-                    
+
                     <!-- 卡片顶部：品牌名 + MEMBER 标签 -->
                     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-bottom: 24px;">
                       <tr>
@@ -105,7 +106,7 @@
 
           <!-- 银行转账指引区域 -->
           <tr>
-            <td style="padding: 0 28px 30px 28px;">
+            <td style="padding: 0 28px 24px 28px;">
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #faf5ff; border: 1px solid #e9d5ff; border-radius: 16px;">
                 <tr>
                   <td style="padding: 22px 24px;">
@@ -127,7 +128,7 @@
                       </tr>
                       <tr>
                         <td style="color: #6b7280; padding: 3px 0;">转账金额</td>
-                        <td style="font-weight: 700; color: #db2777; padding: 3px 0;">NZD {{membership_fee}}</td>
+                        <td style="font-weight: 700; color: #db2777; padding: 3px 0;">NZD {{membership_fee}} <span style="font-weight: normal; font-size: 12px; color: #6b7280;">（对应下方会员级别价格）</span></td>
                       </tr>
                       <tr>
                         <td style="color: #6b7280; padding: 3px 0;">Reference</td>
@@ -142,6 +143,151 @@
                     <p style="margin: 14px 0 0 0; padding-top: 12px; border-top: 1px dashed #d8b4fe; font-size: 12px; line-height: 1.6; color: #6b7280;">
                       * <strong>重要提示：</strong>转账时请务必在 <strong>Reference</strong> 栏填写您的会员编号（<strong style="color: #5b21b6;">{{member_number}}</strong>），以便我们为您快速核对并开通权益。转账完成后，您也可以直接回复本邮件附上转账截图。
                     </p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- 新增：会员价格表区域 (插入到银行转账下面) -->
+          <tr>
+            <td style="padding: 0 28px 24px 28px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #ffffff; border: 1px solid #f3e8ff; border-radius: 16px; box-shadow: 0 4px 12px rgba(91, 33, 182, 0.04); overflow: hidden;">
+                <!-- 价格表标题 -->
+                <tr>
+                  <td align="center" style="padding: 20px 20px 14px 20px; background: linear-gradient(135deg, #fdf4ff 0%, #f3e8ff 100%); border-bottom: 1px solid #edd9ff;">
+                    <div style="font-size: 12px; font-weight: 700; color: #db2777; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px;">MEMBERSHIP PRICING</div>
+                    <h3 style="margin: 0; font-size: 16px; font-weight: 800; color: #0b1c48;">
+                      👑 YuanClub 会员等级与会费标准
+                    </h3>
+                    <p style="margin: 4px 0 0 0; font-size: 12px; color: #6b7280;">6个月，开启您的高质量社交与恋爱之旅</p>
+                  </td>
+                </tr>
+
+                <!-- 价格卡片网格 -->
+                <tr>
+                  <td style="padding: 16px;">
+                    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                      <!-- VIP1 & VIP2 行 -->
+                      <tr>
+                        <!-- VIP1 -->
+                        <td width="48%" valign="top" style="padding: 10px; background-color: #fffbeb; border: 1px solid #fde68a; border-radius: 12px;">
+                          <div style="font-size: 13px; font-weight: 800; color: #92400e; margin-bottom: 2px;">VIP1 社交拓展会员</div>
+                          <div style="display: inline-block; background-color: #f59e0b; color: #ffffff; font-size: 10px; padding: 1px 6px; border-radius: 4px; margin-bottom: 8px; font-weight: bold;">
+                            非单身也可以参加
+                          </div>
+                          <div style="font-size: 20px; font-weight: 900; color: #b45309; margin-bottom: 2px;">
+                            $290 <span style="font-size: 11px; font-weight: normal; color: #78350f;">/ 半年期</span>
+                          </div>
+                          <div style="background-color: #fef3c7; border: 1px dashed #f59e0b; border-radius: 6px; padding: 4px; text-align: center; font-size: 11px; color: #b45309; font-weight: bold; margin-bottom: 8px;">
+                            赠送 2 场免费线下活动
+                          </div>
+                          <div style="font-size: 11px; line-height: 1.5; color: #4b5563;">
+                            • 加入会员社群<br />
+                            • 参与线下活动<br />
+                            • 拓展优质社交圈<br />
+                            • 结交新朋友<br />
+                            • 活动享受VIP特价
+                          </div>
+                          <div style="margin-top: 8px; font-size: 11px; font-weight: bold; color: #b45309; border-top: 1px solid #fde68a; padding-top: 6px; text-align: center;">
+                            社交无界 快乐相伴
+                          </div>
+                        </td>
+
+                        <td width="4%">&nbsp;</td>
+
+                        <!-- VIP2 -->
+                        <td width="48%" valign="top" style="padding: 10px; background-color: #fdf2f8; border: 1px solid #fbcfe8; border-radius: 12px;">
+                          <div style="font-size: 13px; font-weight: 800; color: #9d174d; margin-bottom: 2px;">VIP2 精准匹配会员</div>
+                          <div style="display: inline-block; background-color: #db2777; color: #ffffff; font-size: 10px; padding: 1px 6px; border-radius: 4px; margin-bottom: 8px; font-weight: bold;">
+                            专业指导，精准匹配
+                          </div>
+                          <div style="font-size: 20px; font-weight: 900; color: #be185d; margin-bottom: 2px;">
+                            $480 <span style="font-size: 11px; font-weight: normal; color: #831843;">/ 半年期</span>
+                          </div>
+                          <div style="background-color: #fce7f3; border: 1px dashed #db2777; border-radius: 6px; padding: 4px; text-align: center; font-size: 11px; color: #be185d; font-weight: bold; margin-bottom: 8px;">
+                            赠送 3 场免费线下活动
+                          </div>
+                          <div style="font-size: 11px; line-height: 1.5; color: #4b5563;">
+                            • 包含VIP1全部权益<br />
+                            • 专业择偶指导<br />
+                            • 定制化匹配推荐<br />
+                            • 30分钟线上咨询 (电话/视频)<br />
+                            • 累计1小时恋爱答疑
+                          </div>
+                          <div style="margin-top: 8px; font-size: 11px; font-weight: bold; color: #be185d; border-top: 1px solid #fbcfe8; padding-top: 6px; text-align: center;">
+                            精准匹配 邂逅良缘
+                          </div>
+                        </td>
+                      </tr>
+
+                      <!-- 间距行 -->
+                      <tr>
+                        <td colspan="3" style="height: 12px; font-size: 0; line-height: 0;">&nbsp;</td>
+                      </tr>
+
+                      <!-- VIP3 & VIP4 行 -->
+                      <tr>
+                        <!-- VIP3 -->
+                        <td width="48%" valign="top" style="padding: 10px; background-color: #faf5ff; border: 1px solid #e9d5ff; border-radius: 12px;">
+                          <div style="font-size: 13px; font-weight: 800; color: #5b21b6; margin-bottom: 2px;">VIP3 高端恋爱陪伴会员</div>
+                          <div style="display: inline-block; background-color: #7c3aed; color: #ffffff; font-size: 10px; padding: 1px 6px; border-radius: 4px; margin-bottom: 8px; font-weight: bold;">
+                            线上匹配高级嘉宾
+                          </div>
+                          <div style="font-size: 20px; font-weight: 900; color: #6d28d9; margin-bottom: 2px;">
+                            $880 <span style="font-size: 11px; font-weight: normal; color: #4c1d95;">/ 半年期</span>
+                          </div>
+                          <div style="background-color: #f3e8ff; border: 1px dashed #7c3aed; border-radius: 6px; padding: 4px; text-align: center; font-size: 11px; color: #6d28d9; font-weight: bold; margin-bottom: 8px;">
+                            赠送 6 场免费线下活动
+                          </div>
+                          <div style="font-size: 11px; line-height: 1.5; color: #4b5563;">
+                            • 包含VIP1&amp;VIP2全部权益<br />
+                            • 线上匹配高级嘉宾<br />
+                            • 60分钟专属咨询 (视频/电话)<br />
+                            • 专属顾问，精准匹配优先权<br />
+                            • 每月1次跟进 + 累计3小时1V1恋爱指导
+                          </div>
+                          <div style="margin-top: 8px; font-size: 11px; font-weight: bold; color: #6d28d9; border-top: 1px solid #e9d5ff; padding-top: 6px; text-align: center;">
+                            专属服务 成就幸福
+                          </div>
+                        </td>
+
+                        <td width="4%">&nbsp;</td>
+
+                        <!-- VIP4 -->
+                        <td width="48%" valign="top" style="padding: 10px; background-color: #fff1f2; border: 1px solid #fecdd3; border-radius: 12px;">
+                          <div style="font-size: 13px; font-weight: 800; color: #9f1239; margin-bottom: 2px;">VIP4 国际高端线上会员</div>
+                          <div style="display: inline-block; background-color: #e11d48; color: #ffffff; font-size: 10px; padding: 1px 6px; border-radius: 4px; margin-bottom: 8px; font-weight: bold;">
+                            非新西兰地区会员专用
+                          </div>
+                          <div style="font-size: 20px; font-weight: 900; color: #be123c; margin-bottom: 2px;">
+                            $1,480 <span style="font-size: 11px; font-weight: normal; color: #881337;">/ 半年期</span>
+                          </div>
+                          <div style="background-color: #ffe4e6; border: 1px dashed #e11d48; border-radius: 6px; padding: 4px; text-align: center; font-size: 11px; color: #be123c; font-weight: bold; margin-bottom: 8px;">
+                            线上匹配，不含线下
+                          </div>
+                          <div style="font-size: 11px; line-height: 1.5; color: #4b5563;">
+                            • 全球优质会员资源<br />
+                            • 高级嘉宾筛选<br />
+                            • 专属线上匹配顾问<br />
+                            • 一对一视频咨询<br />
+                            • 定制化匹配方案跨地区会员对接
+                          </div>
+                          <div style="margin-top: 8px; font-size: 11px; font-weight: bold; color: #be123c; border-top: 1px solid #fecdd3; padding-top: 6px; text-align: center;">
+                            跨越地域 连接世界
+                          </div>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+
+                <!-- 活动范围说明备注 -->
+                <tr>
+                  <td style="padding: 0 16px 16px 16px;">
+                    <div style="background-color: #fff7ed; border: 1px solid #ffedd5; border-radius: 8px; padding: 10px 12px; font-size: 11px; line-height: 1.5; color: #c2410c;">
+                      📍 <strong>活动范围说明：</strong>会员权益中包含的免费线下活动，仅限奥克兰市内的常规社交活动，不包括过夜活动或奥克兰以外的活动。
+                    </div>
                   </td>
                 </tr>
               </table>
@@ -179,4 +325,5 @@
     </tr>
   </table>
 </body>
+
 </html>
