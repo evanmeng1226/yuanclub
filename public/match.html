@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>不期而遇 · 心动配对盲盒</title>
+
+  <!-- Google Fonts: Noto Sans SC & ZCOOL KuaiLe -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;900&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans SC"', 'system-ui', 'sans-serif'],
+            fun: ['"ZCOOL KuaiLe"', '"Noto Sans SC"', 'cursive'],
+          },
+          colors: {
+            brand: {
+              50: '#fff1f2',
+              100: '#ffe4e6',
+              200: '#fecdd3',
+              300: '#fda4af',
+              400: '#fb7185',
+              500: '#f43f5e',
+              600: '#e11d48',
+              700: '#be123c',
+              800: '#9f1239',
+              900: '#881337',
+              950: '#4c0519',
+            },
+            gold: {
+              100: '#fef3c7',
+              200: '#fde68a',
+              300: '#fcd34d',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            },
+          },
+          animation: {
+            'float': 'float 4s ease-in-out infinite',
+            'float-delayed': 'float 4.5s ease-in-out 1.5s infinite',
+            'bounce-slow': 'bounce 3s infinite',
+            'wiggle': 'wiggle 2.5s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 2.5s ease-in-out infinite',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* 严格复用 global.css 中的核心变量与动画 */
+    :root {
+      --font-sans: "Noto Sans SC", system-ui, sans-serif;
+      --font-fun: "ZCOOL KuaiLe", "Noto Sans SC", cursive;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-14px) rotate(4deg);
+      }
+    }
+
+    @keyframes wiggle {
+
+      0%,
+      100% {
+        transform: rotate(-2deg);
+      }
+
+      50% {
+        transform: rotate(2deg);
+      }
+    }
+
+    @keyframes pulseGlow {
+
+      0%,
+      100% {
+        box-shadow: 0 0 15px rgba(251, 191, 36, 0.45);
+      }
+
+      50% {
+        box-shadow: 0 0 32px rgba(251, 191, 36, 0.92), 0 0 60px rgba(244, 63, 94, 0.35);
+      }
+    }
+
+    @keyframes shakeHard {
+
+      0%,
+      100% {
+        transform: translate(0, 0) rotate(0deg) scale(1.02);
+      }
+
+      15% {
+        transform: translate(-6px, -4px) rotate(-4deg) scale(1.04);
+      }
+
+      30% {
+        transform: translate(6px, 3px) rotate(4deg) scale(1.05);
+      }
+
+      45% {
+        transform: translate(-5px, 4px) rotate(-3deg) scale(1.04);
+      }
+
+      60% {
+        transform: translate(5px, -3px) rotate(3deg) scale(1.05);
+      }
+
+      75% {
+        transform: translate(-3px, -2px) rotate(-2deg) scale(1.03);
+      }
+
+      90% {
+        transform: translate(3px, 2px) rotate(2deg) scale(1.02);
+      }
+    }
+
+    @keyframes cardFlipIn {
+      0% {
+        transform: perspective(900px) rotateY(90deg) scale(0.88);
+        opacity: 0;
+      }
+
+      60% {
+        transform: perspective(900px) rotateY(-12deg) scale(1.04);
+        opacity: 1;
+      }
+
+      100% {
+        transform: perspective(900px) rotateY(0deg) scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes heartbeat {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      25% {
+        transform: scale(1.18);
+      }
+
+      45% {
+        transform: scale(0.96);
+      }
+
+      65% {
+        transform: scale(1.14);
+      }
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #fff8f5;
+      color: #4c0519;
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+    }
+
+    .font-fun {
+      font-family: var(--font-fun);
+    }
+
+    .hero-gradient {
+      background: linear-gradient(135deg, #b91c1c 0%, #e11d48 45%, #ea580c 100%);
+    }
+
+    .text-gold-gradient {
+      background: linear-gradient(to bottom, #fef08a 0%, #fbbf24 55%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .ticket-card-gold {
+      background: linear-gradient(160deg, #fffbeb 0%, #fef3c7 100%);
+      border: 2px solid #f59e0b;
+    }
+
+    .ticket-card-vip {
+      background: linear-gradient(160deg, #be123c 0%, #e11d48 50%, #f59e0b 100%);
+      border: 2px solid #fde047;
+    }
+
+    .wave-divider {
+      line-height: 0;
+    }
+
+    .polaroid-shadow {
+      box-shadow:
+        0 20px 45px -10px rgba(136, 19, 55, 0.42),
+        0 0 0 6px rgba(255, 255, 255, 0.94);
+    }
+
+    .sticker-shadow {
+      box-shadow: 0 8px 20px -4px rgba(159, 18, 57, 0.35);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .animate-shake-hard {
+      animation: shakeHard 0.36s ease-in-out infinite;
+    }
+
+    .animate-flip-in {
+      animation: cardFlipIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .animate-heartbeat {
+      animation: heartbeat 1.4s ease-in-out infinite;
+    }
+
+    /* 门票打孔缺口装饰 */
+    .ticket-notch-left,
+    .ticket-notch-right {
+      position: absolute;
+      top: 50%;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background-color: #fff8f5;
+      transform: translateY(-50%);
+      z-index: 10;
+    }
+
+    .ticket-notch-left {
+      left: -12px;
+      border-right: 2px solid #f59e0b;
+    }
+
+    .ticket-notch-right {
+      right: -12px;
+      border-left: 2px solid #f59e0b;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    .btn-3d {
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-3d:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col selection:bg-brand-200 selection:text-brand-950">
+
+  <!-- 五彩纸屑与爱心粒子 Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- 顶部浮动 Toast 提示容器 -->
+  <div id="toast-container" class="fixed top-5 left-1/2 -translate-x-1/2 z-[120] flex flex-col items-center gap-2 pointer-events-none w-full max-w-md px-4"></div>
+
+  <!-- Hero 头部区 -->
+  <header class="relative hero-gradient text-white overflow-hidden">
+    <!-- 漂浮装饰元素 -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden opacity-80">
+      <div class="absolute top-6 left-[6%] text-3xl sm:text-4xl animate-float">💖</div>
+      <div class="absolute top-12 right-[8%] text-3xl sm:text-4xl animate-float-delayed">🎁</div>
+      <div class="absolute bottom-16 left-[14%] text-2xl sm:text-3xl animate-wiggle">✨</div>
+      <div class="absolute bottom-20 right-[16%] text-2xl sm:text-3xl animate-bounce-slow">💫</div>
+      <div class="absolute -top-12 -right-12 w-64 h-64 rounded-full bg-gold-300/20 blur-3xl"></div>
+      <div class="absolute bottom-0 -left-12 w-72 h-72 rounded-full bg-brand-950/25 blur-3xl"></div>
+    </div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-14 sm:pt-8 sm:pb-20">
+      <!-- 顶部工具栏 -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+        <a href="/" class="flex items-center gap-2.5 group">
+          <div class="w-11 h-10 md:w-12 md:h-11 flex items-center justify-center group-hover:scale-105 transition-transform">
+            <svg class="w-full h-full overflow-visible" viewBox="0 0 120 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <!-- 下层丝带：柔和暖白 -> 香槟金，拉开与底色的对比 -->
+                <linearGradient id="yuan-ribbon-back-light" x1="12" y1="68" x2="108" y2="8" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#fff1f2" />
+                  <stop offset="55%" stop-color="#fde68a" />
+                  <stop offset="100%" stop-color="#ffffff" />
+                </linearGradient>
+
+                <!-- 上层丝带：亮白 -> 浅暖金，保证交叉处仍清晰 -->
+                <linearGradient id="yuan-ribbon-front-light" x1="12" y1="8" x2="108" y2="68" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="55%" stop-color="#fef3c7" />
+                  <stop offset="100%" stop-color="#fff7ed" />
+                </linearGradient>
+
+                <!-- 交叉处投影：用深红/酒红做自然遮挡，不发灰 -->
+                <filter id="yuan-shadow-light" x="-25%" y="-25%" width="150%" height="150%">
+                  <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#4c0519" flood-opacity="0.45" />
+                </filter>
+              </defs>
+
+              <!-- 下层：左竖边 + 左下到右上对角线 + 右竖边 -->
+              <path d="M 14 14 L 14 62 L 106 14 L 106 62" stroke="url(#yuan-ribbon-back-light)" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round" />
+
+              <!-- 上层：左上到右下对角线（盖住交叉点） -->
+              <path d="M 14 14 L 106 62" stroke="url(#yuan-ribbon-front-light)" stroke-width="12" stroke-linecap="round" filter="url(#yuan-shadow-light)" />
+            </svg>
+          </div>
+
+          <div class="inline-flex flex-col items-start leading-tight">
+            <span class="font-black text-xl md:text-2xl tracking-tight text-white drop-shadow-[0_1px_2px_rgba(76,5,25,0.35)]">不期而遇</span>
+            <span class="text-[10px] md:text-[11px] font-semibold text-amber-100/95 tracking-[0.22em] uppercase pl-1">YuanClub</span>
+          </div>
+        </a>
+
+
+        <div class="flex items-center gap-2">
+          <!-- 音效开关 -->
+          <button id="sound-toggle-btn" type="button" onclick="toggleSound()"
+            class="btn-3d inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition cursor-pointer">
+            <span id="sound-icon">🔊</span>
+            <span id="sound-label">音效已开</span>
+          </button>
+
+          <!-- 数据管理按钮 -->
+          <button type="button" onclick="openDataModal()"
+            class="btn-3d inline-flex items-center gap-1.5 bg-gold-400 hover:bg-gold-300 text-brand-950 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold shadow-lg cursor-pointer">
+            <span>📋</span>
+            <span>数据管理 / 导入</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 主标题 -->
+      <div class="text-center max-w-3xl mx-auto">
+        <div class="inline-flex items-center gap-2 bg-brand-950/35 border border-gold-300/50 text-gold-200 px-4 py-1 rounded-full text-xs sm:text-sm font-semibold mb-4">
+          <span>💘</span>
+          <span>男配女 · 同龄段 · 双方单身 · 严选缘分</span>
+        </div>
+
+        <h1 class="font-fun text-4xl sm:text-6xl md:text-7xl tracking-wide drop-shadow-lg leading-tight">
+          <span class="text-gold-gradient">心动配对盲盒</span>
+        </h1>
+        <p class="font-fun text-lg sm:text-2xl text-brand-100 mt-3 tracking-widest">
+          不期而遇 · 缘分拆不停
+        </p>
+
+        <!-- 统计胶囊 -->
+        <div class="mt-7 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+          <div class="bg-white/95 text-brand-950 px-4 py-2 rounded-2xl sticker-shadow flex items-center gap-2.5">
+            <span class="text-xl">👥</span>
+            <div class="text-left leading-tight">
+              <div class="text-[11px] text-brand-700 font-medium">会员总数</div>
+              <div id="stat-total" class="text-lg font-black text-brand-900">0</div>
+            </div>
+          </div>
+
+          <div class="bg-white/95 text-brand-950 px-4 py-2 rounded-2xl sticker-shadow flex items-center gap-2.5">
+            <span class="text-xl">💝</span>
+            <div class="text-left leading-tight">
+              <div class="text-[11px] text-brand-700 font-medium">待配对单身池</div>
+              <div id="stat-pool" class="text-lg font-black text-brand-600">0</div>
+            </div>
+          </div>
+
+          <div class="ticket-card-gold text-brand-950 px-4 py-2 rounded-2xl sticker-shadow flex items-center gap-2.5">
+            <span class="text-xl">💍</span>
+            <div class="text-left leading-tight">
+              <div class="text-[11px] text-amber-800 font-medium">已锁定 CP 组数</div>
+              <div id="stat-matched" class="text-lg font-black text-amber-700">0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 波浪分割线 -->
+    <div class="wave-divider w-full overflow-hidden">
+      <svg class="w-full h-10 sm:h-14 md:h-16" viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,64 C240,128 480,0 720,64 C960,128 1200,16 1440,64 L1440,120 L0,120 Z" fill="#fff8f5"></path>
+      </svg>
+    </div>
+  </header>
+
+  <!-- 主舞台区域 -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 -mt-2 pb-16">
+    <!-- 配对三栏舞台 -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-4 items-center">
+
+      <!-- 左侧 / 第一步：主盲盒会员 -->
+      <div class="lg:col-span-5 flex flex-col items-center">
+        <div class="w-full max-w-sm">
+          <div class="flex items-center justify-between mb-3 px-1">
+            <span class="inline-flex items-center gap-1.5 bg-brand-100 text-brand-800 text-xs font-bold px-3 py-1 rounded-full">
+              <span>STEP 1</span>
+              <span>主角就位</span>
+            </span>
+            <button type="button" onclick="openMemberPicker()"
+              class="text-xs sm:text-sm font-semibold text-brand-700 hover:text-brand-500 underline underline-offset-4 cursor-pointer">
+              从名单中手动指定
+            </button>
+          </div>
+
+          <!-- 拍立得风格主角卡片 -->
+          <div id="primary-card" class="bg-white rounded-3xl p-4 sm:p-5 polaroid-shadow border-2 border-brand-100 min-h-[370px] flex flex-col justify-between transition-all duration-300">
+            <!-- 初始空状态 -->
+            <div class="flex-1 flex flex-col items-center justify-center text-center py-8">
+              <div class="w-24 h-24 rounded-full bg-brand-50 border-2 border-dashed border-brand-300 flex items-center justify-center text-5xl mb-4 animate-float">
+                🎟️
+              </div>
+              <h3 class="font-fun text-2xl text-brand-900 mb-2">等待抽取主角会员</h3>
+              <p class="text-sm text-brand-700/80 max-w-[240px]">
+                点击下方按钮随机抽取一位单身会员，或从名单中手动指定哦~
+              </p>
+            </div>
+          </div>
+
+          <!-- 左侧操作按钮 -->
+          <div class="mt-6 flex flex-col sm:flex-row gap-3">
+            <button id="btn-pick-primary" type="button" onclick="pickRandomPrimary()"
+              class="btn-3d flex-1 hero-gradient text-white font-bold py-3.5 px-5 rounded-2xl shadow-lg flex items-center justify-center gap-2 text-sm sm:text-base cursor-pointer">
+              <span>🎲</span>
+              <span>随机抽取一位单身会员</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 中央魔法互动区 -->
+      <div class="lg:col-span-2 flex flex-col items-center justify-center py-4 lg:py-0 relative z-20">
+        <!-- 连接线条（桌面端） -->
+        <div class="hidden lg:flex items-center justify-center w-full mb-3">
+          <div class="h-1 flex-1 bg-gradient-to-r from-brand-300 to-gold-400 rounded-full"></div>
+          <span id="center-heart" class="mx-2 text-3xl animate-heartbeat">💘</span>
+          <div class="h-1 flex-1 bg-gradient-to-r from-gold-400 to-brand-300 rounded-full"></div>
+        </div>
+
+        <!-- 超大主配对按钮 -->
+        <button id="btn-match" type="button" onclick="startMatchBlindBox()"
+          class="btn-3d animate-pulse-glow w-40 h-40 sm:w-44 sm:h-44 lg:w-36 lg:h-36 rounded-full ticket-card-vip text-white flex flex-col items-center justify-center text-center p-3 shadow-2xl cursor-pointer relative group">
+          <span class="text-3xl sm:text-4xl lg:text-3xl mb-1 group-hover:scale-110 transition-transform">✨</span>
+          <span class="font-fun text-lg sm:text-xl lg:text-base leading-tight text-gold-100 drop-shadow">
+            开启盲盒<br />立刻配对
+          </span>
+          <span class="absolute -bottom-2 bg-gold-300 text-brand-950 text-[10px] font-black px-2.5 py-0.5 rounded-full shadow">
+            TAP TO MATCH
+          </span>
+        </button>
+
+        <!-- 重置本轮按钮 -->
+        <button type="button" onclick="resetCurrentRound()"
+          class="mt-6 text-xs text-brand-700/80 hover:text-brand-600 font-medium bg-brand-50 hover:bg-brand-100 border border-brand-200 px-3 py-1.5 rounded-full transition cursor-pointer">
+          🔄 重置本轮已配对
+        </button>
+      </div>
+
+      <!-- 右侧 / 第二步：神秘盲盒揭晓 -->
+      <div class="lg:col-span-5 flex flex-col items-center">
+        <div class="w-full max-w-sm">
+          <div class="flex items-center justify-between mb-3 px-1">
+            <span class="inline-flex items-center gap-1.5 bg-gold-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full border border-gold-300">
+              <span>STEP 2</span>
+              <span>神秘盲盒揭晓</span>
+            </span>
+            <span id="candidate-count-badge" class="text-xs font-semibold text-brand-700/80">
+              候选池：待定
+            </span>
+          </div>
+
+          <!-- 神秘盲盒容器 -->
+          <div id="partner-card-wrapper" class="min-h-[370px] flex flex-col">
+            <!-- 默认未开盒 VIP 封面 -->
+            <div id="mystery-box-cover" class="flex-1 ticket-card-vip rounded-3xl p-6 polaroid-shadow text-white flex flex-col items-center justify-center text-center relative overflow-hidden">
+              <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(254,240,138,0.28),transparent_55%)]"></div>
+              <div id="mystery-inner" class="relative z-10 flex flex-col items-center animate-wiggle">
+                <div class="w-28 h-28 rounded-3xl bg-white/15 border-2 border-gold-300/80 flex items-center justify-center shadow-inner mb-4">
+                  <span id="mystery-symbol" class="font-fun text-7xl text-gold-gradient drop-shadow-md">?</span>
+                </div>
+                <div id="slot-preview-name" class="font-fun text-2xl text-gold-100 tracking-wide mb-2">
+                  缘分神秘盲盒
+                </div>
+                <p id="slot-preview-desc" class="text-xs sm:text-sm text-brand-100/95 max-w-[230px]">
+                  严格匹配：男配女 · 同龄段 · 双方单身<br />快点击「开启盲盒」揭晓TA！
+                </p>
+              </div>
+              <!-- 装饰角标 -->
+              <div class="absolute top-4 left-4 text-xs font-black bg-gold-300 text-brand-950 px-2.5 py-0.5 rounded-full">
+                VIP BLIND BOX
+              </div>
+              <div class="absolute bottom-4 right-4 text-2xl opacity-90">🎁</div>
+            </div>
+
+            <!-- 揭晓后的匹配会员卡片（默认隐藏） -->
+            <div id="partner-revealed-card" class="hidden flex-1 bg-white rounded-3xl p-4 sm:p-5 polaroid-shadow border-2 border-gold-400 flex-col justify-between animate-flip-in">
+              <!-- 由 JS 动态渲染 -->
+            </div>
+          </div>
+
+          <!-- 右侧操作按钮（揭晓后激活） -->
+          <div id="partner-actions" class="mt-6 flex flex-col sm:flex-row gap-3 opacity-50 pointer-events-none transition-opacity duration-300">
+            <button type="button" onclick="rerollPartner()"
+              class="btn-3d flex-1 bg-white hover:bg-brand-50 text-brand-800 border-2 border-brand-300 font-bold py-3.5 px-4 rounded-2xl shadow flex items-center justify-center gap-1.5 text-sm cursor-pointer">
+              <span>🔄</span>
+              <span>换一个TA</span>
+            </button>
+            <button type="button" onclick="confirmMatchPair()"
+              class="btn-3d flex-1 bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-brand-950 font-black py-3.5 px-4 rounded-2xl shadow-lg flex items-center justify-center gap-1.5 text-sm cursor-pointer">
+              <span>✅</span>
+              <span>确认锁死这对CP</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 底部「心动CP墙」 -->
+    <section class="mt-16 sm:mt-20">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+        <div>
+          <div class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 bg-gold-100 border border-gold-300 px-3 py-1 rounded-full mb-2">
+            <span>🏆</span>
+            <span>LOVE WALL</span>
+          </div>
+          <h2 class="font-fun text-3xl sm:text-4xl text-brand-900">心动 CP 墙</h2>
+          <p class="text-sm text-brand-700/80 mt-1">所有已锁死的心动组合都会化作专属金色门票珍藏于此</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" onclick="toggleWallPrivacy()"
+            class="btn-3d inline-flex items-center gap-1.5 bg-white border border-brand-200 hover:bg-brand-50 text-brand-800 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl shadow-sm cursor-pointer">
+            <span id="wall-eye-icon">🙈</span>
+            <span id="wall-eye-label">显示联系方式</span>
+          </button>
+          <button type="button" onclick="exportMatchesCSV()"
+            class="btn-3d inline-flex items-center gap-1.5 bg-brand-800 hover:bg-brand-700 text-gold-200 text-xs sm:text-sm font-bold px-4 py-2 rounded-xl shadow cursor-pointer">
+            <span>📥</span>
+            <span>导出配对结果 (CSV)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- CP 门票网格 -->
+      <div id="love-wall-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- JS 动态渲染 -->
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="bg-brand-950 text-brand-200/80 py-6 text-center text-xs">
+    <div class="max-w-6xl mx-auto px-4">
+      <p class="font-fun text-base text-gold-300 mb-1">不期而遇 · 心动配对盲盒</p>
+      <p>纯前端单文件运行 · 模拟 member_events 数据库 · 祝每一场相遇都奔赴美好 💖</p>
+    </div>
+  </footer>
+
+  <!-- 弹窗 1：手动选择会员 -->
+  <div id="member-picker-modal" class="fixed inset-0 z-[110] hidden items-center justify-center bg-brand-950/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border-2 border-brand-200 overflow-hidden">
+      <div class="hero-gradient text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="font-fun text-2xl">从名单中手动指定</h3>
+          <p class="text-xs text-brand-100">仅「单身」会员可参与盲盒配对哦</p>
+        </div>
+        <button type="button" onclick="closeMemberPicker()" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-lg cursor-pointer">✕</button>
+      </div>
+      <div class="p-4 border-b border-brand-100 bg-brand-50/60 flex flex-wrap gap-2 items-center">
+        <input id="picker-search" type="text" oninput="renderPickerList()" placeholder="搜索姓名 / 年龄段 / 状态..."
+          class="flex-1 min-w-[180px] px-3.5 py-2 rounded-xl border border-brand-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-400" />
+      </div>
+      <div id="picker-list" class="p-4 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-3 no-scrollbar">
+        <!-- JS 渲染 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗 2：数据管理 / 导入 member_events -->
+  <div id="data-modal" class="fixed inset-0 z-[110] hidden items-center justify-center bg-brand-950/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl border-2 border-gold-300 overflow-hidden">
+      <div class="hero-gradient text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="font-fun text-2xl">member_events 数据管理</h3>
+          <p class="text-xs text-brand-100">查看会员池、手动新增、或粘贴 JSON / CSV 批量导入</p>
+        </div>
+        <button type="button" onclick="closeDataModal()" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-lg cursor-pointer">✕</button>
+      </div>
+
+      <!-- Tab 切换 -->
+      <div class="flex border-b border-brand-100 bg-brand-50 px-4 pt-3 gap-2">
+        <button type="button" onclick="switchDataTab('list')" id="tab-btn-list" class="data-tab-btn px-4 py-2 rounded-t-xl text-sm font-bold bg-white text-brand-900 border border-b-0 border-brand-200 cursor-pointer">📋 会员列表</button>
+        <button type="button" onclick="switchDataTab('add')" id="tab-btn-add" class="data-tab-btn px-4 py-2 rounded-t-xl text-sm font-semibold text-brand-700 hover:bg-white/60 cursor-pointer">➕ 手动新增</button>
+        <button type="button" onclick="switchDataTab('import')" id="tab-btn-import" class="data-tab-btn px-4 py-2 rounded-t-xl text-sm font-semibold text-brand-700 hover:bg-white/60 cursor-pointer">📥 JSON/CSV 批量导入</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto flex-1">
+        <!-- Tab 1: 列表 -->
+        <div id="tab-panel-list">
+          <div class="overflow-x-auto rounded-2xl border border-brand-100">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-brand-100/80 text-brand-900">
+                <tr>
+                  <th class="px-3 py-2.5">姓名</th>
+                  <th class="px-3 py-2.5">性别</th>
+                  <th class="px-3 py-2.5">年龄段</th>
+                  <th class="px-3 py-2.5">感情状态</th>
+                  <th class="px-3 py-2.5">电话</th>
+                  <th class="px-3 py-2.5">邮箱</th>
+                  <th class="px-3 py-2.5 text-right">操作</th>
+                </tr>
+              </thead>
+              <tbody id="data-table-body" class="divide-y divide-brand-100">
+                <!-- JS 渲染 -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 2: 新增 -->
+        <div id="tab-panel-add" class="hidden">
+          <form onsubmit="handleAddMember(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+            <div>
+              <label class="block text-xs font-bold text-brand-800 mb-1">姓名 *</label>
+              <input id="add-name" required type="text" placeholder="例如：林星河" class="w-full px-3.5 py-2 rounded-xl border border-brand-200 focus:ring-2 focus:ring-brand-400 outline-none text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-brand-800 mb-1">性别 *</label>
+              <select id="add-gender" class="w-full px-3.5 py-2 rounded-xl border border-brand-200 focus:ring-2 focus:ring-brand-400 outline-none text-sm bg-white">
+                <option value="男">男</option>
+                <option value="女">女</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-brand-800 mb-1">年龄段 *</label>
+              <select id="add-age" class="w-full px-3.5 py-2 rounded-xl border border-brand-200 focus:ring-2 focus:ring-brand-400 outline-none text-sm bg-white">
+                <option value="18-24">18-24</option>
+                <option value="25-29" selected>25-29</option>
+                <option value="30-34">30-34</option>
+                <option value="35-39">35-39</option>
+                <option value="40+">40+</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-brand-800 mb-1">感情状态 *</label>
+              <select id="add-status" class="w-full px-3.5 py-2 rounded-xl border border-brand-200 focus:ring-2 focus:ring-brand-400 outline-none text-sm bg-white">
+                <option value="单身">单身</option>
+                <option value="恋爱中">恋爱中</option>
+                <option value="已婚">已婚</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-brand-800 mb-1">电话 *</label>
+              <input id="add-phone" required type="text" placeholder="13800138000" class="w-full px-3.5 py-2 rounded-xl border border-brand-200 focus:ring-2 focus:ring-brand-400 outline-none text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-brand-800 mb-1">邮箱 *</label>
+              <input id="add-email" required type="email" placeholder="example@mail.com" class="w-full px-3.5 py-2 rounded-xl border border-brand-200 focus:ring-2 focus:ring-brand-400 outline-none text-sm" />
+            </div>
+            <div class="sm:col-span-2 flex justify-end pt-2">
+              <button type="submit" class="btn-3d hero-gradient text-white font-bold px-6 py-2.5 rounded-xl shadow cursor-pointer">
+                ✅ 添加到 member_events
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tab 3: 批量导入 -->
+        <div id="tab-panel-import" class="hidden space-y-4">
+          <div class="bg-gold-100/70 border border-gold-300 rounded-2xl p-3.5 text-xs text-brand-900">
+            <p class="font-bold mb-1">支持格式说明：</p>
+            <p>1. <strong>JSON 数组</strong>：<code>[{"name":"张三","phone":"13800001111","email":"z@a.com","gender":"男","relationship_status":"单身","age_group":"25-29"}]</code></p>
+            <p>2. <strong>CSV 文本</strong>（每行一条，逗号分隔）：<code>姓名,电话,邮箱,性别,感情状态,年龄段</code>（可含表头）</p>
+          </div>
+          <textarea id="import-textarea" rows="8" placeholder="在此粘贴 JSON 或 CSV 数据..."
+            class="w-full p-3.5 rounded-2xl border border-brand-200 focus:ring-2 focus:ring-brand-400 outline-none text-xs font-mono bg-brand-50/40"></textarea>
+          <div class="flex flex-wrap justify-between gap-2">
+            <button type="button" onclick="fillDemoImport()" class="text-xs font-semibold text-brand-700 hover:underline cursor-pointer">
+              填入示例 CSV
+            </button>
+            <div class="flex gap-2">
+              <button type="button" onclick="importMembers(false)" class="btn-3d bg-white border border-brand-300 text-brand-800 font-bold px-4 py-2 rounded-xl text-sm cursor-pointer">
+                追加导入
+              </button>
+              <button type="button" onclick="importMembers(true)" class="btn-3d hero-gradient text-white font-bold px-4 py-2 rounded-xl text-sm shadow cursor-pointer">
+                覆盖导入
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 模拟 member_events 数据库（20位丰富演示会员，涵盖多性别/年龄段/感情状态）
+    // =========================================================================
+    const INITIAL_MEMBERS = [
+      { id: 1, name: "林知夏", phone: "13810248801", email: "zhixia.lin@example.com", gender: "女", relationship_status: "单身", age_group: "25-29" },
+      { id: 2, name: "陈屿舟", phone: "13920359902", email: "yuzhou.chen@example.com", gender: "男", relationship_status: "单身", age_group: "25-29" },
+      { id: 3, name: "苏晚晴", phone: "13630467703", email: "wanqing.su@example.com", gender: "女", relationship_status: "单身", age_group: "18-24" },
+      { id: 4, name: "顾言深", phone: "13740576604", email: "yanshen.gu@example.com", gender: "男", relationship_status: "单身", age_group: "18-24" },
+      { id: 5, name: "许清欢", phone: "13550685505", email: "qinghuan.xu@example.com", gender: "女", relationship_status: "单身", age_group: "30-34" },
+      { id: 6, name: "陆沉渊", phone: "18860794406", email: "chenyuan.lu@example.com", gender: "男", relationship_status: "单身", age_group: "30-34" },
+      { id: 7, name: "沈星月", phone: "18670813307", email: "xingyue.shen@example.com", gender: "女", relationship_status: "单身", age_group: "25-29" },
+      { id: 8, name: "周景行", phone: "18580922208", email: "jingxing.zhou@example.com", gender: "男", relationship_status: "单身", age_group: "25-29" },
+      { id: 9, name: "江慕橙", phone: "15990131109", email: "mucheng.jiang@example.com", gender: "女", relationship_status: "单身", age_group: "18-24" },
+      { id: 10, name: "韩凛风", phone: "15811240010", email: "linfeng.han@example.com", gender: "男", relationship_status: "单身", age_group: "18-24" },
+      { id: 11, name: "温书瑶", phone: "15022359911", email: "shuyao.wen@example.com", gender: "女", relationship_status: "单身", age_group: "35-39" },
+      { id: 12, name: "宋明远", phone: "15133468812", email: "mingyuan.song@example.com", gender: "男", relationship_status: "单身", age_group: "35-39" },
+      { id: 13, name: "叶初夏", phone: "15244577713", email: "chuxia.ye@example.com", gender: "女", relationship_status: "单身", age_group: "30-34" },
+      { id: 14, name: "谢怀瑾", phone: "15355686614", email: "huaijin.xie@example.com", gender: "男", relationship_status: "单身", age_group: "30-34" },
+      { id: 15, name: "唐语桐", phone: "17766795515", email: "yutong.tang@example.com", gender: "女", relationship_status: "单身", age_group: "40+" },
+      { id: 16, name: "傅承泽", phone: "17877814416", email: "chengze.fu@example.com", gender: "男", relationship_status: "单身", age_group: "40+" },
+      { id: 17, name: "白芷兰", phone: "13088923317", email: "zhilan.bai@example.com", gender: "女", relationship_status: "单身", age_group: "25-29" },
+      { id: 18, name: "贺云起", phone: "13199032218", email: "yunqi.he@example.com", gender: "男", relationship_status: "单身", age_group: "25-29" },
+      { id: 19, name: "秦思淼", phone: "13210141119", email: "simiao.qin@example.com", gender: "女", relationship_status: "恋爱中", age_group: "25-29" },
+      { id: 20, name: "程亦安", phone: "13321250020", email: "yian.cheng@example.com", gender: "男", relationship_status: "已婚", age_group: "30-34" }
+    ];
+
+    // 全局状态
+    let members = JSON.parse(JSON.stringify(INITIAL_MEMBERS));
+    let matchedPairs = []; // [{ id, left, right, score, time }]
+    let selectedPrimary = null;
+    let selectedPartner = null;
+    let showPrimaryContact = false;
+    let showPartnerContact = false;
+    let showWallContact = false;
+    let isRolling = false;
+    let soundEnabled = true;
+
+    // =========================================================================
+    // 2. Web Audio API 合成音效（无需任何外部音频 URL）
+    // =========================================================================
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playTickSound(freq = 640) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        gain.gain.setValueAtTime(0.06, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.09);
+      } catch (e) { }
+    }
+
+    function playRevealChord() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const notes = [523.25, 659.25, 783.99, 1046.50]; // C5 E5 G5 C6
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.07);
+          gain.gain.setValueAtTime(0.09, ctx.currentTime + idx * 0.07);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.07 + 0.65);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.07);
+          osc.stop(ctx.currentTime + idx * 0.07 + 0.68);
+        });
+      } catch (e) { }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('sound-label').textContent = soundEnabled ? '音效已开' : '音效已关';
+      if (soundEnabled) playTickSound(880);
+    }
+
+    // =========================================================================
+    // 3. Canvas 五彩纸屑与飘落爱心粒子特效
+    // =========================================================================
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let particles = [];
+    let animFrameId = null;
+
+    function resizeConfettiCanvas() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfettiCanvas);
+    resizeConfettiCanvas();
+
+    function launchConfetti(count = 75) {
+      const colors = ['#f43f5e', '#fbbf24', '#fb7185', '#fde047', '#e11d48', '#f59e0b', '#fecdd3'];
+      const shapes = ['rect', 'circle', 'heart'];
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: window.innerWidth / 2 + (Math.random() - 0.5) * 260,
+          y: window.innerHeight * 0.36 + (Math.random() - 0.5) * 80,
+          vx: (Math.random() - 0.5) * 14,
+          vy: -Math.random() * 12 - 4,
+          size: Math.random() * 9 + 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          shape: shapes[Math.floor(Math.random() * shapes.length)],
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.25,
+          life: 1,
+          decay: Math.random() * 0.008 + 0.007
+        });
+      }
+      if (!animFrameId) animateConfetti();
+    }
+
+    function drawHeartShape(ctx, x, y, size) {
+      ctx.beginPath();
+      const topCurveHeight = size * 0.3;
+      ctx.moveTo(x, y + topCurveHeight);
+      ctx.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + topCurveHeight);
+      ctx.bezierCurveTo(x - size / 2, y + (size + topCurveHeight) / 2, x, y + (size + topCurveHeight) / 1.25, x, y + size);
+      ctx.bezierCurveTo(x, y + (size + topCurveHeight) / 1.25, x + size / 2, y + (size + topCurveHeight) / 2, x + size / 2, y + topCurveHeight);
+      ctx.bezierCurveTo(x + size / 2, y, x, y, x, y + topCurveHeight);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.32;
+        p.vx *= 0.99;
+        p.rot += p.vRot;
+        p.life -= p.decay;
+
+        cCtx.save();
+        cCtx.globalAlpha = Math.max(0, p.life);
+        cCtx.fillStyle = p.color;
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate(p.rot);
+        if (p.shape === 'rect') {
+          cCtx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.6);
+        } else if (p.shape === 'circle') {
+          cCtx.beginPath();
+          cCtx.arc(0, 0, p.size / 2.2, 0, Math.PI * 2);
+          cCtx.fill();
+        } else {
+          drawHeartShape(cCtx, 0, -p.size / 2, p.size * 1.1);
+        }
+        cCtx.restore();
+      });
+
+      particles = particles.filter((p) => p.life > 0 && p.y < confettiCanvas.height + 50);
+      if (particles.length > 0) {
+        animFrameId = requestAnimationFrame(animateConfetti);
+      } else {
+        animFrameId = null;
+        cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      }
+    }
+
+    // =========================================================================
+    // 4. 工具函数：脱敏、Toast 提示、获取已配对 ID、统计刷新
+    // =========================================================================
+    function maskPhone(phone = '') {
+      const s = String(phone).trim();
+      if (s.length >= 7) return s.slice(0, 3) + '****' + s.slice(-4);
+      return s.slice(0, 2) + '****';
+    }
+
+    function maskEmail(email = '') {
+      const s = String(email).trim();
+      const parts = s.split('@');
+      if (parts.length !== 2) return '***@***';
+      const name = parts[0];
+      const masked = name.length <= 2 ? name[0] + '*' : name.slice(0, 2) + '***';
+      return masked + '@' + parts[1];
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const div = document.createElement('div');
+      const styles = {
+        info: 'bg-brand-900 text-white border-brand-700',
+        success: 'bg-gradient-to-r from-brand-600 to-amber-500 text-white border-gold-300',
+        warn: 'bg-gold-100 text-brand-950 border-gold-500',
+      };
+      div.className = `pointer-events-auto px-4 py-2.5 rounded-2xl border-2 shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all duration-300 transform -translate-y-2 opacity-0 ${styles[type] || styles.info}`;
+      div.innerHTML = message;
+      container.appendChild(div);
+      requestAnimationFrame(() => {
+        div.classList.remove('-translate-y-2', 'opacity-0');
+      });
+      setTimeout(() => {
+        div.classList.add('-translate-y-2', 'opacity-0');
+        setTimeout(() => div.remove(), 300);
+      }, 2800);
+    }
+
+    function getPairedMemberIds() {
+      const ids = new Set();
+      matchedPairs.forEach((pair) => {
+        ids.add(pair.left.id);
+        ids.add(pair.right.id);
+      });
+      return ids;
+    }
+
+    function getAvailableSingles() {
+      const pairedIds = getPairedMemberIds();
+      return members.filter((m) => m.relationship_status === '单身' && !pairedIds.has(m.id));
+    }
+
+    function getEligiblePartners(primary) {
+      if (!primary) return [];
+      const pairedIds = getPairedMemberIds();
+      return members.filter((m) =>
+        m.id !== primary.id &&
+        m.relationship_status === '单身' &&
+        m.gender !== primary.gender &&
+        m.age_group === primary.age_group &&
+        !pairedIds.has(m.id)
+      );
+    }
+
+    function updateStats() {
+      document.getElementById('stat-total').textContent = members.length;
+      document.getElementById('stat-pool').textContent = getAvailableSingles().length;
+      document.getElementById('stat-matched').textContent = matchedPairs.length;
+
+      const badge = document.getElementById('candidate-count-badge');
+      if (selectedPrimary) {
+        const count = getEligiblePartners(selectedPrimary).length;
+        badge.textContent = `同龄异性单身候选：${count} 人`;
+      } else {
+        badge.textContent = '候选池：待定';
+      }
+    }
+
+    function getAvatarEmoji(member) {
+      const maleEmojis = ['🧑🏻‍💼', '👨🏻‍🎨', '🧑🏻‍💻', '👨🏻‍🚀', '🧑🏻‍🎤'];
+      const femaleEmojis = ['👩🏻‍💼', '👩🏻‍🎨', '👩🏻‍💻', '👩🏻‍🎤', '💃🏻'];
+      const arr = member.gender === '男' ? maleEmojis : femaleEmojis;
+      return arr[Math.abs(Number(member.id) || 0) % arr.length];
+    }
+
+    // =========================================================================
+    // 5. 渲染主角拍立得卡片 & 神秘盲盒揭晓卡片
+    // =========================================================================
+    function renderMemberCardHTML(member, isPrimary, showContact, extraBadge = '') {
+      const genderBadge = member.gender === '男'
+        ? '<span class="inline-flex items-center gap-1 bg-sky-100 text-sky-800 px-2.5 py-0.5 rounded-full text-xs font-bold">♂ 男</span>'
+        : '<span class="inline-flex items-center gap-1 bg-brand-100 text-brand-700 px-2.5 py-0.5 rounded-full text-xs font-bold">♀ 女</span>';
+
+      const phoneDisplay = showContact ? member.phone : maskPhone(member.phone);
+      const emailDisplay = showContact ? member.email : maskEmail(member.email);
+      const toggleFn = isPrimary ? 'togglePrimaryContact()' : 'togglePartnerContact()';
+
+      return `
+        <div class="relative bg-gradient-to-br ${member.gender === '男' ? 'from-sky-50 via-brand-50/40 to-amber-50' : 'from-brand-50 via-rose-50 to-gold-100/60'} rounded-2xl p-5 text-center border border-brand-100">
+          ${extraBadge ? `<div class="absolute top-3 left-3">${extraBadge}</div>` : ''}
+          <div class="w-20 h-20 mx-auto rounded-full bg-white shadow-md border-4 ${isPrimary ? 'border-brand-300' : 'border-gold-400'} flex items-center justify-center text-4xl mb-3">
+            ${getAvatarEmoji(member)}
+          </div>
+          <h3 class="font-fun text-3xl text-brand-950 tracking-wide">${member.name}</h3>
+          <div class="mt-2.5 flex flex-wrap items-center justify-center gap-1.5">
+            ${genderBadge}
+            <span class="bg-gold-100 text-amber-800 border border-gold-300 px-2.5 py-0.5 rounded-full text-xs font-bold">🎂 ${member.age_group}</span>
+            <span class="bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full text-xs font-bold">💚 ${member.relationship_status}</span>
+          </div>
+        </div>
+
+        <div class="mt-4 bg-brand-50/70 rounded-2xl p-3.5 border border-brand-100 space-y-2 text-left">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-brand-700 uppercase tracking-wider">联系方式</span>
+            <button type="button" onclick="${toggleFn}" class="text-xs font-semibold text-brand-600 hover:text-brand-800 inline-flex items-center gap-1 cursor-pointer">
+              <span>${showContact ? '👁️' : '🙈'}</span>
+              <span>${showContact ? '隐藏' : '查看完整'}</span>
+            </button>
+          </div>
+          <div class="text-xs sm:text-sm text-brand-900 flex items-center gap-2 font-mono">
+            <span>📞</span>
+            <span class="truncate">${phoneDisplay}</span>
+          </div>
+          <div class="text-xs sm:text-sm text-brand-900 flex items-center gap-2 font-mono">
+            <span>✉️</span>
+            <span class="truncate">${emailDisplay}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPrimaryCard() {
+      const container = document.getElementById('primary-card');
+      if (!selectedPrimary) {
+        container.innerHTML = `
+          <div class="flex-1 flex flex-col items-center justify-center text-center py-8">
+            <div class="w-24 h-24 rounded-full bg-brand-50 border-2 border-dashed border-brand-300 flex items-center justify-center text-5xl mb-4 animate-float">
+              🎟️
+            </div>
+            <h3 class="font-fun text-2xl text-brand-900 mb-2">等待抽取主角会员</h3>
+            <p class="text-sm text-brand-700/80 max-w-[240px]">
+              点击下方按钮随机抽取一位单身会员，或从名单中手动指定哦~
+            </p>
+          </div>
+        `;
+        return;
+      }
+      container.innerHTML = renderMemberCardHTML(
+        selectedPrimary,
+        true,
+        showPrimaryContact,
+        '<span class="bg-brand-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">主角</span>'
+      );
+    }
+
+    function resetPartnerBox() {
+      selectedPartner = null;
+      showPartnerContact = false;
+      document.getElementById('mystery-box-cover').classList.remove('hidden');
+      document.getElementById('partner-revealed-card').classList.add('hidden');
+      document.getElementById('partner-actions').classList.add('opacity-50', 'pointer-events-none');
+      document.getElementById('mystery-symbol').textContent = '?';
+      document.getElementById('slot-preview-name').textContent = '缘分神秘盲盒';
+      document.getElementById('slot-preview-desc').innerHTML = '严格匹配：男配女 · 同龄段 · 双方单身<br />快点击「开启盲盒」揭晓TA！';
+    }
+
+    function togglePrimaryContact() {
+      showPrimaryContact = !showPrimaryContact;
+      renderPrimaryCard();
+    }
+
+    function togglePartnerContact() {
+      showPartnerContact = !showPartnerContact;
+      if (selectedPartner) renderPartnerRevealed(selectedPartner);
+    }
+
+    function renderPartnerRevealed(partner) {
+      const score = 95 + (Math.abs(partner.id * 7 + (selectedPrimary ? selectedPrimary.id : 3)) % 5); // 95%~99%
+      const card = document.getElementById('partner-revealed-card');
+      card.innerHTML = renderMemberCardHTML(
+        partner,
+        false,
+        showPartnerContact,
+        `<span class="bg-gradient-to-r from-gold-400 to-amber-500 text-brand-950 text-[10px] font-black px-2.5 py-0.5 rounded-full shadow">缘分契合 ${score}%</span>`
+      );
+      card.innerHTML += `
+        <div class="mt-3 text-center text-[11px] font-bold text-amber-800 bg-gold-100/80 border border-gold-300 rounded-xl py-1.5">
+          ✨ 同龄单身 · 异性相吸 · 盲盒匹配成功
+        </div>
+      `;
+      document.getElementById('mystery-box-cover').classList.add('hidden');
+      card.classList.remove('hidden');
+      card.classList.add('flex');
+      document.getElementById('partner-actions').classList.remove('opacity-50', 'pointer-events-none');
+    }
+
+    // =========================================================================
+    // 6. 核心盲盒抽奖动画与严格匹配逻辑
+    // =========================================================================
+    function pickRandomPrimary() {
+      if (isRolling) return;
+      const pool = getAvailableSingles();
+      if (pool.length === 0) {
+        showToast('单身池已全部配对完成啦，点击「重置本轮已配对」再来一轮吧~', 'warn');
+        return;
+      }
+
+      isRolling = true;
+      resetPartnerBox();
+      const btn = document.getElementById('btn-pick-primary');
+      btn.disabled = true;
+
+      let ticks = 0;
+      const totalTicks = 12;
+      const timer = setInterval(() => {
+        const temp = pool[Math.floor(Math.random() * pool.length)];
+        selectedPrimary = temp;
+        renderPrimaryCard();
+        playTickSound(500 + ticks * 25);
+        ticks++;
+        if (ticks >= totalTicks) {
+          clearInterval(timer);
+          isRolling = false;
+          btn.disabled = false;
+          updateStats();
+          showToast(`🎯 已锁定主角：${selectedPrimary.name}（${selectedPrimary.gender} · ${selectedPrimary.age_group}）`, 'success');
+        }
+      }, 65);
+    }
+
+    function startMatchBlindBox(excludePartnerId = null) {
+      if (isRolling) return;
+      if (!selectedPrimary) {
+        showToast('请先抽取或指定一位主角会员哦~', 'warn');
+        return;
+      }
+      if (selectedPrimary.relationship_status !== '单身') {
+        showToast('TA已脱单啦，不能参与盲盒配对哦~', 'warn');
+        return;
+      }
+
+      let candidates = getEligiblePartners(selectedPrimary);
+      if (excludePartnerId && candidates.length > 1) {
+        candidates = candidates.filter((c) => c.id !== excludePartnerId);
+      }
+
+      if (candidates.length === 0) {
+        showToast(`呀！${selectedPrimary.age_group} 岁段的异性单身会员已全部配完啦，换位主角或重置本轮吧~`, 'warn');
+        return;
+      }
+
+      isRolling = true;
+      document.getElementById('partner-revealed-card').classList.add('hidden');
+      const cover = document.getElementById('mystery-box-cover');
+      const inner = document.getElementById('mystery-inner');
+      const symbol = document.getElementById('mystery-symbol');
+      const slotName = document.getElementById('slot-preview-name');
+      const slotDesc = document.getElementById('slot-preview-desc');
+
+      cover.classList.remove('hidden');
+      inner.classList.remove('animate-wiggle');
+      cover.classList.add('animate-shake-hard');
+      document.getElementById('partner-actions').classList.add('opacity-50', 'pointer-events-none');
+      slotDesc.textContent = '缘分信号检索中... 正在锁定同龄单身异性！';
+
+      let ticks = 0;
+      const maxTicks = 24;
+      const interval = setInterval(() => {
+        const temp = candidates[Math.floor(Math.random() * candidates.length)];
+        symbol.textContent = getAvatarEmoji(temp);
+        slotName.textContent = temp.name;
+        playTickSound(420 + (ticks % 6) * 65);
+        ticks++;
+        if (ticks >= maxTicks) {
+          clearInterval(interval);
+          cover.classList.remove('animate-shake-hard');
+          inner.classList.add('animate-wiggle');
+
+          const winner = candidates[Math.floor(Math.random() * candidates.length)];
+          selectedPartner = winner;
+          showPartnerContact = false;
+          renderPartnerRevealed(winner);
+          playRevealChord();
+          launchConfetti(90);
+          isRolling = false;
+          showToast(`💘 砰！揭晓配对：${selectedPrimary.name} × ${winner.name}！`, 'success');
+        }
+      }, 75);
+    }
+
+    function rerollPartner() {
+      if (!selectedPrimary || !selectedPartner) return;
+      const candidates = getEligiblePartners(selectedPrimary);
+      if (candidates.length <= 1) {
+        showToast('这个年龄段只剩 TA 一位最佳有缘人啦，快锁死吧！', 'warn');
+        return;
+      }
+      startMatchBlindBox(selectedPartner.id);
+    }
+
+    function confirmMatchPair() {
+      if (!selectedPrimary || !selectedPartner) return;
+      const score = 95 + (Math.abs(selectedPartner.id * 7 + selectedPrimary.id) % 5);
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+      matchedPairs.unshift({
+        id: Date.now(),
+        left: selectedPrimary,
+        right: selectedPartner,
+        score,
+        time: timeStr
+      });
+
+      launchConfetti(110);
+      playRevealChord();
+      showToast(`🎉 已锁死 CP：${selectedPrimary.name} & ${selectedPartner.name}！已登上心动墙`, 'success');
+
+      selectedPrimary = null;
+      showPrimaryContact = false;
+      renderPrimaryCard();
+      resetPartnerBox();
+      updateStats();
+      renderLoveWall();
+    }
+
+    function resetCurrentRound() {
+      if (matchedPairs.length === 0 && !selectedPrimary && !selectedPartner) {
+        showToast('当前已经是全新的一轮啦~', 'info');
+        return;
+      }
+      matchedPairs = [];
+      selectedPrimary = null;
+      showPrimaryContact = false;
+      renderPrimaryCard();
+      resetPartnerBox();
+      updateStats();
+      renderLoveWall();
+      showToast('🔄 本轮配对已重置，所有单身会员已重返盲盒池！', 'info');
+    }
+
+    // =========================================================================
+    // 7. 心动 CP 墙渲染与 CSV 导出
+    // =========================================================================
+    function toggleWallPrivacy() {
+      showWallContact = !showWallContact;
+      document.getElementById('wall-eye-icon').textContent = showWallContact ? '👁️' : '🙈';
+      document.getElementById('wall-eye-label').textContent = showWallContact ? '隐藏联系方式' : '显示联系方式';
+      renderLoveWall();
+    }
+
+    function removePair(pairId) {
+      matchedPairs = matchedPairs.filter((p) => p.id !== pairId);
+      updateStats();
+      renderLoveWall();
+      showToast('已解除该组配对，两位会员已返回单身池', 'info');
+    }
+
+    function renderLoveWall() {
+      const grid = document.getElementById('love-wall-grid');
+      if (matchedPairs.length === 0) {
+        grid.innerHTML = `
+          <div class="md:col-span-2 ticket-card-gold rounded-3xl p-10 text-center border-dashed">
+            <div class="text-5xl mb-3">💌</div>
+            <h3 class="font-fun text-2xl text-brand-900 mb-1">心动墙虚位以待</h3>
+            <p class="text-sm text-amber-800/80">快在上方开启盲盒，锁死今天的第一对心动 CP 吧！</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = matchedPairs.map((pair, idx) => {
+        const l = pair.left;
+        const r = pair.right;
+        const lp = showWallContact ? l.phone : maskPhone(l.phone);
+        const rp = showWallContact ? r.phone : maskPhone(r.phone);
+        return `
+          <div class="relative ticket-card-gold rounded-3xl p-5 sm:p-6 shadow-md hover:shadow-xl transition">
+            <div class="ticket-notch-left hidden sm:block"></div>
+            <div class="ticket-notch-right hidden sm:block"></div>
+
+            <div class="flex items-center justify-between text-xs font-bold text-amber-800 mb-4 pb-2 border-b border-dashed border-amber-400/70">
+              <span>NO.${String(matchedPairs.length - idx).padStart(3, '0')} · 心动船票</span>
+              <div class="flex items-center gap-2">
+                <span class="bg-brand-600 text-white px-2 py-0.5 rounded-full">契合 ${pair.score}%</span>
+                <span class="text-amber-700">${pair.time}</span>
+                <button type="button" onclick="removePair(${pair.id})" title="解除配对"
+                  class="text-brand-700 hover:text-brand-500 ml-1 cursor-pointer">✕</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-11 items-center gap-2 text-center">
+              <div class="col-span-5 bg-white/80 rounded-2xl p-3 border border-amber-200">
+                <div class="text-2xl mb-1">${getAvatarEmoji(l)}</div>
+                <div class="font-fun text-xl text-brand-950 truncate">${l.name}</div>
+                <div class="text-[11px] font-semibold text-brand-700 mt-0.5">${l.gender} · ${l.age_group}</div>
+                <div class="text-[10px] font-mono text-amber-900/80 mt-1 truncate">${lp}</div>
+              </div>
+
+              <div class="col-span-1 flex flex-col items-center justify-center">
+                <span class="text-xl animate-heartbeat">❤️</span>
+              </div>
+
+              <div class="col-span-5 bg-white/80 rounded-2xl p-3 border border-amber-200">
+                <div class="text-2xl mb-1">${getAvatarEmoji(r)}</div>
+                <div class="font-fun text-xl text-brand-950 truncate">${r.name}</div>
+                <div class="text-[11px] font-semibold text-brand-700 mt-0.5">${r.gender} · ${r.age_group}</div>
+                <div class="text-[10px] font-mono text-amber-900/80 mt-1 truncate">${rp}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function exportMatchesCSV() {
+      if (matchedPairs.length === 0) {
+        showToast('当前还没有已确认的配对记录可以导出哦~', 'warn');
+        return;
+      }
+      const header = ['序号', '会员A姓名', '会员A性别', '会员A电话', '会员A邮箱', '会员B姓名', '会员B性别', '会员B电话', '会员B邮箱', '匹配年龄段', '契合度', '配对时间'];
+      const rows = matchedPairs.map((p, i) => [
+        i + 1, p.left.name, p.left.gender, p.left.phone, p.left.email,
+        p.right.name, p.right.gender, p.right.phone, p.right.email,
+        p.left.age_group, `${p.score}%`, p.time
+      ]);
+      const csvContent = '\uFEFF' + [header, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `心动配对结果_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('📥 已导出心动配对结果 CSV！', 'success');
+    }
+
+    // =========================================================================
+    // 8. 手动指定会员弹窗
+    // =========================================================================
+    function openMemberPicker() {
+      document.getElementById('member-picker-modal').classList.remove('hidden');
+      document.getElementById('member-picker-modal').classList.add('flex');
+      document.getElementById('picker-search').value = '';
+      renderPickerList();
+    }
+
+    function closeMemberPicker() {
+      document.getElementById('member-picker-modal').classList.add('hidden');
+      document.getElementById('member-picker-modal').classList.remove('flex');
+    }
+
+    function renderPickerList() {
+      const kw = document.getElementById('picker-search').value.trim().toLowerCase();
+      const pairedIds = getPairedMemberIds();
+      const list = members.filter((m) =>
+        m.name.toLowerCase().includes(kw) ||
+        m.age_group.toLowerCase().includes(kw) ||
+        m.relationship_status.toLowerCase().includes(kw)
+      );
+
+      document.getElementById('picker-list').innerHTML = list.map((m) => {
+        const isSingle = m.relationship_status === '单身';
+        const isPaired = pairedIds.has(m.id);
+        return `
+          <button type="button" onclick="selectManualMember(${m.id})"
+            class="text-left p-3 rounded-2xl border transition flex items-center gap-3 cursor-pointer ${isSingle && !isPaired ? 'bg-white hover:bg-brand-50 border-brand-200' : 'bg-gray-50 border-gray-200 opacity-75 hover:opacity-100'}">
+            <span class="text-2xl">${getAvatarEmoji(m)}</span>
+            <div class="flex-1 min-w-0">
+              <div class="font-bold text-brand-950 truncate">${m.name}</div>
+              <div class="text-xs text-brand-700/80">${m.gender} · ${m.age_group} · ${m.relationship_status}</div>
+            </div>
+            ${isPaired
+            ? '<span class="text-[10px] font-bold bg-gold-200 text-amber-900 px-2 py-0.5 rounded-full">已配对</span>'
+            : isSingle
+              ? '<span class="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">可选</span>'
+              : '<span class="text-[10px] font-bold bg-brand-100 text-brand-700 px-2 py-0.5 rounded-full">非单身</span>'}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectManualMember(id) {
+      const m = members.find((item) => item.id === id);
+      if (!m) return;
+      if (m.relationship_status !== '单身') {
+        showToast(`TA已脱单啦（${m.relationship_status}），不能参与盲盒配对哦~`, 'warn');
+        return;
+      }
+      if (getPairedMemberIds().has(m.id)) {
+        showToast(`${m.name} 本轮已经配对成功啦，不能重复参与哦~`, 'warn');
+        return;
+      }
+      selectedPrimary = m;
+      showPrimaryContact = false;
+      renderPrimaryCard();
+      resetPartnerBox();
+      updateStats();
+      closeMemberPicker();
+      playTickSound(780);
+      showToast(`已手动指定主角：${m.name}`, 'success');
+    }
+
+    // =========================================================================
+    // 9. 数据管理 / 导入弹窗
+    // =========================================================================
+    function openDataModal() {
+      document.getElementById('data-modal').classList.remove('hidden');
+      document.getElementById('data-modal').classList.add('flex');
+      renderDataTable();
+    }
+
+    function closeDataModal() {
+      document.getElementById('data-modal').classList.add('hidden');
+      document.getElementById('data-modal').classList.remove('flex');
+    }
+
+    function switchDataTab(tab) {
+      ['list', 'add', 'import'].forEach((t) => {
+        document.getElementById(`tab-panel-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tab) {
+          btn.className = 'data-tab-btn px-4 py-2 rounded-t-xl text-sm font-bold bg-white text-brand-900 border border-b-0 border-brand-200 cursor-pointer';
+        } else {
+          btn.className = 'data-tab-btn px-4 py-2 rounded-t-xl text-sm font-semibold text-brand-700 hover:bg-white/60 cursor-pointer';
+        }
+      });
+      if (tab === 'list') renderDataTable();
+    }
+
+    function renderDataTable() {
+      const tbody = document.getElementById('data-table-body');
+      tbody.innerHTML = members.map((m) => `
+        <tr class="hover:bg-brand-50/50">
+          <td class="px-3 py-2 font-bold text-brand-950">${m.name}</td>
+          <td class="px-3 py-2">${m.gender}</td>
+          <td class="px-3 py-2">${m.age_group}</td>
+          <td class="px-3 py-2">
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${m.relationship_status === '单身' ? 'bg-emerald-100 text-emerald-800' : 'bg-brand-100 text-brand-800'}">
+              ${m.relationship_status}
+            </span>
+          </td>
+          <td class="px-3 py-2 font-mono text-xs">${m.phone}</td>
+          <td class="px-3 py-2 font-mono text-xs">${m.email}</td>
+          <td class="px-3 py-2 text-right">
+            <button type="button" onclick="deleteMember(${m.id})" class="text-xs text-brand-600 hover:text-brand-800 font-semibold cursor-pointer">删除</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function deleteMember(id) {
+      members = members.filter((m) => m.id !== id);
+      matchedPairs = matchedPairs.filter((p) => p.left.id !== id && p.right.id !== id);
+      if (selectedPrimary && selectedPrimary.id === id) selectedPrimary = null;
+      if (selectedPartner && selectedPartner.id === id) resetPartnerBox();
+      renderDataTable();
+      renderPrimaryCard();
+      renderLoveWall();
+      updateStats();
+    }
+
+    function handleAddMember(e) {
+      e.preventDefault();
+      const newMember = {
+        id: Date.now(),
+        name: document.getElementById('add-name').value.trim(),
+        gender: document.getElementById('add-gender').value,
+        age_group: document.getElementById('add-age').value,
+        relationship_status: document.getElementById('add-status').value,
+        phone: document.getElementById('add-phone').value.trim(),
+        email: document.getElementById('add-email').value.trim(),
+      };
+      members.push(newMember);
+      e.target.reset();
+      updateStats();
+      switchDataTab('list');
+      showToast(`✅ 已添加会员：${newMember.name}`, 'success');
+    }
+
+    function fillDemoImport() {
+      document.getElementById('import-textarea').value =
+        `name,phone,email,gender,relationship_status,age_group
+夏清浅,13800001122,qingqian@example.com,女,单身,25-29
+赵景辰,13900003344,jingchen@example.com,男,单身,25-29
+方书意,13600005566,shuyi@example.com,女,单身,30-34`;
+    }
+
+    function importMembers(replaceAll) {
+      const raw = document.getElementById('import-textarea').value.trim();
+      if (!raw) {
+        showToast('请先粘贴 JSON 或 CSV 数据哦~', 'warn');
+        return;
+      }
+
+      let parsed = [];
+      try {
+        if (raw.startsWith('[') || raw.startsWith('{')) {
+          const obj = JSON.parse(raw);
+          const arr = Array.isArray(obj) ? obj : [obj];
+          parsed = arr.map((item, idx) => ({
+            id: Date.now() + idx,
+            name: String(item.name || item['名字'] || '').trim(),
+            phone: String(item.phone || item['电话'] || '').trim(),
+            email: String(item.email || item['邮箱'] || '').trim(),
+            gender: String(item.gender || item['性别'] || '男').trim(),
+            relationship_status: String(item.relationship_status || item['感情状态'] || '单身').trim(),
+            age_group: String(item.age_group || item['年龄段'] || '25-29').trim(),
+          })).filter((m) => m.name);
+        } else {
+          const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+          lines.forEach((line, idx) => {
+            const cols = line.split(',').map((c) => c.trim().replace(/^"|"$/g, ''));
+            if (cols.length < 4) return;
+            if (idx === 0 && (cols[0].toLowerCase() === 'name' || cols[0] === '名字' || cols[0] === '姓名')) return;
+            parsed.push({
+              id: Date.now() + idx,
+              name: cols[0] || '',
+              phone: cols[1] || '',
+              email: cols[2] || '',
+              gender: cols[3] || '男',
+              relationship_status: cols[4] || '单身',
+              age_group: cols[5] || '25-29',
+            });
+          });
+        }
+      } catch (err) {
+        showToast('数据解析失败，请检查 JSON/CSV 格式！', 'warn');
+        return;
+      }
+
+      if (parsed.length === 0) {
+        showToast('没有识别到有效的会员记录', 'warn');
+        return;
+      }
+
+      if (replaceAll) {
+        members = parsed;
+        matchedPairs = [];
+        selectedPrimary = null;
+        resetPartnerBox();
+        renderPrimaryCard();
+        renderLoveWall();
+      } else {
+        members = members.concat(parsed);
+      }
+
+      updateStats();
+      switchDataTab('list');
+      showToast(`🎉 成功导入 ${parsed.length} 位会员！`, 'success');
+    }
+
+    // 页面初始化
+    window.addEventListener('DOMContentLoaded', () => {
+      updateStats();
+      renderLoveWall();
+    });
+  </script>
+</body>
+
+</html>
