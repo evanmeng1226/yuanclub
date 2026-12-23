@@ -3,6 +3,11 @@ export interface EventTicket {
   price: number;
 }
 
+export interface SponsorLogo {
+  name: string;
+  src: string;
+}
+
 export interface ClubEvent {
   id: string;
   date: string; // YYYY-MM-DD
@@ -17,6 +22,7 @@ export interface ClubEvent {
   segments: string;
   rules: string[];
   tickets: EventTicket[];
+  sponsors?: SponsorLogo[];
 }
 
 export const eventsData: ClubEvent[] = [
@@ -43,6 +49,16 @@ export const eventsData: ClubEvent[] = [
       { label: "双人好友票 — $118（$59/人）", price: 118 },
       { label: "五人欢乐团 — $249（$49.80/人）", price: 249 },
       { label: "十人整桌团 — $449（$44.90/人）", price: 449 },
+    ],
+    sponsors: [
+      { name: "Clinic T", src: "/images/sponsors/01.png" },
+      { name: "Tatty's Designer Recycle", src: "/images/sponsors/02.png" },
+      { name: "Comma Tea", src: "/images/sponsors/03.png" },
+      { name: "Dearie Food", src: "/images/sponsors/04.png" },
+      { name: "Solvior Virtus WM Limited", src: "/images/sponsors/05.png" },
+      { name: "iRelax", src: "/images/sponsors/06.png" },
+      { name: "Above Accounting", src: "/images/sponsors/07.png" },
+      { name: "盛炉家 Sheng Lu Jia BBQ", src: "/images/sponsors/08.png" },
     ],
   },
   {

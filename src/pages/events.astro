@@ -175,6 +175,24 @@ import { eventsData } from "../data/events";
                   </template>
                 </ul>
               </div>
+              <!-- 活动赞助商（随当前选中活动切换） -->
+              <div x-show="selectedEvent?.sponsors?.length" x-cloak class="px-4 py-3.5 rounded-2xl bg-white/80 border border-rose-200">
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <h3 class="font-black text-brand-900 flex items-center gap-1.5 text-sm">
+                    <span>🤝</span>本场活动赞助商
+                  </h3>
+                  <span class="text-[11px] font-bold text-rose-500">感谢品牌支持</span>
+                </div>
+                <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
+                  <template x-for="s in selectedEvent?.sponsors || []" :key="s.src">
+                    <div class="sponsor-card rounded-xl p-1 flex items-center justify-center transition-colors hover:border-amber-300" :title="s.name">
+                      <div class="w-full h-16 rounded-lg overflow-hidden bg-[#22262e] flex items-center justify-center">
+                        <img :src="s.src" :alt="s.name" loading="lazy" class="sponsor-logo-img w-full h-full object-contain" />
+                      </div>
+                    </div>
+                  </template>
+                </div>
+              </div>
             </div>
 
             <div class="lg:col-span-5">
@@ -266,3 +284,15 @@ import { eventsData } from "../data/events";
     </main>
   </div>
 </Layout>
+
+<style>
+  .sponsor-card {
+    background: linear-gradient(180deg, #fff8f5 0%, #ffe4e6 100%);
+    border: 1px solid #fecdd3;
+    box-shadow: 0 2px 8px -2px rgba(136, 19, 55, 0.08);
+  }
+
+  .sponsor-logo-img {
+    filter: sepia(0.22) hue-rotate(-14deg) saturate(1.1) contrast(1.04);
+  }
+</style>
