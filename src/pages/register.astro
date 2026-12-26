@@ -20,7 +20,6 @@ import Layout from "../components/Layout.astro";
               解锁会员专属特权
             </h1>
             <p class="text-rose-100 text-sm mt-2">免费注册即成为普通会员，享受奥克兰线下社交局专属折扣与优待！</p>
-
             <ul class="mt-6 space-y-3.5 text-sm font-bold">
               <li class="flex items-center gap-3">
                 <span class="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center">💰</span>
@@ -45,22 +44,40 @@ import Layout from "../components/Layout.astro";
         <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border-2 border-rose-200 shadow-xl">
           <h2 class="text-2xl font-black text-brand-900 mb-6">填写会员注册资料</h2>
 
-          <form x-show="!submitted" @submit.prevent="submitRegister" class="space-y-5">
+          <form x-show="!submitted" method="POST" novalidate @submit.prevent="submitRegister" class="space-y-5">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-bold text-stone-700 mb-1">昵称 *</label>
-                <input type="text" required x-model.trim="form.name" placeholder="大家怎么称呼你" maxlength="30" class="w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm" />
+                <input
+                  type="text"
+                  name="name"
+                  placeholder="大家怎么称呼你"
+                  maxlength="30"
+                  :aria-invalid="Boolean(errors.name)"
+                  :class="errors.name ? 'w-full px-4 py-2.5 rounded-xl border border-red-500 bg-rose-50/30 focus:outline-none focus:ring-1 focus:ring-red-500 text-sm' : 'w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-1 focus:ring-red-500 text-sm'"
+                />
               </div>
               <div>
                 <label class="block text-xs font-bold text-stone-700 mb-1">手机号 *</label>
-                <input type="text" required x-model.trim="form.mobile" placeholder="用于活动签到核验" maxlength="15" class="w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm" />
+                <input
+                  type="text"
+                  name="mobile"
+                  placeholder="用于活动签到核验"
+                  maxlength="15"
+                  :aria-invalid="Boolean(errors.mobile)"
+                  :class="errors.mobile ? 'w-full px-4 py-2.5 rounded-xl border border-red-500 bg-rose-50/30 focus:outline-none focus:ring-1 focus:ring-red-500 text-sm' : 'w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-1 focus:ring-red-500 text-sm'"
+                />
               </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
                 <label class="block text-xs font-bold text-stone-700 mb-1">性别</label>
-                <select x-model="form.gender" class="w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm">
+                <select
+                  name="gender"
+                  :aria-invalid="Boolean(errors.gender)"
+                  :class="errors.gender ? 'w-full px-4 py-2.5 rounded-xl border border-red-500 bg-rose-50/30 focus:outline-none focus:ring-1 focus:ring-red-500 text-sm' : 'w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-1 focus:ring-red-500 text-sm'"
+                >
                   <option>男</option>
                   <option>女</option>
                   <option>保密</option>
@@ -68,7 +85,11 @@ import Layout from "../components/Layout.astro";
               </div>
               <div>
                 <label class="block text-xs font-bold text-stone-700 mb-1">年龄段</label>
-                <select x-model="form.age" class="w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm">
+                <select
+                  name="age"
+                  :aria-invalid="Boolean(errors.age)"
+                  :class="errors.age ? 'w-full px-4 py-2.5 rounded-xl border border-red-500 bg-rose-50/30 focus:outline-none focus:ring-1 focus:ring-red-500 text-sm' : 'w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-1 focus:ring-red-500 text-sm'"
+                >
                   <option>18-25岁</option>
                   <option>26-32岁</option>
                   <option>33-40岁</option>
@@ -78,7 +99,11 @@ import Layout from "../components/Layout.astro";
               </div>
               <div>
                 <label class="block text-xs font-bold text-stone-700 mb-1">感情状态</label>
-                <select x-model="form.relationshipStatus" class="w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm">
+                <select
+                  name="relationship_status"
+                  :aria-invalid="Boolean(errors.relationship_status)"
+                  :class="errors.relationship_status ? 'w-full px-4 py-2.5 rounded-xl border border-red-500 bg-rose-50/30 focus:outline-none focus:ring-1 focus:ring-red-500 text-sm' : 'w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-1 focus:ring-red-500 text-sm'"
+                >
                   <option>单身</option>
                   <option>非单身</option>
                 </select>
@@ -87,17 +112,38 @@ import Layout from "../components/Layout.astro";
 
             <div>
               <label class="block text-xs font-bold text-stone-700 mb-1">地址 *</label>
-              <input type="text" required x-model.trim="form.address" placeholder="你的住址，例如 XXX, North Shore, Auckland, New Zealand" maxlength="50" class="w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm" />
+              <input
+                type="text"
+                name="address"
+                placeholder="你的住址，例如 XXX, North Shore, Auckland, New Zealand"
+                maxlength="50"
+                :aria-invalid="Boolean(errors.address)"
+                :class="errors.address ? 'w-full px-4 py-2.5 rounded-xl border border-red-500 bg-rose-50/30 focus:outline-none focus:ring-1 focus:ring-red-500 text-sm' : 'w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-1 focus:ring-red-500 text-sm'"
+              />
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-bold text-stone-700 mb-1">微信号 / WhatsApp / Facebook *</label>
-                <input type="text" required x-model.trim="form.socialHandle" placeholder="用于拉群与活动通知" maxlength="30" class="w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm" />
+                <input
+                  type="text"
+                  name="social_handle"
+                  placeholder="用于拉群与活动通知"
+                  maxlength="30"
+                  :aria-invalid="Boolean(errors.social_handle)"
+                  :class="errors.social_handle ? 'w-full px-4 py-2.5 rounded-xl border border-red-500 bg-rose-50/30 focus:outline-none focus:ring-1 focus:ring-red-500 text-sm' : 'w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-1 focus:ring-red-500 text-sm'"
+                />
               </div>
               <div>
                 <label class="block text-xs font-bold text-stone-700 mb-1">电子邮箱 *</label>
-                <input type="email" required x-model.trim="form.email" placeholder="用于接收会员卡以及活动信息" maxlength="50" class="w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm" />
+                <input
+                  type="email"
+                  name="email"
+                  placeholder="用于接收会员卡以及活动信息"
+                  maxlength="50"
+                  :aria-invalid="Boolean(errors.email)"
+                  :class="errors.email ? 'w-full px-4 py-2.5 rounded-xl border border-red-500 bg-rose-50/30 focus:outline-none focus:ring-1 focus:ring-red-500 text-sm' : 'w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-1 focus:ring-red-500 text-sm'"
+                />
               </div>
             </div>
 
@@ -105,11 +151,11 @@ import Layout from "../components/Layout.astro";
               <label class="block text-xs font-bold text-stone-700 mb-1">想对 TA 说的话</label>
               <input
                 type="text"
-                minlength="6"
-                x-model.trim="form.selfIntro"
+                name="self_intro"
                 placeholder="分享你在奥克兰最喜欢的周末去处、性格特点或期待的相处方式..."
                 maxlength="200"
-                class="w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm"
+                :aria-invalid="Boolean(errors.self_intro)"
+                :class="errors.self_intro ? 'w-full px-4 py-2.5 rounded-xl border border-red-500 bg-rose-50/30 focus:outline-none focus:ring-1 focus:ring-red-500 text-sm' : 'w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-1 focus:ring-red-500 text-sm'"
               />
             </div>
 
@@ -119,6 +165,10 @@ import Layout from "../components/Layout.astro";
               class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-red-600 via-rose-600 to-orange-500 text-white font-black text-base shadow-lg hover:scale-[1.01] transition-transform cursor-pointer disabled:opacity-60"
               x-text="submitting ? '注册提交中...' : '立即注册，生成我的会员卡 🎉'"
             ></button>
+
+            <p x-show="hasError || Object.values(errors || {}).some(Boolean)" x-cloak role="alert" class="text-center text-xs sm:text-sm font-bold text-red-600">
+              请检查标红的输入项。
+            </p>
           </form>
 
           <div
@@ -133,12 +183,10 @@ import Layout from "../components/Layout.astro";
               </div>
               <span class="px-2 py-0.5 rounded-full bg-gold-300 text-brand-950 font-black text-[10px] shrink-0">MEMBER</span>
             </div>
-
             <div class="my-4 space-y-1">
               <p class="text-[11px] text-rose-200 leading-tight">会员昵称</p>
               <p class="text-xl sm:text-2xl font-black text-gold-300 truncate" x-text="cardName"></p>
             </div>
-
             <div class="pt-3 border-t border-white/15 flex items-end justify-between gap-3 text-xs">
               <div class="min-w-0">
                 <p class="text-[11px] text-rose-200 leading-tight">会员编号</p>
@@ -153,9 +201,6 @@ import Layout from "../components/Layout.astro";
 
           <div x-show="submitted" x-cloak class="mt-5 p-4 rounded-2xl bg-amber-50 border-2 border-amber-300 text-amber-900 text-center font-bold text-sm">
             🎊 欢迎加入 YuanClub！专属电子会员卡已发送至您的邮箱，快去看看近期活动，报名即享会员优惠价！
-          </div>
-          <div x-show="hasError" x-cloak class="mt-5 p-4 rounded-2xl bg-red-50 border-2 border-red-300 text-red-900 text-center font-bold text-sm" role="alert">
-            ⚠️ 提交失败，请检查填写的信息后重试。
           </div>
         </div>
       </div>

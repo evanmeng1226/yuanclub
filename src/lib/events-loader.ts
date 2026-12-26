@@ -111,32 +111,32 @@ const eventsData: ClubEvent[] = [
 const featuredEvent: ClubEvent = eventsData[0];
 
 export interface FetchEventsOptions {
-    /** 可选：按起始日期过滤（YYYY-MM-DD） */
-    fromDate?: string;
-    /** 可选：按徽章状态过滤 */
-    badge?: string;
+  /** 可选：按起始日期过滤（YYYY-MM-DD） */
+  fromDate?: string;
+  /** 可选：按徽章状态过滤 */
+  badge?: string;
 }
 
 export async function getEventsFromDb(
-    options: FetchEventsOptions = {}
+  options: FetchEventsOptions = {}
 ): Promise<ClubEvent[]> {
-    try {
-        // 1) Supabase: const { data, error } = await supabase.from('events').select('*').order('date', { ascending: true });
+  try {
+    // 1) Supabase: const { data, error } = await supabase.from('events').select('*').order('date', { ascending: true });
 
-        let list: ClubEvent[] = eventsData;
+    let list: ClubEvent[] = eventsData;
 
-        if (options.fromDate) {
-            list = list.filter((e) => e.date >= options.fromDate!);
-        }
-        if (options.badge) {
-            list = list.filter((e) => e.badge === options.badge);
-        }
-
-        return list;
-    } catch (err) {
-        console.error("[events-loader] Failed to load events from DB, fallback to static data:", err);
-        return eventsData;
+    if (options.fromDate) {
+      list = list.filter((e) => e.date >= options.fromDate!);
     }
+    if (options.badge) {
+      list = list.filter((e) => e.badge === options.badge);
+    }
+
+    return list;
+  } catch (err) {
+    console.error("[events-loader] Failed to load events from DB, fallback to static data:", err);
+    return eventsData;
+  }
 }
 
 function getLocalDateStr(date = new Date()): string {

@@ -1,5 +1,6 @@
 import type { Alpine, AlpineComponent } from "alpinejs";
-import type { ClubEvent } from "../data/events";
+import { actions, isInputError } from "astro:actions";
+import type { ClubEvent } from "../lib/events-loader";
 
 // ============================================================================
 // Types & Interfaces
@@ -26,14 +27,7 @@ interface FeaturedEventCardState {
     ruleBadgeClass(idx: number): string;
 }
 
-interface EventSignupForm {
-    name: string;
-    contact: string;
-    email: string;
-    relationshipStatus: string;
-    ageGroup: string;
-    notes: string;
-}
+type FieldErrors = Record<string, string>;
 
 interface EventCalendarPageState {
     events: ClubEvent[];
@@ -45,44 +39,19 @@ interface EventCalendarPageState {
     submitting: boolean;
     submitted: boolean;
     submitError: string;
-    form: EventSignupForm;
+    errors: FieldErrors;
     readonly selectedEvent: ClubEvent | null;
     init(): void;
     selectDate(dateStr?: string): void;
-    submitSignup(): Promise<void>;
+    submitSignup(e: Event): Promise<void>;
     resetForm(): void;
-}
-
-interface CollabFormData {
-    companyName: string;
-    contactEmail: string;
-    phone: string;
-    partnershipType: string;
-    summary: string;
 }
 
 interface CollabFormState {
     submitting: boolean;
     status: "idle" | "success" | "error";
-    form: CollabFormData;
-    submitCollab(): Promise<void>;
-}
-
-interface RegisterResponse {
-    regDate: string;
-    cardNumber: string;
-}
-
-interface RegisterFormData {
-    name: string;
-    mobile: string;
-    gender: string;
-    age: string;
-    relationshipStatus: string;
-    address: string;
-    socialHandle: string;
-    email: string;
-    selfIntro: string;
+    errors: FieldErrors;
+    submitCollab(e: Event): Promise<void>;
 }
 
 interface RegisterFormPageState {
@@ -92,8 +61,8 @@ interface RegisterFormPageState {
     cardName: string;
     cardNumber: string;
     cardRegisterDate: string;
-    form: RegisterFormData;
-    submitRegister(): Promise<void>;
+    errors: FieldErrors;
+    submitRegister(e: Event): Promise<void>;
 }
 
 interface PartyVideoCardState {
@@ -103,7 +72,6 @@ interface PartyVideoCardState {
     toggleSound(): Promise<void>;
     setMuted(nextMuted: boolean): Promise<void>;
 }
-
 
 // ============================================================================
 // Calendar Helpers
@@ -123,9 +91,7 @@ export function buildThreeMonthCalendar(
         const daysInMonth = new Date(year, month + 1, 0).getDate();
 
         const cells: CalendarCell[] = [];
-        for (let b = 0; b < firstDay; b++) {
-            cells.push({ day: null });
-        }
+        for (let b = 0; b < firstDay; b++) cells.push({ day: null });
         for (let day = 1; day <= daysInMonth; day++) {
             const dateStr = `${year}-${pad(month + 1)}-${pad(day)}`;
             const ev = eventsMap[dateStr];
@@ -147,6 +113,15 @@ export function buildThreeMonthCalendar(
     });
 }
 
+function mapInputErrors(fields?: Record<string, string[] | undefined>): FieldErrors {
+    if (!fields) return {};
+    const out: FieldErrors = {};
+    for (const [k, msgs] of Object.entries(fields)) {
+        if (msgs?.[0]) out[k] = msgs[0];
+    }
+    return out;
+}
+
 // ============================================================================
 // Alpine Components
 // ============================================================================
@@ -154,13 +129,11 @@ export function buildThreeMonthCalendar(
 export function featuredEventCard(): AlpineComponent<FeaturedEventCardState> {
     return {
         event: null,
-
         init() {
             const raw = this.$el.dataset.event;
             if (!raw) return;
             this.event = JSON.parse(raw) as ClubEvent;
         },
-
         ruleBadgeClass(idx: number): string {
             if (idx === 0) return "bg-rose-500 text-white";
             if (idx === 1) return "bg-orange-500 text-white";
@@ -168,15 +141,6 @@ export function featuredEventCard(): AlpineComponent<FeaturedEventCardState> {
         },
     };
 }
-
-const createInitialEventForm = (): EventSignupForm => ({
-    name: "",
-    contact: "",
-    email: "",
-    relationshipStatus: "单身",
-    ageGroup: "18-25岁",
-    notes: "",
-});
 
 export function eventCalendarPage(): AlpineComponent<EventCalendarPageState> {
     return {
@@ -189,7 +153,7 @@ export function eventCalendarPage(): AlpineComponent<EventCalendarPageState> {
         submitting: false,
         submitted: false,
         submitError: "",
-        form: createInitialEventForm(),
+        errors: {},
 
         init() {
             const raw = this.$el.dataset.events || "[]";
@@ -198,8 +162,7 @@ export function eventCalendarPage(): AlpineComponent<EventCalendarPageState> {
             this.eventsMap = Object.fromEntries(parsed.map((e) => [e.date, e]));
             this.months = buildThreeMonthCalendar(this.eventsMap);
 
-            const urlParams = new URLSearchParams(window.location.search);
-            const queryDate = urlParams.get("date");
+            const queryDate = new URLSearchParams(window.location.search).get("date");
             const queryEvent = queryDate ? this.eventsMap[queryDate] : undefined;
             const initialEvent =
                 (queryEvent && queryEvent.badge === "火热报名中" ? queryEvent : null) ||
@@ -221,44 +184,37 @@ export function eventCalendarPage(): AlpineComponent<EventCalendarPageState> {
             this.ticketPrice = ev.tickets?.[0]?.price || 0;
             this.submitted = false;
             this.submitError = "";
+            this.errors = {};
 
             this.$nextTick(() => {
-                this.$refs.detailSection?.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start",
-                });
+                this.$refs.detailSection?.scrollIntoView({ behavior: "smooth", block: "start" });
             });
         },
 
-        async submitSignup() {
+        async submitSignup(e: Event) {
+            const form = e.target as HTMLFormElement;
             this.submitting = true;
             this.submitError = "";
+            this.errors = {};
+
+            const fd = new FormData(form);
+            fd.set("event_id", this.selectedEvent?.id ?? "");
+            fd.set("event_date", this.selectedDate ?? "");
+            fd.set("ticket_price", String(this.ticketPrice));
 
             try {
-                const payload = {
-                    event_id: this.selectedEvent?.id ?? "",
-                    event_date: this.selectedDate ?? "",
-                    name: this.form.name,
-                    contact: this.form.contact,
-                    email: this.form.email,
-                    relationship_status: this.form.relationshipStatus,
-                    age_group: this.form.ageGroup,
-                    ticket_price: Number(this.ticketPrice),
-                    notes: this.form.notes,
-                };
-
-                const res = await fetch("/.netlify/functions/register-event", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(payload),
-                });
-
-                if (!res.ok) {
-                    this.submitError = "报名提交失败，请检查网络或稍后重试。";
+                const { error } = await actions.registerEvent(fd);
+                if (error) {
+                    if (isInputError(error)) {
+                        this.errors = mapInputErrors(error.fields);
+                        this.submitError = "请检查标红的输入项。";
+                    } else {
+                        this.submitError = error.message || "报名提交失败，请稍后重试。";
+                    }
                     return;
                 }
-
                 this.submitted = true;
+                form.reset();
             } catch {
                 this.submitError = "网络异常，请稍后重试。";
             } finally {
@@ -267,51 +223,37 @@ export function eventCalendarPage(): AlpineComponent<EventCalendarPageState> {
         },
 
         resetForm() {
-            this.form = createInitialEventForm();
+            (this.$refs.signupForm as HTMLFormElement | undefined)?.reset();
             this.ticketPrice = this.selectedEvent?.tickets?.[0]?.price || 0;
             this.submitted = false;
             this.submitError = "";
+            this.errors = {};
         },
     };
 }
-
-const createInitialCollabForm = (): CollabFormData => ({
-    companyName: "",
-    contactEmail: "",
-    phone: "",
-    partnershipType: "场地共建",
-    summary: "",
-});
 
 export function collabForm(): AlpineComponent<CollabFormState> {
     return {
         submitting: false,
         status: "idle",
-        form: createInitialCollabForm(),
+        errors: {},
 
-        async submitCollab() {
+        async submitCollab(e: Event) {
+            const form = e.target as HTMLFormElement;
             this.submitting = true;
             this.status = "idle";
+            this.errors = {};
 
             try {
-                const res = await fetch("/.netlify/functions/partnership", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        company_name: this.form.companyName.trim(),
-                        contact_email: this.form.contactEmail.trim(),
-                        contact_phone: this.form.phone.trim(),
-                        partnership_type: this.form.partnershipType.trim(),
-                        partnership_summary: this.form.summary.trim(),
-                    }),
-                });
-
-                if (!res.ok) {
+                const { error } = await actions.partnership(new FormData(form));
+                if (error) {
+                    if (isInputError(error)) {
+                        this.errors = mapInputErrors(error.fields);
+                    }
                     this.status = "error";
                     return;
                 }
-
-                this.form = createInitialCollabForm();
+                form.reset();
                 this.status = "success";
             } catch {
                 this.status = "error";
@@ -322,18 +264,6 @@ export function collabForm(): AlpineComponent<CollabFormState> {
     };
 }
 
-const createInitialRegisterForm = (): RegisterFormData => ({
-    name: "",
-    mobile: "",
-    gender: "男",
-    age: "18-25岁",
-    relationshipStatus: "单身",
-    address: "",
-    socialHandle: "",
-    email: "",
-    selfIntro: "",
-});
-
 export function registerFormPage(): AlpineComponent<RegisterFormPageState> {
     return {
         submitting: false,
@@ -342,42 +272,31 @@ export function registerFormPage(): AlpineComponent<RegisterFormPageState> {
         cardName: "奥克兰小可爱",
         cardNumber: "YCxxxxxxxxxxx",
         cardRegisterDate: "10/2026",
-        form: createInitialRegisterForm(),
+        errors: {},
 
-        async submitRegister() {
+        async submitRegister(e: Event) {
+            const form = e.target as HTMLFormElement;
             this.submitting = true;
             this.hasError = false;
+            this.errors = {};
 
-            const trimmedName = this.form.name.trim() || "YuanClub 新成员";
+            const fd = new FormData(form);
+            const trimmedName = String(fd.get("name") || "").trim() || "YuanClub 新成员";
 
             try {
-                const res = await fetch("/.netlify/functions/register-membership", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        name: trimmedName,
-                        mobile: this.form.mobile.trim(),
-                        gender: this.form.gender.trim(),
-                        age: this.form.age.trim(),
-                        relationship_status: this.form.relationshipStatus.trim(),
-                        address: this.form.address.trim(),
-                        social_handle: this.form.socialHandle.trim(),
-                        email: this.form.email.trim(),
-                        self_intro: this.form.selfIntro.trim(),
-                    }),
-                });
-
-                if (!res.ok) {
+                const { data, error } = await actions.registerMembership(fd);
+                if (error) {
+                    if (isInputError(error)) {
+                        this.errors = mapInputErrors(error.fields);
+                    }
                     this.hasError = true;
                     return;
                 }
-
-                const result = (await res.json()) as RegisterResponse;
                 this.cardName = trimmedName;
-                this.cardRegisterDate = result.regDate;
-                this.cardNumber = result.cardNumber;
+                this.cardRegisterDate = data?.regDate || this.cardRegisterDate;
+                this.cardNumber = data?.cardNumber || this.cardNumber;
                 this.submitted = true;
-                this.form = createInitialRegisterForm();
+                form.reset();
             } catch {
                 this.hasError = true;
             } finally {
@@ -394,7 +313,6 @@ export function partyVideoCard(): AlpineComponent<PartyVideoCardState> {
     return {
         muted: true,
         isPlaying: false,
-
         init() {
             const video = this.$refs.video as HTMLVideoElement | undefined;
             if (!video) return;
@@ -402,12 +320,8 @@ export function partyVideoCard(): AlpineComponent<PartyVideoCardState> {
             video.muted = this.muted;
             this.isPlaying = !video.paused;
 
-            const onPlay = () => {
-                this.isPlaying = true;
-            };
-            const onPause = () => {
-                this.isPlaying = false;
-            };
+            const onPlay = () => (this.isPlaying = true);
+            const onPause = () => (this.isPlaying = false);
             video.addEventListener("play", onPlay);
             video.addEventListener("pause", onPause);
 
@@ -415,7 +329,6 @@ export function partyVideoCard(): AlpineComponent<PartyVideoCardState> {
                 if (!this.muted) return;
                 void this.setMuted(false);
             };
-
             beforePrepHandler = () => {
                 this.muted = true;
                 video.muted = true;
@@ -423,7 +336,6 @@ export function partyVideoCard(): AlpineComponent<PartyVideoCardState> {
             };
             document.addEventListener("astro:before-preparation", beforePrepHandler, { once: true });
 
-            // 防止 View Transitions 重复进出时留下悬挂监听
             const cleanup = () => {
                 video.removeEventListener("play", onPlay);
                 video.removeEventListener("pause", onPause);
@@ -439,24 +351,19 @@ export function partyVideoCard(): AlpineComponent<PartyVideoCardState> {
             };
             document.addEventListener("astro:after-swap", cleanup, { once: true });
         },
-
         async toggleSound() {
             await this.setMuted(!this.muted);
         },
-
         async setMuted(nextMuted: boolean) {
             const video = this.$refs.video as HTMLVideoElement | undefined;
             if (!video) return;
-
             this.muted = nextMuted;
             video.muted = nextMuted;
-
             if (!nextMuted) {
                 video.volume = 1;
                 try {
                     await video.play();
                 } catch {
-                    // 浏览器拦截有声自动播放时回退到静音
                     this.muted = true;
                     video.muted = true;
                 }
@@ -464,10 +371,6 @@ export function partyVideoCard(): AlpineComponent<PartyVideoCardState> {
         },
     };
 }
-
-// ============================================================================
-// Alpine Entrypoint
-// ============================================================================
 
 export default (Alpine: Alpine): void => {
     Alpine.data("featuredEventCard", featuredEventCard);

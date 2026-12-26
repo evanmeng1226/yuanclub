@@ -3,10 +3,7 @@ import Layout from "../components/Layout.astro";
 import { getEventsFromDb } from "../lib/events-loader";
 
 const eventsData = await getEventsFromDb();
-
-// 防止 JSON 内出现 </script> 或特殊字符破坏 HTML 属性
 const serializedEvents = JSON.stringify(eventsData).replace(/</g, "\\u003c");
-
 Astro.response.headers.set("Cache-Control", "no-store");
 ---
 
@@ -29,20 +26,16 @@ Astro.response.headers.set("Cache-Control", "no-store");
       <div class="flex flex-wrap items-center justify-between gap-4 bg-white px-5 py-3.5 rounded-2xl border border-rose-200 shadow-sm">
         <div class="flex flex-wrap items-center gap-5 text-xs sm:text-sm font-bold text-stone-700">
           <span class="inline-flex items-center gap-2">
-            <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-br from-red-600 to-orange-500 shadow-sm"></span>
-            有活动（可点击）
+            <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-br from-red-600 to-orange-500 shadow-sm"></span>有活动（可点击）
           </span>
           <span class="inline-flex items-center gap-2">
-            <span class="w-3.5 h-3.5 rounded-full bg-brand-900 ring-2 ring-amber-400"></span>
-            当前选中
+            <span class="w-3.5 h-3.5 rounded-full bg-brand-900 ring-2 ring-amber-400"></span>当前选中
           </span>
           <span class="inline-flex items-center gap-2">
-            <span class="w-3.5 h-3.5 rounded-full bg-amber-400 shadow-sm"></span>
-            早鸟预热（时间未定）
+            <span class="w-3.5 h-3.5 rounded-full bg-amber-400 shadow-sm"></span>早鸟预热（时间未定）
           </span>
           <span class="inline-flex items-center gap-2">
-            <span class="w-3.5 h-3.5 rounded-full bg-stone-300"></span>
-            无活动（不可点击）
+            <span class="w-3.5 h-3.5 rounded-full bg-stone-300"></span>无活动（不可点击）
           </span>
         </div>
         <span class="text-xs font-bold text-rose-600 bg-rose-50 px-3 py-1 rounded-full">
@@ -50,7 +43,6 @@ Astro.response.headers.set("Cache-Control", "no-store");
         </span>
       </div>
 
-      <!-- 3个月日历网格 -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <template x-for="m in months" :key="m.key">
           <div class="bg-white rounded-3xl p-5 border-2 border-rose-100 shadow-lg shadow-rose-100/50">
@@ -69,8 +61,6 @@ Astro.response.headers.set("Cache-Control", "no-store");
               <template x-for="(cell, idx) in m.cells" :key="`${m.key}-${idx}`">
                 <div>
                   <div x-show="!cell.day" class="h-10"></div>
-
-                  <!-- 火热报名中：可点击 -->
                   <button
                     x-show="cell.day && cell.hasEvent && cell.eventBadge === '火热报名中'"
                     type="button"
@@ -81,14 +71,8 @@ Astro.response.headers.set("Cache-Control", "no-store");
                       : 'relative w-full h-10 rounded-xl bg-gradient-to-br from-red-600 to-orange-500 text-white font-black text-sm shadow-sm hover:scale-105 hover:shadow-md transition-all cursor-pointer'"
                   >
                     <span x-text="cell.day"></span>
-                    <span
-                      :class="cell.dateStr === selectedDate
-                        ? 'absolute bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-amber-300'
-                        : 'absolute bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-white'"
-                    ></span>
+                    <span :class="cell.dateStr === selectedDate ? 'absolute bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-amber-300' : 'absolute bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-white'"></span>
                   </button>
-
-                  <!-- 早鸟预热：可点击查看预热详情 -->
                   <button
                     x-show="cell.day && cell.hasEvent && cell.eventBadge === '早鸟预热'"
                     type="button"
@@ -99,14 +83,8 @@ Astro.response.headers.set("Cache-Control", "no-store");
                       : 'relative w-full h-10 rounded-xl bg-amber-100 border border-amber-300 text-amber-900 font-bold text-sm shadow-sm hover:scale-105 hover:shadow-md transition-all cursor-pointer'"
                   >
                     <span x-text="cell.day"></span>
-                    <span
-                      :class="cell.dateStr === selectedDate
-                        ? 'absolute bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-amber-300'
-                        : 'absolute bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-amber-500'"
-                    ></span>
+                    <span :class="cell.dateStr === selectedDate ? 'absolute bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-amber-300' : 'absolute bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-amber-500'"></span>
                   </button>
-
-                  <!-- 无活动：不可点击 -->
                   <button x-show="cell.day && (!cell.hasEvent || (cell.eventBadge !== '火热报名中' && cell.eventBadge !== '早鸟预热'))" type="button" disabled class="w-full h-10 rounded-xl bg-stone-50 text-stone-300 font-medium text-sm cursor-not-allowed select-none" x-text="cell.day"></button>
                 </div>
               </template>
@@ -115,7 +93,6 @@ Astro.response.headers.set("Cache-Control", "no-store");
         </template>
       </div>
 
-      <!-- 活动详情与报名表 -->
       <section x-ref="detailSection" class="scroll-mt-24" x-show="selectedEvent" x-cloak>
         <div class="bg-white rounded-[2.5rem] shadow-xl shadow-rose-200/60 border-2 border-amber-300 overflow-hidden">
           <div class="bg-gradient-to-r from-red-700 via-rose-600 to-orange-600 px-6 py-5 sm:px-10 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -125,13 +102,7 @@ Astro.response.headers.set("Cache-Control", "no-store");
             </div>
             <span
               class="inline-flex self-start sm:self-center items-center gap-1.5 px-4 py-1.5 rounded-full bg-amber-300 text-brand-950 font-black text-xs sm:text-sm"
-              x-text="
-                selectedEvent?.badge === '火热报名中'
-                  ? `🔥 ${selectedEvent.badge}`
-                  : selectedEvent?.badge === '早鸟预热'
-                    ? `⏰ ${selectedEvent.badge}`
-                    : (selectedEvent?.badge || '')
-              "
+              x-text="selectedEvent?.badge === '火热报名中' ? `🔥 ${selectedEvent.badge}` : selectedEvent?.badge === '早鸟预热' ? `⏰ ${selectedEvent.badge}` : (selectedEvent?.badge || '')"
             ></span>
           </div>
 
@@ -183,7 +154,6 @@ Astro.response.headers.set("Cache-Control", "no-store");
                 </ul>
               </div>
 
-              <!-- 活动赞助商（随当前选中活动切换） -->
               <div x-show="selectedEvent?.sponsors?.length" x-cloak class="px-4 py-3.5 rounded-2xl bg-white/80 border border-rose-200">
                 <div class="flex items-center justify-between gap-2 mb-2.5">
                   <h3 class="font-black text-brand-900 flex items-center gap-1.5 text-sm">
@@ -192,7 +162,6 @@ Astro.response.headers.set("Cache-Control", "no-store");
                   <span class="text-[11px] font-bold text-rose-500">感谢品牌支持</span>
                 </div>
                 <div class="space-y-2.5">
-                  <!-- 第一行：第一个 logo（正方形两倍大，不占满整行） -->
                   <template x-for="s in (selectedEvent?.sponsors || []).slice(0, 1)" :key="s.src">
                     <div class="flex justify-start">
                       <div class="sponsor-card rounded-2xl p-1 flex items-center justify-center transition-colors hover:border-amber-300" :title="s.name">
@@ -202,8 +171,6 @@ Astro.response.headers.set("Cache-Control", "no-store");
                       </div>
                     </div>
                   </template>
-
-                  <!-- 第二行及以后：其余 logo（保持原大小，自动换行） -->
                   <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
                     <template x-for="s in (selectedEvent?.sponsors || []).slice(1)" :key="s.src">
                       <div class="sponsor-card rounded-xl p-1 flex items-center justify-center transition-colors hover:border-amber-300" :title="s.name">
@@ -224,34 +191,60 @@ Astro.response.headers.set("Cache-Control", "no-store");
                 </h3>
                 <p class="text-xs text-stone-600 mb-5">填写以下信息即可锁定席位，提交后我们会尽快联系您确认。</p>
 
-                <form x-show="!submitted" @submit.prevent="submitSignup" class="space-y-4">
+                <form x-ref="signupForm" x-show="!submitted" method="POST" novalidate @submit.prevent="submitSignup" class="space-y-4">
                   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
                     <div>
                       <label class="block text-xs font-bold text-stone-700 mb-1">姓名 / 昵称 *</label>
-                      <input type="text" required x-model.trim="form.name" placeholder="怎么称呼您" class="w-full px-3.5 py-2.5 rounded-xl border border-rose-200 bg-white focus:outline-none focus:ring-2 focus:ring-red-500 text-sm" />
+                      <input
+                        type="text"
+                        name="name"
+                        placeholder="怎么称呼您"
+                        :aria-invalid="Boolean(errors.name)"
+                        :class="errors.name ? 'w-full px-3.5 py-2.5 rounded-xl border border-red-500 bg-white focus:outline-none focus:ring-1 focus:ring-red-500 text-sm' : 'w-full px-3.5 py-2.5 rounded-xl border border-rose-200 bg-white focus:outline-none focus:ring-1 focus:ring-red-500 text-sm'"
+                      />
                     </div>
                     <div>
                       <label class="block text-xs font-bold text-stone-700 mb-1">联系电话 *</label>
-                      <input type="text" required x-model.trim="form.contact" placeholder="用于活动签到核验" class="w-full px-3.5 py-2.5 rounded-xl border border-rose-200 bg-white focus:outline-none focus:ring-2 focus:ring-red-500 text-sm" />
+                      <input
+                        type="text"
+                        name="contact"
+                        placeholder="用于活动签到核验"
+                        :aria-invalid="Boolean(errors.contact)"
+                        :class="errors.contact ? 'w-full px-3.5 py-2.5 rounded-xl border border-red-500 bg-white focus:outline-none focus:ring-1 focus:ring-red-500 text-sm' : 'w-full px-3.5 py-2.5 rounded-xl border border-rose-200 bg-white focus:outline-none focus:ring-1 focus:ring-red-500 text-sm'"
+                      />
                     </div>
                   </div>
 
                   <div>
                     <label class="block text-xs font-bold text-stone-700 mb-1">电子邮箱 *</label>
-                    <input type="email" required x-model.trim="form.email" placeholder="接收电子入场券" class="w-full px-3.5 py-2.5 rounded-xl border border-rose-200 bg-white focus:outline-none focus:ring-2 focus:ring-red-500 text-sm" />
+                    <input
+                      type="email"
+                      name="email"
+                      placeholder="接收电子入场券"
+                      :aria-invalid="Boolean(errors.email)"
+                      :class="errors.email ? 'w-full px-3.5 py-2.5 rounded-xl border border-red-500 bg-white focus:outline-none focus:ring-1 focus:ring-red-500 text-sm' : 'w-full px-3.5 py-2.5 rounded-xl border border-rose-200 bg-white focus:outline-none focus:ring-1 focus:ring-red-500 text-sm'"
+                    />
                   </div>
 
                   <div class="grid grid-cols-2 gap-3">
                     <div>
                       <label class="block text-xs font-bold text-stone-700 mb-1">感情状态（分桌用）</label>
-                      <select x-model="form.relationshipStatus" class="w-full px-3 py-2.5 rounded-xl border border-rose-200 bg-white focus:outline-none focus:ring-2 focus:ring-red-500 text-sm">
+                      <select
+                        name="relationship_status"
+                        :aria-invalid="Boolean(errors.relationship_status)"
+                        :class="errors.relationship_status ? 'w-full px-3 py-2.5 rounded-xl border border-red-500 bg-white focus:outline-none focus:ring-1 focus:ring-red-500 text-sm' : 'w-full px-3 py-2.5 rounded-xl border border-rose-200 bg-white focus:outline-none focus:ring-1 focus:ring-red-500 text-sm'"
+                      >
                         <option>单身</option>
                         <option>非单身</option>
                       </select>
                     </div>
                     <div>
                       <label class="block text-xs font-bold text-stone-700 mb-1">年龄段（分桌用）</label>
-                      <select x-model="form.ageGroup" class="w-full px-3 py-2.5 rounded-xl border border-rose-200 bg-white focus:outline-none focus:ring-2 focus:ring-red-500 text-sm">
+                      <select
+                        name="age_group"
+                        :aria-invalid="Boolean(errors.age_group)"
+                        :class="errors.age_group ? 'w-full px-3 py-2.5 rounded-xl border border-red-500 bg-white focus:outline-none focus:ring-1 focus:ring-red-500 text-sm' : 'w-full px-3 py-2.5 rounded-xl border border-rose-200 bg-white focus:outline-none focus:ring-1 focus:ring-red-500 text-sm'"
+                      >
                         <option>18-25岁</option>
                         <option>26-32岁</option>
                         <option>33-40岁</option>
@@ -263,7 +256,11 @@ Astro.response.headers.set("Cache-Control", "no-store");
 
                   <div>
                     <label class="block text-xs font-bold text-stone-700 mb-1">选择票种</label>
-                    <select x-model.number="ticketPrice" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-amber-300 bg-amber-50 font-bold text-brand-900 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm">
+                    <select
+                      x-model.number="ticketPrice"
+                      :aria-invalid="Boolean(errors.ticket_price)"
+                      :class="errors.ticket_price ? 'w-full px-3.5 py-2.5 rounded-xl border border-red-500 bg-amber-50 font-bold text-brand-900 focus:outline-none focus:ring-1 focus:ring-red-500 text-sm' : 'w-full px-3.5 py-2.5 rounded-xl border-2 border-amber-300 bg-amber-50 font-bold text-brand-900 focus:outline-none focus:ring-1 focus:ring-red-500 text-sm'"
+                    >
                       <template x-for="t in selectedEvent?.tickets || []" :key="t.label">
                         <option :value="t.price" x-text="t.label"></option>
                       </template>
@@ -272,7 +269,13 @@ Astro.response.headers.set("Cache-Control", "no-store");
 
                   <div>
                     <label class="block text-xs font-bold text-stone-700 mb-1">备注</label>
-                    <textarea rows="2" x-model.trim="form.notes" placeholder="如有过敏忌口或想和谁坐一桌请告诉我们~" class="w-full px-3.5 py-2 rounded-xl border border-rose-200 bg-white focus:outline-none focus:ring-2 focus:ring-red-500 text-sm"></textarea>
+                    <textarea
+                      rows="2"
+                      name="notes"
+                      placeholder="如有过敏忌口或想和谁坐一桌请告诉我们~"
+                      :aria-invalid="Boolean(errors.notes)"
+                      :class="errors.notes ? 'w-full px-3.5 py-2 rounded-xl border border-red-500 bg-white focus:outline-none focus:ring-1 focus:ring-red-500 text-sm' : 'w-full px-3.5 py-2 rounded-xl border border-rose-200 bg-white focus:outline-none focus:ring-1 focus:ring-red-500 text-sm'"
+                    ></textarea>
                   </div>
 
                   <div class="flex items-center justify-between px-4 py-3 rounded-2xl bg-white border border-rose-200">
@@ -280,14 +283,16 @@ Astro.response.headers.set("Cache-Control", "no-store");
                     <span class="text-2xl font-black text-red-600" x-text="`$${ticketPrice}`"></span>
                   </div>
 
-                  <div x-show="submitError" x-cloak class="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold" x-text="submitError"></div>
-
                   <button
                     type="submit"
                     :disabled="submitting"
                     class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-red-600 to-orange-500 text-white font-black text-base shadow-lg hover:scale-[1.01] transition-transform cursor-pointer disabled:opacity-60"
                     x-text="submitting ? '提交中...' : '确认提交报名'"
                   ></button>
+
+                  <p x-show="submitError || Object.values(errors || {}).some(Boolean)" x-cloak role="alert" class="text-center text-xs font-bold text-red-600">
+                    请检查标红的输入项。
+                  </p>
                 </form>
 
                 <div x-show="submitted" x-cloak class="text-center py-8 space-y-4">
@@ -313,7 +318,6 @@ Astro.response.headers.set("Cache-Control", "no-store");
     border: 1px solid #fecdd3;
     box-shadow: 0 2px 8px -2px rgba(136, 19, 55, 0.08);
   }
-
   .sponsor-logo-img {
     filter: sepia(0.22) hue-rotate(-14deg) saturate(1.1) contrast(1.04);
   }

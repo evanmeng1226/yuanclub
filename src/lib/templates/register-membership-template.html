@@ -42,19 +42,19 @@
             </td>
           </tr>
 
-          <!-- 电子会员卡预览区域 -->
+          <!-- 电子会员卡预览区域 (调整为 420px 并居中) -->
           <tr>
-            <td style="padding: 0 28px 30px 28px;">
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #4c1d95; background: linear-gradient(135deg, #0b1c48 0%, #5b21b6 48%, #db2777 100%); border-radius: 20px; border: 2px solid #f5d0fe; box-shadow: 0 14px 28px rgba(91, 33, 182, 0.25);">
+            <td align="center" style="padding: 0 28px 30px 28px;">
+              <table role="presentation" width="420" cellspacing="0" cellpadding="0" border="0" style="width: 420px; max-width: 100%; background-color: #4c1d95; background: linear-gradient(135deg, #0b1c48 0%, #5b21b6 48%, #db2777 100%); border-radius: 18px; border: 2px solid #f5d0fe; box-shadow: 0 14px 28px rgba(91, 33, 182, 0.25);">
                 <tr>
-                  <td style="padding: 26px 28px; color: #ffffff;">
+                  <td style="padding: 24px 26px; color: #ffffff;">
 
                     <!-- 卡片顶部：品牌名 + MEMBER 标签 -->
-                    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-bottom: 24px;">
+                    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-bottom: 22px;">
                       <tr>
                         <td align="left" valign="middle">
-                          <span style="font-size: 22px; vertical-align: middle; margin-right: 6px; color: #fbcfe8;">∞</span>
-                          <span style="font-size: 16px; font-weight: 800; letter-spacing: 0.5px; vertical-align: middle; color: #ffffff;">
+                          <span style="font-size: 20px; vertical-align: middle; margin-right: 5px; color: #fbcfe8;">∞</span>
+                          <span style="font-size: 15px; font-weight: 800; letter-spacing: 0.5px; vertical-align: middle; color: #ffffff;">
                             YuanClub 电子会员卡
                           </span>
                         </td>
@@ -67,23 +67,23 @@
                     </table>
 
                     <!-- 卡片中部：会员昵称 -->
-                    <div style="margin-bottom: 26px;">
+                    <div style="margin-bottom: 24px; text-align: left;">
                       <p style="margin: 0 0 4px 0; font-size: 12px; color: #f5d0fe; letter-spacing: 0.5px;">
                         会员昵称
                       </p>
-                      <p style="margin: 0; font-size: 24px; font-weight: 900; color: #fde68a; letter-spacing: 0.5px;">
+                      <p style="margin: 0; font-size: 22px; font-weight: 900; color: #fde68a; letter-spacing: 0.5px;">
                         {{member_name}}
                       </p>
                     </div>
 
-                    <!-- 卡片底部：会员编号 + 所在区域 -->
+                    <!-- 卡片底部：会员编号 + 注册日期 -->
                     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
                       <tr>
                         <td align="left" valign="bottom">
                           <p style="margin: 0 0 3px 0; font-size: 12px; color: #f5d0fe;">
                             会员编号
                           </p>
-                          <p style="margin: 0; font-family: 'Courier New', Courier, monospace; font-size: 15px; font-weight: 700; letter-spacing: 2px; color: #ffffff;">
+                          <p style="margin: 0; font-family: 'Courier New', Courier, monospace; font-size: 14px; font-weight: 700; letter-spacing: 1.5px; color: #ffffff;">
                             {{member_number}}
                           </p>
                         </td>
@@ -91,7 +91,7 @@
                           <p style="margin: 0 0 3px 0; font-size: 12px; color: #f5d0fe;">
                             注册日期
                           </p>
-                          <p style="margin: 0; font-size: 15px; font-weight: 700; color: #ffffff;">
+                          <p style="margin: 0; font-size: 14px; font-weight: 700; color: #ffffff;">
                             {{member_register_date}}
                           </p>
                         </td>
@@ -128,7 +128,7 @@
                       </tr>
                       <tr>
                         <td style="color: #6b7280; padding: 3px 0;">转账金额</td>
-                        <td style="font-weight: 700; color: #db2777; padding: 3px 0;">NZD {{membership_fee}} <span style="font-weight: normal; font-size: 12px; color: #6b7280;">（对应下方会员级别价格）</span></td>
+                        <td style="font-weight: 700; color: #db2777; padding: 3px 0;">NZD {{membership_fee}} <span style="font-weight: normal; font-size: 12px; color: #6b7280;"></span> (请查看会员等级与会费标准)</td>
                       </tr>
                       <tr>
                         <td style="color: #6b7280; padding: 3px 0;">Reference</td>

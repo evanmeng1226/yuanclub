@@ -63,29 +63,6 @@ Astro.response.headers.set("Cache-Control", "no-store");
 					<div class="lg:col-span-6 flex justify-center relative mt-4 lg:mt-0">
 						<div class="absolute -top-5 -right-2 sm:right-6 z-20 px-4 py-2 rounded-2xl bg-gradient-to-r from-amber-400 to-gold-300 text-brand-950 font-black text-xs sm:text-sm sticker-shadow rotate-6 animate-float">👑 主理人亲自控场，包你好玩！</div>
 
-						<!-- <div class="relative w-full max-w-md bg-white p-3.5 sm:p-4 rounded-[2rem] polaroid-shadow -rotate-2 hover:rotate-0 transition-transform duration-500">
-							<div class="relative aspect-[4/4.2] w-full rounded-[1.5rem] overflow-hidden bg-gradient-to-br from-rose-200 via-orange-100 to-amber-100 border-2 border-rose-100">
-								<img src="/banner.jpeg" alt="不期而遇 YuanClub 主理人：大小姐与干娘" class="w-full h-full object-cover object-[center_28%] hover:scale-105 transition-transform duration-700" />
-								<div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-brand-950/70 via-brand-900/20 to-transparent"></div>
-								<div class="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 z-10 -rotate-3 hover:rotate-0 transition-transform">
-									<div class="px-3.5 py-2 rounded-2xl bg-rose-500/95 text-white border-2 border-white sticker-shadow backdrop-blur-sm">
-										<p class="font-black text-sm sm:text-base leading-none">大小姐 ♡</p>
-										<p class="text-[11px] font-medium text-rose-100 mt-1">带你一起过节</p>
-									</div>
-								</div>
-								<div class="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-10 rotate-3 hover:rotate-0 transition-transform">
-									<div class="px-3.5 py-2 rounded-2xl bg-amber-500/95 text-white border-2 border-white sticker-shadow backdrop-blur-sm">
-										<p class="font-black text-sm sm:text-base leading-none">干娘 ♡</p>
-										<p class="text-[11px] font-medium text-amber-100 mt-1">陪你吃饭交朋友</p>
-									</div>
-								</div>
-							</div>
-							<div class="pt-4 pb-1 px-2 flex items-center justify-between text-brand-900">
-								<span class="font-fun text-lg sm:text-xl text-brand-700">YuanClub · 圣诞新年派对</span>
-								<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-600">2026.12.27</span>
-							</div>
-						</div> -->
-
 						<PartyVideoCard src="https://lausgumyilmsebgppmjd.supabase.co/storage/v1/object/public/assets/a630ba576256c5e558f8afcdab9b4aae.mp4" poster="" />
 					</div>
 				</div>
@@ -567,25 +544,50 @@ Astro.response.headers.set("Cache-Control", "no-store");
 					<h3 class="text-xl font-black text-brand-900 mb-5 flex items-center gap-2">
 						<span>🤝</span>提交合作意向
 					</h3>
-					<form @submit.prevent="submitCollab" class="space-y-4">
+					<form method="POST" novalidate @submit.prevent="submitCollab" class="space-y-4">
 						<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 							<div>
 								<label class="block text-xs font-bold text-stone-700 mb-1">品牌 / 公司名称 *</label>
-								<input type="text" required x-model.trim="form.companyName" placeholder="您的品牌名称" maxlength="50" class="w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm" />
+								<input
+									type="text"
+									name="company_name"
+									placeholder="您的品牌名称"
+									maxlength="50"
+									:aria-invalid="Boolean(errors.company_name)"
+									:class="errors.company_name ? 'w-full px-4 py-2.5 rounded-xl border border-red-500 bg-rose-50/30 focus:outline-none focus:ring-1 focus:ring-red-500 text-sm' : 'w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-1 focus:ring-red-500 text-sm'"
+								/>
 							</div>
 							<div>
 								<label class="block text-xs font-bold text-stone-700 mb-1">联系人Email *</label>
-								<input type="email" required x-model.trim="form.contactEmail" placeholder="您的邮箱" maxlength="50" class="w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm" />
+								<input
+									type="email"
+									name="contact_email"
+									placeholder="您的邮箱"
+									maxlength="50"
+									:aria-invalid="Boolean(errors.contact_email)"
+									:class="errors.contact_email ? 'w-full px-4 py-2.5 rounded-xl border border-red-500 bg-rose-50/30 focus:outline-none focus:ring-1 focus:ring-red-500 text-sm' : 'w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-1 focus:ring-red-500 text-sm'"
+								/>
 							</div>
 						</div>
 						<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 							<div>
 								<label class="block text-xs font-bold text-stone-700 mb-1">电话 *</label>
-								<input type="text" required x-model.trim="form.phone" placeholder="方便主理人联系您" maxlength="20" class="w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm" />
+								<input
+									type="text"
+									name="contact_phone"
+									placeholder="方便主理人联系您"
+									maxlength="20"
+									:aria-invalid="Boolean(errors.contact_phone)"
+									:class="errors.contact_phone ? 'w-full px-4 py-2.5 rounded-xl border border-red-500 bg-rose-50/30 focus:outline-none focus:ring-1 focus:ring-red-500 text-sm' : 'w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-1 focus:ring-red-500 text-sm'"
+								/>
 							</div>
 							<div>
 								<label class="block text-xs font-bold text-stone-700 mb-1">合作类型</label>
-								<select x-model="form.partnershipType" class="w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm">
+								<select
+									name="partnership_type"
+									:aria-invalid="Boolean(errors.partnership_type)"
+									:class="errors.partnership_type ? 'w-full px-4 py-2.5 rounded-xl border border-red-500 bg-rose-50/30 focus:outline-none focus:ring-1 focus:ring-red-500 text-sm' : 'w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-1 focus:ring-red-500 text-sm'"
+								>
 									<option>场地共建</option>
 									<option>伴手礼 / 奖品赞助</option>
 									<option>联合策划主题局</option>
@@ -595,7 +597,14 @@ Astro.response.headers.set("Cache-Control", "no-store");
 						</div>
 						<div>
 							<label class="block text-xs font-bold text-stone-700 mb-1">合作简述</label>
-							<textarea rows="3" x-model.trim="form.summary" placeholder="简单说说您的品牌和合作想法吧~" maxlength="300" class="w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm"></textarea>
+							<textarea
+								rows="3"
+								name="partnership_summary"
+								placeholder="简单说说您的品牌和合作想法吧~"
+								maxlength="300"
+								:aria-invalid="Boolean(errors.partnership_summary)"
+								:class="errors.partnership_summary ? 'w-full px-4 py-2.5 rounded-xl border border-red-500 bg-rose-50/30 focus:outline-none focus:ring-1 focus:ring-red-500 text-sm' : 'w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-1 focus:ring-red-500 text-sm'"
+							></textarea>
 						</div>
 						<button
 							type="submit"
@@ -603,13 +612,14 @@ Astro.response.headers.set("Cache-Control", "no-store");
 							class="w-full py-3 rounded-xl bg-gradient-to-r from-red-600 to-orange-500 text-white font-black text-base shadow-md hover:shadow-lg transition-all cursor-pointer disabled:opacity-60"
 							x-text="submitting ? '发送中...' : '发送合作邀请'"
 						></button>
+
+						<p x-show="status === 'error' || Object.values(errors || {}).some(Boolean)" x-cloak role="alert" class="text-center text-xs sm:text-sm font-bold text-red-600">
+							请检查标红的输入项。
+						</p>
 					</form>
 
 					<div x-show="status === 'success'" x-cloak class="mt-4 p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 font-bold text-sm text-center">
 						🎉 收到啦！我们的商务负责人会在24小时内通过 电话/邮箱 联系您。
-					</div>
-					<div x-show="status === 'error'" x-cloak class="mt-4 p-4 rounded-2xl bg-red-50 border border-red-300 text-red-900 font-bold text-sm text-center">
-						⚠️ 发送信息出错，请检查Email是否正确或直接通过微信/电话联系我们。
 					</div>
 				</div>
 			</div>
