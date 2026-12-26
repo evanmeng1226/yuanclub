@@ -303,7 +303,7 @@ Astro.response.headers.set("Cache-Control", "no-store");
                     x-text="submitting ? '提交中...' : '确认提交报名'"
                   ></button>
 
-                  <p x-show="submitError || Object.values(errors || {}).some(Boolean)" x-cloak role="alert" class="text-center text-xs font-bold text-red-600" x-text="errors.age || submitError || '请检查标红的输入项。'"></p>
+                  <p x-show="submitError || Object.values(errors || {}).some(Boolean)" x-cloak role="alert" class="text-center text-xs font-bold text-red-600">请检查标红的输入项。</p>
                 </form>
 
                 <div x-show="submitted" x-cloak class="text-center py-8 space-y-4">
