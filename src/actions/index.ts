@@ -24,7 +24,7 @@ export const server = {
     }),
     handler: async (input) => {
       try {
-        await sbClient.from("events").insert([input]);
+        await sbClient.from("event_registrations").insert([input]);
         await sendRegisterEventEmail(input);
         void input;
         return { ok: true };
