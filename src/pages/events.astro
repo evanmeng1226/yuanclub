@@ -5,6 +5,8 @@ import { getEventsFromDb } from "../lib/events-loader";
 const eventsData = await getEventsFromDb();
 const serializedEvents = JSON.stringify(eventsData).replace(/</g, "\\u003c");
 Astro.response.headers.set("Cache-Control", "no-store");
+
+console.log(eventsData);
 ---
 
 <Layout>
@@ -113,8 +115,8 @@ Astro.response.headers.set("Cache-Control", "no-store");
                   <div class="w-10 h-10 rounded-xl bg-red-600 text-white flex items-center justify-center shrink-0 text-xl">📅</div>
                   <div>
                     <p class="text-xs font-bold text-rose-600 uppercase">活动时间</p>
-                    <p class="font-black text-brand-900 mt-0.5" x-text="selectedEvent?.displayDate"></p>
-                    <p class="text-sm font-bold text-stone-600" x-text="selectedEvent?.time"></p>
+                    <p class="font-black text-brand-900 mt-0.5" x-text="selectedEvent?.display_date"></p>
+                    <p class="text-sm font-bold text-stone-600" x-text="selectedEvent?.event_time"></p>
                   </div>
                 </div>
                 <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-amber-50 border border-amber-100">

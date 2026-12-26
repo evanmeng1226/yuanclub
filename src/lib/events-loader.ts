@@ -1,3 +1,5 @@
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+
 export interface EventTicket {
   label: string;
   price: number;
@@ -9,10 +11,10 @@ export interface SponsorLogo {
 }
 
 export interface ClubEvent {
-  id: string;
-  date: string; // YYYY-MM-DD
-  displayDate: string;
-  time: string;
+  id: number;
+  event_date: string; // YYYY-MM-DD
+  display_date: string;
+  event_time: string;
   title: string;
   subtitle: string;
   badge: string;
@@ -22,97 +24,13 @@ export interface ClubEvent {
   segments: string;
   rules: string[];
   tickets: EventTicket[];
-  sponsors?: SponsorLogo[];
+  sponsors?: SponsorLogo[] | null;
 }
 
-const eventsData: ClubEvent[] = [
-  {
-    id: "xmas-2026",
-    date: "2026-12-27",
-    displayDate: "2026年12月27日 · 周日",
-    time: "中午 12:00",
-    title: "🎄 圣诞新年派对 · 欢乐午宴局",
-    subtitle: "Delicious Food · Drinks (8+1) · Lucky Draw · Live Fun",
-    badge: "火热报名中",
-    location: "铭悦会",
-    address: "295 Ti Rakau Drive, Burswood, Auckland 2013",
-    highlights: ["🍽️ 美味佳肴", "🥂 丰富饮品（含8+1）", "🎁 精彩抽奖", "🎤 现场娱乐 欢乐互动"],
-    segments: "精彩游戏 | 灵魂拷问 | 主持人独家默契大考验",
-    rules: [
-      "18岁以上，不设年龄上限；",
-      "单身和非单身都欢迎，一起来交朋友、热闹过节；",
-      "按单身 / 非单身及年龄段科学分桌，保证同桌超有共同话题！",
-    ],
-    tickets: [
-      { label: "非会员单人票 — $79", price: 79 },
-      { label: "会员单人票 — $59（推荐）", price: 59 },
-      { label: "双人好友票 — $118（$59/人）", price: 118 },
-      { label: "五人欢乐团 — $249（$49.80/人）", price: 249 },
-      { label: "十人整桌团 — $449（$44.90/人）", price: 449 },
-    ],
-    sponsors: [
-      { name: "Solvior Virtus WM Limited", src: "/images/sponsors/05.png" },
-      { name: "Clinic T", src: "/images/sponsors/01.png" },
-      { name: "Comma Tea", src: "/images/sponsors/03.png" },
-      { name: "Dearie Food", src: "/images/sponsors/04.png" },
-      { name: "iRelax", src: "/images/sponsors/06.png" },
-      { name: "Above Accounting", src: "/images/sponsors/07.png" },
-      { name: "盛炉家 Sheng Lu Jia BBQ", src: "/images/sponsors/08.png" },
-    ],
-  },
-  {
-    id: "je-bracelet-workshop-2027",
-    date: "2027-01-17",
-    displayDate: "2027年1月17日 · 周日",
-    time: "下午 2:00 - 4:00",
-    title: "🫧 手工手链制作",
-    subtitle: "JE Jewelry Studio · 一起做一对有默契的手链",
-    badge: "火热报名中",
-    location: "奥克兰北岸",
-    address: "具体地址报名后通知",
-    highlights: [
-      "🫧 自由搭配与色彩设计",
-      "☕ 包咖啡和茶点",
-      "💞 男女同款呼应示范",
-      "👥 限男5位 / 女5位"
-    ],
-    segments: "示范款灵感参考 | 款式与颜色自由创作 | 咖啡茶点轻松交流",
-    rules: [
-      "女款闪耀雅致并保留同款呼应元素，男款大气简洁、干净利落；",
-      "海报中手链仅为 Workshop 示范款，现场可自由搭配款式与设计颜色；",
-      "名额欢迎男嘉宾 5 位、女嘉宾 5 位，支持与朋友一起报名体验。"
-    ],
-    tickets: [
-      { label: "非会员单人票 — $79", price: 79 },
-      { label: "会员单人票 — $59", price: 59 }
-    ]
-  },
-  {
-    id: "cny-dinner-2027",
-    date: "2027-02-13",
-    displayDate: "TBC",
-    time: "",
-    title: "🧧 新春元宵联谊晚宴 · 遇见心动",
-    subtitle: "Chinese New Year Dinner · Speed Friending · Lucky Red Packet",
-    badge: "早鸟预热",
-    location: "市中心私房菜馆（报名后通知）",
-    address: "Auckland CBD, Auckland 1010",
-    highlights: ["🥟 特色团圆晚宴", "🧧 现场红包抽奖", "💘 趣味配对互动", "🎵 Live 音乐氛围"],
-    segments: "新春猜灯谜 | 3分钟换桌快聊 | 心动互选卡片",
-    rules: [
-      "本场为单身主题专场，男女比例尽量控制 1:1；",
-      "按年龄段科学分桌，氛围轻松不尴尬；",
-      "请着喜庆或得体休闲正装出席。",
-    ],
-    tickets: [
-      { label: "非会员单人票 — $89", price: 89 },
-      { label: "会员单人票 — $69（推荐）", price: 69 },
-      { label: "双人同行票 — $149（$74.5/人）", price: 149 },
-    ],
-  },
-];
+const supabaseUrl = "https://lausgumyilmsebgppmjd.supabase.co";
+const supabaseAnonKey = "sb_publishable__al8kaKwtAdofi0cL-IH5Q_ukzMvb1L";
 
-const featuredEvent: ClubEvent = eventsData[0];
+const supabase: SupabaseClient = createClient(supabaseUrl, supabaseAnonKey);
 
 export interface FetchEventsOptions {
   /** 可选：按起始日期过滤（YYYY-MM-DD） */
@@ -125,21 +43,25 @@ export async function getEventsFromDb(
   options: FetchEventsOptions = {}
 ): Promise<ClubEvent[]> {
   try {
-    // 1) Supabase: const { data, error } = await supabase.from('events').select('*').order('date', { ascending: true });
-
-    let list: ClubEvent[] = eventsData;
+    let query = supabase
+      .from("events")
+      .select("*")
+      .order("event_date", { ascending: true });
 
     if (options.fromDate) {
-      list = list.filter((e) => e.date >= options.fromDate!);
+      query = query.gte("event_date", options.fromDate);
     }
     if (options.badge) {
-      list = list.filter((e) => e.badge === options.badge);
+      query = query.eq("badge", options.badge);
     }
 
-    return list;
+    const { data, error } = await query;
+    if (error) throw error;
+
+    return (data ?? []) as ClubEvent[];
   } catch (err) {
-    console.error("[events-loader] Failed to load events from DB, fallback to static data:", err);
-    return eventsData;
+    console.error("[events-loader] Failed to load events from DB:", err);
+    return [];
   }
 }
 
@@ -152,43 +74,36 @@ function getLocalDateStr(date = new Date()): string {
 
 /**
  * 只查离当前日期最近的一场活动（LIMIT 1，不拉全表）
- * - 优先：date >= today ORDER BY date ASC LIMIT 1
- * - 兜底：若无未来活动，则 date < today ORDER BY date DESC LIMIT 1
+ * - 优先：event_date >= today ORDER BY event_date ASC LIMIT 1
+ * - 兜底：若无未来活动，则 event_date < today ORDER BY event_date DESC LIMIT 1
  */
 export async function getFeaturedEvent(
   referenceDate = getLocalDateStr()
-): Promise<ClubEvent> {
+): Promise<ClubEvent | null> {
   try {
-    // TODO: 替换为真实数据库的单条查询（示例）
-    // 1) Supabase:
-    // const { data: upcoming } = await supabase
-    //   .from("events")
-    //   .select("*")
-    //   .gte("date", referenceDate)
-    //   .order("date", { ascending: true })
-    //   .limit(1)
-    //   .maybeSingle();
-    // if (upcoming) return mapRowToClubEvent(upcoming);
-    //
-    // const { data: latestPast } = await supabase
-    //   .from("events")
-    //   .select("*")
-    //   .lt("date", referenceDate)
-    //   .order("date", { ascending: false })
-    //   .limit(1)
-    //   .maybeSingle();
-    // if (latestPast) return mapRowToClubEvent(latestPast);
+    const { data: upcoming, error: upcomingError } = await supabase
+      .from("events")
+      .select("*")
+      .gte("event_date", referenceDate)
+      .order("event_date", { ascending: true })
+      .limit(1)
+      .maybeSingle();
 
-    // 离线占位模拟（仅取单条，不返回列表）
-    const upcoming = eventsData.find((e) => e.date >= referenceDate);
-    if (upcoming) return upcoming;
+    if (upcomingError) throw upcomingError;
+    if (upcoming) return upcoming as ClubEvent;
 
-    const latestPast = [...eventsData]
-      .reverse()
-      .find((e) => e.date < referenceDate);
-    return latestPast ?? featuredEvent;
+    const { data: latestPast, error: pastError } = await supabase
+      .from("events")
+      .select("*")
+      .lt("event_date", referenceDate)
+      .order("event_date", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    if (pastError) throw pastError;
+    return (latestPast as ClubEvent | null) ?? null;
   } catch (err) {
     console.error("[events-loader] getFeaturedEvent failed:", err);
-    return featuredEvent;
+    return null;
   }
 }

@@ -159,7 +159,9 @@ export function eventCalendarPage(): AlpineComponent<EventCalendarPageState> {
             const raw = this.$el.dataset.events || "[]";
             const parsed = JSON.parse(raw) as ClubEvent[];
             this.events = parsed;
-            this.eventsMap = Object.fromEntries(parsed.map((e) => [e.date, e]));
+            this.eventsMap = Object.fromEntries(
+                parsed.filter((e) => Boolean(e.event_date)).map((e) => [e.event_date, e])
+            );
             this.months = buildThreeMonthCalendar(this.eventsMap);
 
             const queryDate = new URLSearchParams(window.location.search).get("date");
@@ -169,7 +171,7 @@ export function eventCalendarPage(): AlpineComponent<EventCalendarPageState> {
                 parsed.find((e) => e.badge === "火热报名中") ||
                 null;
 
-            this.selectedDate = initialEvent?.date || null;
+            this.selectedDate = initialEvent?.event_date || null;
             this.ticketPrice = initialEvent?.tickets?.[0]?.price || 0;
         },
 
@@ -198,8 +200,8 @@ export function eventCalendarPage(): AlpineComponent<EventCalendarPageState> {
             this.errors = {};
 
             const fd = new FormData(form);
-            fd.set("event_id", this.selectedEvent?.id ?? "");
-            fd.set("event_date", this.selectedDate ?? "");
+            fd.set("event_id", this.selectedEvent?.id != null ? String(this.selectedEvent.id) : "");
+            fd.set("event_date", this.selectedEvent?.event_date ?? this.selectedDate ?? "");
             fd.set("ticket_price", String(this.ticketPrice));
 
             try {
