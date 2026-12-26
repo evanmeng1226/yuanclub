@@ -61,27 +61,31 @@ const eventsData: ClubEvent[] = [
     ],
   },
   {
-    id: "ny-hiking-2027",
-    date: "2027-01-16",
-    displayDate: "2027年1月16日 · 周六",
-    time: "上午 10:00",
-    title: "🥾 北岸海岸线轻徒步 & 咖啡破冰局",
-    subtitle: "Coastal Walk · Specialty Coffee · Chill Social",
+    id: "je-bracelet-workshop-2027",
+    date: "2027-01-17",
+    displayDate: "2027年1月17日 · 周日",
+    time: "下午 2:00 - 4:00",
+    title: "🫧 手工手链制作",
+    subtitle: "JE Jewelry Studio · 一起做一对有默契的手链",
     badge: "火热报名中",
-    location: "Takapuna Beach Reserve",
-    address: "The Strand, Takapuna, Auckland 0622",
-    highlights: ["🌊 海景轻徒步", "☕ 精品咖啡社交", "📸 拍立得合影", "🤝 社恐友好破冰"],
-    segments: "随机分组闯关 | 沿途打卡任务 | 咖啡馆轻松茶话会",
+    location: "奥克兰北岸",
+    address: "具体地址报名后通知",
+    highlights: [
+      "🫧 自由搭配与色彩设计",
+      "☕ 包咖啡和茶点",
+      "💞 男女同款呼应示范",
+      "👥 限男5位 / 女5位"
+    ],
+    segments: "示范款灵感参考 | 款式与颜色自由创作 | 咖啡茶点轻松交流",
     rules: [
-      "18岁以上，喜欢户外与轻松交友即可；",
-      "建议穿着舒适运动鞋与防晒衣物；",
-      "如遇大雨将顺延或改为室内桌游咖啡局。",
+      "女款闪耀雅致并保留同款呼应元素，男款大气简洁、干净利落；",
+      "海报中手链仅为 Workshop 示范款，现场可自由搭配款式与设计颜色；",
+      "名额欢迎男嘉宾 5 位、女嘉宾 5 位，支持与朋友一起报名体验。"
     ],
     tickets: [
-      { label: "非会员单人票 — $35", price: 35 },
-      { label: "会员单人票 — $20（含饮品）", price: 20 },
-      { label: "双人结伴票 — $55（$27.5/人）", price: 55 },
-    ],
+      { label: "非会员单人票 — $79", price: 79 },
+      { label: "会员单人票 — $59", price: 59 }
+    ]
   },
   {
     id: "cny-dinner-2027",
