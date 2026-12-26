@@ -75,32 +75,35 @@ import Layout from "../components/Layout.astro";
                 <label class="block text-xs font-bold text-stone-700 mb-1">性别</label>
                 <select
                   name="gender"
+                  x-model="form.gender"
                   :aria-invalid="Boolean(errors.gender)"
                   :class="errors.gender ? 'w-full px-4 py-2.5 rounded-xl border border-red-500 bg-rose-50/30 focus:outline-none focus:ring-1 focus:ring-red-500 text-sm' : 'w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-1 focus:ring-red-500 text-sm'"
                 >
                   <option>男</option>
                   <option>女</option>
-                  <option>保密</option>
                 </select>
               </div>
               <div>
-                <label class="block text-xs font-bold text-stone-700 mb-1">年龄段</label>
-                <select
+                <label class="block text-xs font-bold text-stone-700 mb-1">年龄 *</label>
+                <input
+                  type="number"
                   name="age"
+                  placeholder="大于18岁"
+                  min="19"
+                  max="120"
+                  step="1"
+                  inputmode="numeric"
+                  x-model.number="form.age"
+                  @input="validateAge()"
                   :aria-invalid="Boolean(errors.age)"
                   :class="errors.age ? 'w-full px-4 py-2.5 rounded-xl border border-red-500 bg-rose-50/30 focus:outline-none focus:ring-1 focus:ring-red-500 text-sm' : 'w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-1 focus:ring-red-500 text-sm'"
-                >
-                  <option>18-25岁</option>
-                  <option>26-32岁</option>
-                  <option>33-40岁</option>
-                  <option>41-50岁</option>
-                  <option>50岁+</option>
-                </select>
+                />
               </div>
               <div>
                 <label class="block text-xs font-bold text-stone-700 mb-1">感情状态</label>
                 <select
                   name="relationship_status"
+                  x-model="form.relationship_status"
                   :aria-invalid="Boolean(errors.relationship_status)"
                   :class="errors.relationship_status ? 'w-full px-4 py-2.5 rounded-xl border border-red-500 bg-rose-50/30 focus:outline-none focus:ring-1 focus:ring-red-500 text-sm' : 'w-full px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 focus:outline-none focus:ring-1 focus:ring-red-500 text-sm'"
                 >

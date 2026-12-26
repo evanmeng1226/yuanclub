@@ -5,8 +5,6 @@ import { getEventsFromDb } from "../lib/events-loader";
 const eventsData = await getEventsFromDb();
 const serializedEvents = JSON.stringify(eventsData).replace(/</g, "\\u003c");
 Astro.response.headers.set("Cache-Control", "no-store");
-
-console.log(eventsData);
 ---
 
 <Layout>
@@ -194,7 +192,7 @@ console.log(eventsData);
                 <p class="text-xs text-stone-600 mb-5">填写以下信息即可锁定席位，提交后我们会尽快联系您确认。</p>
 
                 <form x-ref="signupForm" x-show="!submitted" method="POST" novalidate @submit.prevent="submitSignup" class="space-y-4">
-                  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+                  <div class="grid grid-cols-2 gap-3">
                     <div>
                       <label class="block text-xs font-bold text-stone-700 mb-1">姓名 / 昵称 *</label>
                       <input
@@ -206,15 +204,30 @@ console.log(eventsData);
                       />
                     </div>
                     <div>
-                      <label class="block text-xs font-bold text-stone-700 mb-1">联系电话 *</label>
+                      <label class="block text-xs font-bold text-stone-700 mb-1">年龄（分桌用）*</label>
                       <input
-                        type="text"
-                        name="contact"
-                        placeholder="用于活动签到核验"
-                        :aria-invalid="Boolean(errors.contact)"
-                        :class="errors.contact ? 'w-full px-3.5 py-2.5 rounded-xl border border-red-500 bg-white focus:outline-none focus:ring-1 focus:ring-red-500 text-sm' : 'w-full px-3.5 py-2.5 rounded-xl border border-rose-200 bg-white focus:outline-none focus:ring-1 focus:ring-red-500 text-sm'"
+                        type="number"
+                        name="age"
+                        min="19"
+                        max="120"
+                        step="1"
+                        inputmode="numeric"
+                        placeholder="需大于 18 岁"
+                        :aria-invalid="Boolean(errors.age)"
+                        :class="errors.age ? 'w-full px-3.5 py-2.5 rounded-xl border border-red-500 bg-white focus:outline-none focus:ring-1 focus:ring-red-500 text-sm' : 'w-full px-3.5 py-2.5 rounded-xl border border-rose-200 bg-white focus:outline-none focus:ring-1 focus:ring-red-500 text-sm'"
                       />
                     </div>
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-bold text-stone-700 mb-1">联系电话 *</label>
+                    <input
+                      type="text"
+                      name="contact"
+                      placeholder="用于活动签到核验"
+                      :aria-invalid="Boolean(errors.contact)"
+                      :class="errors.contact ? 'w-full px-3.5 py-2.5 rounded-xl border border-red-500 bg-white focus:outline-none focus:ring-1 focus:ring-red-500 text-sm' : 'w-full px-3.5 py-2.5 rounded-xl border border-rose-200 bg-white focus:outline-none focus:ring-1 focus:ring-red-500 text-sm'"
+                    />
                   </div>
 
                   <div>
@@ -230,6 +243,18 @@ console.log(eventsData);
 
                   <div class="grid grid-cols-2 gap-3">
                     <div>
+                      <label class="block text-xs font-bold text-stone-700 mb-1">性别 *</label>
+                      <select
+                        name="gender"
+                        :aria-invalid="Boolean(errors.gender)"
+                        :class="errors.gender ? 'w-full px-3 py-2.5 rounded-xl border border-red-500 bg-white focus:outline-none focus:ring-1 focus:ring-red-500 text-sm' : 'w-full px-3 py-2.5 rounded-xl border border-rose-200 bg-white focus:outline-none focus:ring-1 focus:ring-red-500 text-sm'"
+                      >
+                        <option value="男">男</option>
+                        <option value="女">女</option>
+                      </select>
+                    </div>
+
+                    <div>
                       <label class="block text-xs font-bold text-stone-700 mb-1">感情状态（分桌用）</label>
                       <select
                         name="relationship_status"
@@ -238,20 +263,6 @@ console.log(eventsData);
                       >
                         <option>单身</option>
                         <option>非单身</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label class="block text-xs font-bold text-stone-700 mb-1">年龄段（分桌用）</label>
-                      <select
-                        name="age_group"
-                        :aria-invalid="Boolean(errors.age_group)"
-                        :class="errors.age_group ? 'w-full px-3 py-2.5 rounded-xl border border-red-500 bg-white focus:outline-none focus:ring-1 focus:ring-red-500 text-sm' : 'w-full px-3 py-2.5 rounded-xl border border-rose-200 bg-white focus:outline-none focus:ring-1 focus:ring-red-500 text-sm'"
-                      >
-                        <option>18-25岁</option>
-                        <option>26-32岁</option>
-                        <option>33-40岁</option>
-                        <option>41-50岁</option>
-                        <option>50岁+</option>
                       </select>
                     </div>
                   </div>
@@ -292,9 +303,7 @@ console.log(eventsData);
                     x-text="submitting ? '提交中...' : '确认提交报名'"
                   ></button>
 
-                  <p x-show="submitError || Object.values(errors || {}).some(Boolean)" x-cloak role="alert" class="text-center text-xs font-bold text-red-600">
-                    请检查标红的输入项。
-                  </p>
+                  <p x-show="submitError || Object.values(errors || {}).some(Boolean)" x-cloak role="alert" class="text-center text-xs font-bold text-red-600" x-text="errors.age || submitError || '请检查标红的输入项。'"></p>
                 </form>
 
                 <div x-show="submitted" x-cloak class="text-center py-8 space-y-4">

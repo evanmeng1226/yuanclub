@@ -13,12 +13,22 @@ export const server = {
     accept: "form",
     input: z.object({
       event_id: z.string().default(""),
-      event_date: z.string().min(1, "请选择活动日期"),
       name: z.string().trim().min(1, "请填写姓名或昵称").max(30, "最多 30 个字"),
       contact: z.string().trim().min(5, "请填写有效联系电话").max(25, "最多 25 个字符"),
       email: z.string().trim().email("请输入有效的电子邮箱").max(60),
+      gender: z.preprocess(
+        (v) => (v === "" ? undefined : v),
+        z.enum(["男", "女"], { message: "请选择性别" })
+      ),
       relationship_status: z.enum(["单身", "非单身"]).default("单身"),
-      age_group: z.enum(["18-25岁", "26-32岁", "33-40岁", "41-50岁", "50岁+"]).default("18-25岁"),
+      age: z.preprocess(
+        (v) => (v === "" || v === null || v === undefined ? undefined : v),
+        z.coerce
+          .number("请填写有效年龄")
+          .int("年龄必须为整数")
+          .gt(18, "年龄必须大于 18 岁")
+          .max(120, "请填写有效年龄")
+      ),
       ticket_price: z.coerce.number().min(0, "票种金额无效"),
       notes: z.string().trim().max(300, "备注最多 300 个字").optional().default(""),
     }),
@@ -62,8 +72,20 @@ export const server = {
     input: z.object({
       name: z.string().trim().min(1, "请填写昵称").max(30, "最多 30 个字"),
       mobile: z.string().trim().min(5, "请填写有效手机号").max(15, "最多 15 个字符"),
-      gender: z.enum(["男", "女", "保密"]).default("男"),
-      age: z.enum(["18-25岁", "26-32岁", "33-40岁", "41-50岁", "50岁+"]).default("18-25岁"),
+      gender: z.enum(["男", "女"]).default("男"),
+      age: z.preprocess(
+        (val) => {
+          if (val === "" || val === null || val === undefined) return undefined;
+          if (typeof val === "boolean") return NaN;
+          const n = Number(val);
+          return Number.isNaN(n) ? NaN : n;
+        },
+        z
+          .number({ error: "请填写年龄" })
+          .int("年龄必须为整数")
+          .gt(18, "年龄必须大于 18 岁")
+          .max(120, "请输入合理的年龄")
+      ),
       relationship_status: z.enum(["单身", "非单身"]).default("单身"),
       address: z.string().trim().min(3, "请填写地址").max(50, "最多 50 个字"),
       social_handle: z.string().trim().min(1, "请填写微信号 / WhatsApp / Facebook").max(30, "最多 30 个字"),
@@ -76,9 +98,10 @@ export const server = {
         .optional()
         .default(""),
     }),
+
     handler: async (input) => {
       try {
-        await sbClient.from("members").insert([{ input }]);
+        await sbClient.from("members").insert([input]);
         await sendRegisterMembershipEmail({
           name: input.name,
           email: input.email,
