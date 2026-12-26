@@ -1,10 +1,17 @@
 ---
 import Layout from "../components/Layout.astro";
-import { eventsData } from "../data/events";
+import { getEventsFromDb } from "../lib/events-loader";
+
+const eventsData = await getEventsFromDb();
+
+// 防止 JSON 内出现 </script> 或特殊字符破坏 HTML 属性
+const serializedEvents = JSON.stringify(eventsData).replace(/</g, "\\u003c");
+
+Astro.response.headers.set("Cache-Control", "no-store");
 ---
 
 <Layout>
-  <div x-data="eventCalendarPage" data-events={JSON.stringify(eventsData)}>
+  <div x-data="eventCalendarPage" data-events={serializedEvents}>
     <section class="hero-gradient text-white py-10 md:py-14 relative overflow-hidden">
       <div class="absolute -top-20 -right-20 w-72 h-72 bg-amber-300/20 rounded-full blur-3xl pointer-events-none"></div>
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
@@ -81,21 +88,21 @@ import { eventsData } from "../data/events";
                     ></span>
                   </button>
 
-                  <!-- 早鸟预热：时间未定，不可点击 -->
+                  <!-- 早鸟预热：可点击查看预热详情 -->
                   <button
                     x-show="cell.day && cell.hasEvent && cell.eventBadge === '早鸟预热'"
                     type="button"
                     @click="selectDate(cell.dateStr)"
                     :title="`${cell.eventTitle}（早鸟预热 · 时间未定）`"
                     :class="cell.dateStr === selectedDate
-    ? 'relative w-full h-10 rounded-xl bg-brand-900 text-gold-300 font-black text-sm ring-2 ring-amber-400 shadow-md scale-105 transition-all cursor-pointer'
-    : 'relative w-full h-10 rounded-xl bg-amber-100 border border-amber-300 text-amber-900 font-bold text-sm shadow-sm hover:scale-105 hover:shadow-md transition-all cursor-pointer'"
+                      ? 'relative w-full h-10 rounded-xl bg-brand-900 text-gold-300 font-black text-sm ring-2 ring-amber-400 shadow-md scale-105 transition-all cursor-pointer'
+                      : 'relative w-full h-10 rounded-xl bg-amber-100 border border-amber-300 text-amber-900 font-bold text-sm shadow-sm hover:scale-105 hover:shadow-md transition-all cursor-pointer'"
                   >
                     <span x-text="cell.day"></span>
                     <span
                       :class="cell.dateStr === selectedDate
-      ? 'absolute bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-amber-300'
-      : 'absolute bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-amber-500'"
+                        ? 'absolute bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-amber-300'
+                        : 'absolute bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-amber-500'"
                     ></span>
                   </button>
 
@@ -119,12 +126,12 @@ import { eventsData } from "../data/events";
             <span
               class="inline-flex self-start sm:self-center items-center gap-1.5 px-4 py-1.5 rounded-full bg-amber-300 text-brand-950 font-black text-xs sm:text-sm"
               x-text="
-    selectedEvent?.badge === '火热报名中'
-      ? `🔥 ${selectedEvent.badge}`
-      : selectedEvent?.badge === '早鸟预热'
-        ? `⏰ ${selectedEvent.badge}`
-        : (selectedEvent?.badge || '')
-  "
+                selectedEvent?.badge === '火热报名中'
+                  ? `🔥 ${selectedEvent.badge}`
+                  : selectedEvent?.badge === '早鸟预热'
+                    ? `⏰ ${selectedEvent.badge}`
+                    : (selectedEvent?.badge || '')
+              "
             ></span>
           </div>
 
@@ -175,6 +182,7 @@ import { eventsData } from "../data/events";
                   </template>
                 </ul>
               </div>
+
               <!-- 活动赞助商（随当前选中活动切换） -->
               <div x-show="selectedEvent?.sponsors?.length" x-cloak class="px-4 py-3.5 rounded-2xl bg-white/80 border border-rose-200">
                 <div class="flex items-center justify-between gap-2 mb-2.5">
@@ -183,14 +191,28 @@ import { eventsData } from "../data/events";
                   </h3>
                   <span class="text-[11px] font-bold text-rose-500">感谢品牌支持</span>
                 </div>
-                <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
-                  <template x-for="s in selectedEvent?.sponsors || []" :key="s.src">
-                    <div class="sponsor-card rounded-xl p-1 flex items-center justify-center transition-colors hover:border-amber-300" :title="s.name">
-                      <div class="w-full h-16 rounded-lg overflow-hidden bg-[#22262e] flex items-center justify-center">
-                        <img :src="s.src" :alt="s.name" loading="lazy" class="sponsor-logo-img w-full h-full object-contain" />
+                <div class="space-y-2.5">
+                  <!-- 第一行：第一个 logo（正方形两倍大，不占满整行） -->
+                  <template x-for="s in (selectedEvent?.sponsors || []).slice(0, 1)" :key="s.src">
+                    <div class="flex justify-start">
+                      <div class="sponsor-card rounded-2xl p-1 flex items-center justify-center transition-colors hover:border-amber-300" :title="s.name">
+                        <div class="w-32 h-32 rounded-xl overflow-hidden bg-[#22262e] flex items-center justify-center">
+                          <img :src="s.src" :alt="s.name" loading="lazy" class="sponsor-logo-img w-full h-full object-contain" />
+                        </div>
                       </div>
                     </div>
                   </template>
+
+                  <!-- 第二行及以后：其余 logo（保持原大小，自动换行） -->
+                  <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
+                    <template x-for="s in (selectedEvent?.sponsors || []).slice(1)" :key="s.src">
+                      <div class="sponsor-card rounded-xl p-1 flex items-center justify-center transition-colors hover:border-amber-300" :title="s.name">
+                        <div class="w-full h-16 rounded-lg overflow-hidden bg-[#22262e] flex items-center justify-center">
+                          <img :src="s.src" :alt="s.name" loading="lazy" class="sponsor-logo-img w-full h-full object-contain" />
+                        </div>
+                      </div>
+                    </template>
+                  </div>
                 </div>
               </div>
             </div>

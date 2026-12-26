@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@astrojs/alpinejs": "^1.0.0",
+    "@astrojs/netlify": "^8.3.0",
     "@netlify/functions": "^6.2.0",
     "@supabase/supabase-js": "^2.120.1",
     "@tailwindcss/vite": "^4.3.5",

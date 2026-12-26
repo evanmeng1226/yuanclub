@@ -25,7 +25,7 @@ export interface ClubEvent {
   sponsors?: SponsorLogo[];
 }
 
-export const eventsData: ClubEvent[] = [
+const eventsData: ClubEvent[] = [
   {
     id: "xmas-2026",
     date: "2026-12-27",
@@ -51,11 +51,10 @@ export const eventsData: ClubEvent[] = [
       { label: "十人整桌团 — $449（$44.90/人）", price: 449 },
     ],
     sponsors: [
+      { name: "Solvior Virtus WM Limited", src: "/images/sponsors/05.png" },
       { name: "Clinic T", src: "/images/sponsors/01.png" },
-      { name: "Tatty's Designer Recycle", src: "/images/sponsors/02.png" },
       { name: "Comma Tea", src: "/images/sponsors/03.png" },
       { name: "Dearie Food", src: "/images/sponsors/04.png" },
-      { name: "Solvior Virtus WM Limited", src: "/images/sponsors/05.png" },
       { name: "iRelax", src: "/images/sponsors/06.png" },
       { name: "Above Accounting", src: "/images/sponsors/07.png" },
       { name: "盛炉家 Sheng Lu Jia BBQ", src: "/images/sponsors/08.png" },
@@ -109,4 +108,83 @@ export const eventsData: ClubEvent[] = [
   },
 ];
 
-export const featuredEvent: ClubEvent = eventsData[0];
+const featuredEvent: ClubEvent = eventsData[0];
+
+export interface FetchEventsOptions {
+    /** 可选：按起始日期过滤（YYYY-MM-DD） */
+    fromDate?: string;
+    /** 可选：按徽章状态过滤 */
+    badge?: string;
+}
+
+export async function getEventsFromDb(
+    options: FetchEventsOptions = {}
+): Promise<ClubEvent[]> {
+    try {
+        // 1) Supabase: const { data, error } = await supabase.from('events').select('*').order('date', { ascending: true });
+
+        let list: ClubEvent[] = eventsData;
+
+        if (options.fromDate) {
+            list = list.filter((e) => e.date >= options.fromDate!);
+        }
+        if (options.badge) {
+            list = list.filter((e) => e.badge === options.badge);
+        }
+
+        return list;
+    } catch (err) {
+        console.error("[events-loader] Failed to load events from DB, fallback to static data:", err);
+        return eventsData;
+    }
+}
+
+function getLocalDateStr(date = new Date()): string {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+/**
+ * 只查离当前日期最近的一场活动（LIMIT 1，不拉全表）
+ * - 优先：date >= today ORDER BY date ASC LIMIT 1
+ * - 兜底：若无未来活动，则 date < today ORDER BY date DESC LIMIT 1
+ */
+export async function getFeaturedEvent(
+  referenceDate = getLocalDateStr()
+): Promise<ClubEvent> {
+  try {
+    // TODO: 替换为真实数据库的单条查询（示例）
+    // 1) Supabase:
+    // const { data: upcoming } = await supabase
+    //   .from("events")
+    //   .select("*")
+    //   .gte("date", referenceDate)
+    //   .order("date", { ascending: true })
+    //   .limit(1)
+    //   .maybeSingle();
+    // if (upcoming) return mapRowToClubEvent(upcoming);
+    //
+    // const { data: latestPast } = await supabase
+    //   .from("events")
+    //   .select("*")
+    //   .lt("date", referenceDate)
+    //   .order("date", { ascending: false })
+    //   .limit(1)
+    //   .maybeSingle();
+    // if (latestPast) return mapRowToClubEvent(latestPast);
+
+    // 离线占位模拟（仅取单条，不返回列表）
+    const upcoming = eventsData.find((e) => e.date >= referenceDate);
+    if (upcoming) return upcoming;
+
+    const latestPast = [...eventsData]
+      .reverse()
+      .find((e) => e.date < referenceDate);
+    return latestPast ?? featuredEvent;
+  } catch (err) {
+    console.error("[events-loader] getFeaturedEvent failed:", err);
+    return featuredEvent;
+  }
+}
